@@ -45,6 +45,7 @@ export default function Home() {
       <ul className="mt-2 list-disc space-y-1 pl-5">
         <li><Link className="underline" href="/uf-3amb">{UF_LABEL.mono}</Link> — alimentador de {MONO_BANDS.map(b => `${b.mm2} mm² (pisos ${b.from} a ${b.to})`).join(", ")}; se elige el rango de pisos</li>
         <li><Link className="underline" href="/uf-4amb">{UF_LABEL.tri}</Link> — alimentador de {TRI_BANDS.map(b => `${b.mm2} mm² (pisos ${b.from} a ${b.to})`).join(", ")}; se elige el rango de pisos</li>
+        <li><Link className="underline" href="/caida-de-tension">Caída de tensión interactiva</Link> — cambiá los parámetros y mirá qué sección verifica en cada piso</li>
         <li><Link className="underline" href="/montantes">Esquema de montantes</Link> — de la sala de medidores a cada piso</li>
         <li><Link className="underline" href="/servicios-generales">Servicios generales</Link> — bombas, ascensores, áreas comunes</li>
       </ul>

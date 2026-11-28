@@ -12,6 +12,7 @@ Tapalque (t3-designer), de donde vienen los símbolos IRAM del interruptor y del
 | `/uf-3amb` | **UF 3 ambientes (GDE Mínimo, alimentación monofásica).** Unifilar, tablero TPUF + TSUF y tabla de circuitos. El unifilar es el mismo en todos los pisos; un selector de rango de pisos cambia la sección del alimentador (4, 6 o 10 mm²), la cañería y la caída de tensión. |
 | `/uf-4amb` | **UF 4 ambientes (GDE Superior, alimentación trifásica).** Lo mismo, con alimentador de 4 o 6 mm². |
 | `/servicios-generales` | **TPSG**: unifilar de `sg.pdf` (16 circuitos: ascensores, bomba, iluminación y tomas comunes) y tablero industrial de `tabsg.pdf`. |
+| `/caida-de-tension` | **Cálculo interactivo de la caída de tensión**, a partir de la planilla: se editan la geometría del edificio, los límites, los conductores (R, X, Iadm) y los circuitos (I, L, sección), con los parámetros del Anexo III o de la planilla, y se ve en cada piso si verifica y cuál es la sección mínima. |
 | `/montantes` | Esquema de montantes: sala de medidores (PB), alimentación a las UF, servicios generales y paliers. |
 
 GDE = grado de electrificación. TPUF = tablero de protección de la unidad funcional (junto al medidor, en PB);
@@ -43,6 +44,8 @@ STATIC_EXPORT=1 BASE_PATH=/edificio-ie1 npm run build   # genera ./out
 - `src/components/BoardRail.tsx`, `BoardSchedule.tsx`, `IndustrialBoard.tsx` — vistas del tablero (aparatos en el riel,
   tabla de cargas y gabinete industrial).
 - `src/components/Montante.tsx` — esquema de montantes.
+- `src/lib/caida.ts` y `src/components/CaidaCalculator.tsx` — el cálculo de caída de tensión como funciones puras con
+  parámetros editables, y la página interactiva que lo usa (con los valores por defecto de `src/data/electrical.ts`).
 - `src/app/globals.css` — paleta (claro y oscuro), encabezado, botonera y estilos de los diagramas.
 
 ## Caída de tensión
@@ -66,7 +69,7 @@ Los datos salen de `unif-mono.pdf`, `unif-trif.pdf`, `sg.pdf`, `tabsg.pdf`, `mon
 
 El workflow `.github/workflows/pages.yml` construye el sitio como export estático y lo publica en cada push a `main`
 (o a mano desde la pestaña *Actions*). Para activarlo: en el repositorio, **Settings → Pages → Source: GitHub Actions**.
-El sitio queda en `https://<usuario>.github.io/<repo>/`; el `basePath` sale del nombre del repositorio.
+El sitio queda en <https://navarroaxel.github.io/edificio-ie1/>; el `basePath` sale del nombre del repositorio.
 
 En el export estático no hay servidor, así que no se usan las redirecciones de `next.config.ts` (`/monofasico` y `/trifasico`
 hacia las URL nuevas) ni `cacheComponents`; esas opciones solo valen para `npm run dev` y `npm run build` normales.
