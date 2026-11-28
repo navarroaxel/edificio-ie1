@@ -60,7 +60,7 @@ Método de la planilla `caida.xlsx` y del Anexo III:
 ## Documentos de origen
 
 Los datos salen de `unif-mono.pdf`, `unif-trif.pdf`, `sg.pdf`, `tabsg.pdf`, `montante.pdf`, `caida.xlsx` y los tres anexos
-(`Anexo I`, `II` y `III`, en Word). Los PDF y los Word **no se versionan** (están en `.gitignore`); se guardan en local.
+(`Anexo I`, `II` y `III`, en Word). Los PDF, los Word y la planilla **no se versionan** (están en `.gitignore`); se guardan en local.
 
 ## Publicación en GitHub Pages
 
