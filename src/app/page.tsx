@@ -1,69 +1,72 @@
-import Image from "next/image";
+import Link from "next/link";
+import { BUILDING, DROP, UF_LABEL, MONO_BANDS, TRI_BANDS, checkFeeder, floorsList, minimumSectionAt, sectionAt } from "@/data/electrical";
+
+const pct = (n: number) => n.toFixed(2).replace(".", ",") + " %";
+const amp = (n: number) => n.toFixed(1).replace(".", ",");
+
+function FeederTable({ supply, sections }: { supply: "mono" | "tri"; sections: number[] }) {
+  return (
+    <div className="mt-2 overflow-x-auto">
+      <table className="w-full border-collapse text-sm">
+        <thead>
+          <tr className="border-b text-left">
+            <th className="px-2 py-1">Piso</th><th className="px-2 py-1">I (A)</th><th className="px-2 py-1">L (m)</th>
+            {sections.map(s => <th key={s} className="px-2 py-1">ΔV {s} mm²</th>)}
+            <th className="px-2 py-1">Adoptado</th><th className="px-2 py-1">Mínimo que verifica</th>
+          </tr>
+        </thead>
+        <tbody>
+          {floorsList.map(f => {
+            const chosen = sectionAt(f, supply);
+            const first = checkFeeder(f, chosen, supply);
+            return (
+              <tr key={f} className="border-b">
+                <td className="px-2 py-1">{f}</td><td className="px-2 py-1">{amp(first.currentA)}</td><td className="px-2 py-1">{first.lengthM}</td>
+                {sections.map(s => { const r = checkFeeder(f, s, supply); return <td key={s} className={"px-2 py-1 " + (r.ok ? "" : "opacity-40 line-through")}>{pct(r.feederPct)}</td>; })}
+                <td className="px-2 py-1 font-semibold">{chosen} mm²</td><td className="px-2 py-1 opacity-75">{minimumSectionAt(f, supply)} mm²</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="mx-auto w-full max-w-[1400px] px-4 pb-8 pt-0"><div className="max-w-4xl">
+      <h1 className="text-2xl font-semibold">Resumen de la instalación</h1>
+      <p className="mt-1 text-sm opacity-75">
+        PB + {BUILDING.floors} pisos · por piso {BUILDING.monoPerFloor} UF de 3 ambientes y {BUILDING.triPerFloor} UF de 4 ambientes · sala de medidores en PB. GDE: grado de electrificación.
+      </p>
+
+      <h2 className="mt-6 text-lg font-semibold">Unifilares y tableros</h2>
+      <ul className="mt-2 list-disc space-y-1 pl-5">
+        <li><Link className="underline" href="/uf-3amb">{UF_LABEL.mono}</Link> — alimentador de {MONO_BANDS.map(b => `${b.mm2} mm² (pisos ${b.from} a ${b.to})`).join(", ")}; se elige el rango de pisos</li>
+        <li><Link className="underline" href="/uf-4amb">{UF_LABEL.tri}</Link> — alimentador de {TRI_BANDS.map(b => `${b.mm2} mm² (pisos ${b.from} a ${b.to})`).join(", ")}; se elige el rango de pisos</li>
+        <li><Link className="underline" href="/montantes">Esquema de montantes</Link> — de la sala de medidores a cada piso</li>
+        <li><Link className="underline" href="/servicios-generales">Servicios generales</Link> — bombas, ascensores, áreas comunes</li>
+      </ul>
+
+      <h2 className="mt-8 text-lg font-semibold">Descripción de la instalación</h2>
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+        <li>Edificio residencial de {BUILDING.floors} pisos y {BUILDING.floors * 4} unidades funcionales: por piso, dos deptos de 3 ambientes (monofásicos, grado de electrificación mínimo) y dos de 4 ambientes (trifásicos, totalmente eléctricos, grado superior), más servicios generales (ascensores, bombeo, iluminación común).</li>
+        <li>Acometida de EDENOR S.A. a la sala de medidores (PB): {BUILDING.floors * BUILDING.monoPerFloor} medidores monofásicos, {BUILDING.floors * BUILDING.triPerFloor} trifásicos (para no pasar a T2, más de 10 kW) y un trifásico para el tablero principal de servicios generales (TPSG).</li>
+        <li>Montantes verticales en dos columnas (conductores IRAM 2178) desde la sala de medidores hasta el TSUF de cada unidad; interior embutido en caño de acero rígido liviano (RL) con cobre IRAM NM 247-3 (Prysmian Superastic Flex).</li>
+        <li>Demanda (AEA 90364-7-771): 3 amb, 3 300 VA con coeficiente 1 y 15 A de proyecto; 4 amb, 10 980 VA (18 300 VA × 0,6).</li>
+      </ul>
+
+      <h2 className="mt-8 text-lg font-semibold">Caída de tensión del alimentador</h2>
+      <p className="mt-1 text-sm opacity-75">
+        ΔU = K·I·L·(R cos φ + X sen φ), K = 2 (mono) o √3 (tri), cos φ {DROP.cosPhi}, R y X del Anexo III. L = {DROP.meterToRiserM} m (medidor → montante) + {BUILDING.floorHeightM} m × piso + {DROP.riserToTsufMono} m (montante → TSUF). I = {DROP.designMonoA} A (mono) y {DROP.designTriA} A (tri). Límites AEA: alimentador &lt; {DROP.limitLightsPct} % y alimentador + circuito &lt; {DROP.limitLightsPct} % (luces) / {DROP.limitOthersPct} % (resto). Tachado = no verifica.
+        La sección adoptada es la del Anexo III (mono 4 mm² hasta el piso 5, 6 mm² hasta el 9 y 10 mm² desde el 10; tri 4 mm² hasta el piso 6 y 6 mm² desde el 7); con los R y X de ese mismo anexo la mínima que verifica es menor, así que lo adoptado queda del lado seguro.
+      </p>
+      <h3 className="mt-4 font-semibold">{UF_LABEL.mono}</h3>
+      <FeederTable supply="mono" sections={[4, 6, 10]} />
+      <h3 className="mt-4 font-semibold">{UF_LABEL.tri}</h3>
+      <FeederTable supply="tri" sections={[4, 6, 10]} />
+      <p className="mt-3 text-xs opacity-70">Los datos y el cálculo están en <code>src/data/electrical.ts</code>.</p>
+    </div></main>
   );
 }

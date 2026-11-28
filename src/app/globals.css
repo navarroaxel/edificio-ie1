@@ -1,26 +1,99 @@
 @import "tailwindcss";
 
+/* Paleta general: la de Tapalque (t3-designer), en claro y oscuro. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fffefa;
+  --foreground: #354139;
+  --muted: #66755f;
+  --border: #dce2d6;
+  --surface: #f0f3eb;
+  --accent: #506e40;
+  --accent-soft: #e8efde;
+  --tab-bar: #edf0e8; --tab-text: #566849; --tab-hover: #e1e7da; --tab-on: #fffefa; --tab-on-text: #405634; --tab-tag: #7d6a3a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #171e19;
+    --foreground: #e2e9de;
+    --muted: #adbba4;
+    --border: #45523f;
+    --surface: #2b362b;
+    --accent: #b1cf95;
+    --accent-soft: #35482b;
+    --tab-bar: #2b362b; --tab-text: #b9c8b0; --tab-hover: #35422f; --tab-on: #4a6140; --tab-on-text: #f1f6ec; --tab-tag: #e0c88f;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@layer base {
+  *, ::before, ::after { border-color: var(--border); }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  code { background: var(--accent-soft); border-radius: 4px; padding: 1px 4px; }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
+.ul-row-head { background: var(--accent-soft); }
+
+/* Unifilares y tableros: paleta de Tapalque (t3-designer). Fases: R marrón, S negro, T rojo; PE violeta. */
+:root {
+  --ph-r: #8a5a2b; --ph-s: #3b3f44; --ph-t: #b3402f;
+  --ul-ac: #5e7c4a; --ul-dc: #ad8748; --ul-axis: #8a967e; --ul-card: #f6f7f0; --ul-card-border: #e6eade; --ul-details-bg: #fffefaf5; --ul-pe: #b04a9a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ph-r: #d1a06a; --ph-s: #c3c9d0; --ph-t: #f08c7c;
+    --ul-ac: #b1cf95; --ul-dc: #d3ba83; --ul-axis: #a9b8a0; --ul-card: #2b362b; --ul-card-border: #45523f; --ul-details-bg: #222c24f5;
+  }
+}
+.ul-card { background: var(--ul-details-bg); border: 1px solid var(--ul-card-border); border-radius: 10px; padding: 18px 22px 22px; }
+.ul-svg { display: block; width: 100%; height: auto; color: var(--foreground); }
+.ul-node { fill: var(--ul-card); stroke: var(--ul-axis); stroke-width: 1.2; }
+.ul-line { stroke: currentColor; fill: none; }
+.ul-wire path { fill: none; stroke: var(--ul-ac); stroke-width: 2.2; stroke-linejoin: round; }
+.ul-pe { fill: none; stroke: var(--ul-pe); stroke-width: 1.6; stroke-dasharray: 6 4; stroke-linecap: round; }
+.ul-dot { fill: var(--ul-ac); }
+.ul-pe-dot { fill: var(--ul-pe); }
+.ul-box { fill: none; stroke: var(--ul-ac); stroke-width: 1.6; }
+.ul-title { fill: currentColor; font-size: 11.5px; font-weight: 560; }
+.ul-sub { fill: currentColor; fill-opacity: .78; font-size: 10.5px; }
+.ul-cell { fill: none; stroke: var(--ul-axis); stroke-width: .8; }
+.ul-scroll { overflow-x: auto; }
+.ul-rail { display: block; height: auto; padding: 3px 0; background: var(--ul-card); border: 1px solid var(--ul-card-border); border-radius: 5px; }
+.ul-module { fill: var(--ul-card); stroke: var(--ul-axis); stroke-width: 1; }
+@media print {
+  @page { size: A3 landscape; margin: 10mm; }
+  .no-print { display: none !important; }
+  body { background: #fff; color: #111; }
+}
+
+/* Esquema de montantes */
+.ul-label { fill: var(--ul-card); stroke: var(--ul-dc); stroke-width: 1; }
+.ul-board { fill: var(--ul-card); stroke: var(--ul-ac); stroke-width: 1.4; }
+.ul-bank { fill: none; stroke: var(--ul-ac); stroke-width: 1.6; }
+.ul-cell-m { fill: var(--ul-card); stroke: var(--ul-axis); stroke-width: .8; }
+.ul-floor { stroke: var(--ul-axis); stroke-width: 1; fill: none; }
+.ul-sep { stroke: var(--ul-axis); stroke-width: 1; stroke-dasharray: 10 8; fill: none; }
+.ul-pe-tick { stroke: var(--ul-dc); stroke-width: 1.6; fill: none; }
+
+/* Encabezado y botonera, como los de Tapalque. */
+.app-header { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 25px 0 20px; }
+.eyebrow { font-size: 10px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+.app-title { font-size: 25px; letter-spacing: -.065rem; font-weight: 620; margin: 5px 0 0; }
+.stage-label { font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-left: 10px; vertical-align: middle; }
+.workspace-switcher { display: flex; gap: 4px; margin: 0 0 16px; padding: 4px; border-radius: 7px; background: var(--tab-bar); width: fit-content; max-width: 100%; overflow-x: auto; }
+.workspace-switcher > :is(a, button) { flex-shrink: 0; white-space: nowrap; border: 0; border-radius: 4px; background: transparent; padding: 9px 17px; font: inherit; font-size: 11px; color: var(--tab-text); text-decoration: none; cursor: pointer; }
+.workspace-switcher > :is(a, button):hover:not([aria-pressed=true], [aria-current=page]) { background: var(--tab-hover); }
+.workspace-switcher > :is(a, button)[aria-pressed=true], .workspace-switcher > a[aria-current=page] { background: var(--tab-on); color: var(--tab-on-text); box-shadow: 0 1px 5px #35413912; }
+.workspace-switcher > :is(a, button) span { font-size: 8px; color: var(--tab-tag); margin-left: 8px; text-transform: uppercase; letter-spacing: .04em; }
+.workspace-switcher > :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

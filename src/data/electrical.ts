@@ -1,0 +1,429 @@
+/**
+ * Instalación eléctrica del edificio: datos de los unifilares y tableros.
+ *
+ * Los valores que no son dato de la consigna son decisiones de proyecto (AEA 90364, 220/380 V).
+ * La caída de tensión sigue la planilla `caida.xlsx` del proyecto: resistencia y reactancia
+ * tabuladas por sección, cos φ 0,85, longitud = medidor→montante + 3 m por piso + montante→TSUF,
+ * y verificación de alimentador + circuito (≤ 3 % en iluminación, ≤ 5 % en el resto).
+ */
+export type Phase = 'R' | 'S' | 'T'
+export const PHASE_COLOR: Record<Phase, string> = { R: 'var(--ph-r)', S: 'var(--ph-s)', T: 'var(--ph-t)' }
+
+export type CircuitKind = 'lights' | 'outlets' | 'ac' | 'motor' | 'other'
+
+export type Circuit = {
+  tag: string
+  name: string
+  kind: CircuitKind
+  /** Fases a las que está conectado: una (+N), o las tres. */
+  phases: readonly Phase[]
+  /** Polos del interruptor termomagnético. */
+  poles: 2 | 3 | 4
+  ratingA: number
+  curve: 'B' | 'C' | 'D'
+  cableMm2: number
+  /** Potencia conectada, VA (dato de proyecto). */
+  loadVA?: number
+  /** Cantidad de bocas del circuito. */
+  bocas?: number
+  /** Longitud del circuito desde el tablero hasta su última boca, m (planilla). */
+  lengthM?: number
+  /** Modelo de la térmica, si no es el del tablero. */
+  model?: string
+  /** Poder de corte de la térmica del circuito, kA, si no es el del tablero (4,5 kA). */
+  breakingKA?: number
+  /** Para motores: protección y maniobra propias. */
+  motor?: string
+}
+
+export type Rcd = { tag: string; poles: 2 | 4; ratingA: number; mA: number; type: 'A' | 'F' | 'AC'; /** Modelo, si no es el del tablero. */ model?: string }
+export type Group = { rcd: Rcd | null; circuits: readonly Circuit[] }
+/** Térmica: polos, corriente, curva y poder de corte. */
+export type Protection = { poles: 2 | 4; ratingA: number; curve: 'B' | 'C' | 'D'; breakingKA: number; /** Modelo, si no es el del tablero. */ model?: string }
+
+/** Un aparato del gabinete industrial: su rótulo en el esquema de montaje, el circuito o diferencial del unifilar que es, y sus módulos. */
+export type PanelItem = { code: string; ref?: string; poles: number; kind: 'rcd' | 'breaker' | 'main' | 'fuse' | 'meter' }
+export type PanelRow = { label: string; polesTotal: number; groups: readonly { caption: string; items: readonly PanelItem[] }[] }
+/** Gabinete industrial (esquema de montaje): filas de aparatos, lo que no es riel y los materiales. */
+export type IndustrialPanel = { rows: readonly PanelRow[]; extras: readonly string[]; legend: readonly string[]; notes: readonly string[] }
+
+export type BoardSpec = {
+  id: string
+  tag: string
+  title: string
+  subtitle: string
+  supply: 'monofásica 220 V' | 'trifásica 380/220 V'
+  /** Alimentador desde el medidor, en texto para el cartel. */
+  feeder: string
+  feederMm2: number
+  main: Protection
+  /** Diferencial principal del TSUF, en serie con la térmica general (los circuitos cuelgan de la barra, sin diferencial propio). */
+  mainRcd?: Rcd
+  /** TPUF: tablero de protección de la unidad funcional, junto al medidor en PB, con térmica y diferencial. */
+  tpuf?: { main: Protection; rcd: Rcd }
+  /** Marcas de los aparatos (térmicas y diferenciales) y del cable, para los carteles. */
+  models?: { itm: string; rcd: string; cable?: string }
+  /** Origen del alimentador por encima del medidor: de dónde viene y la toma de energía. */
+  source?: { from: string; cable: string; tap: string }
+  /** Disposición en el gabinete industrial, en lugar de las filas de riel genéricas. */
+  industrial?: IndustrialPanel
+  /** Dibuja la caja del tablero (con sus rótulos) aunque no haya TPUF. */
+  boxed?: boolean
+  /** Capacidad de las barras (por ejemplo '2x6 80A'), para el cartel. */
+  bus?: { primary?: string; secondary?: string }
+  /** Diámetro de la cañería del alimentador, mm. */
+  conduitMm?: number
+  /** Caída de tensión del alimentador, % (para sumarla a la de cada circuito). */
+  feederDropPct?: number
+  /** Corriente de diseño y largo del alimentador, para el cartel. */
+  feederA?: number
+  feederLengthM?: number
+  /** Módulos de 18 mm que ocupa el tablero (referencial) y por fila. */
+  modulesPerRow: number
+  groups: readonly Group[]
+  notes: readonly string[]
+}
+
+export const BREAKING_KA = 4.5
+export const RCD_MA = 30
+
+/* ------------------------------------------------------------------ */
+/* Edificio                                                            */
+/* ------------------------------------------------------------------ */
+
+export const BUILDING = {
+  floors: 11, // pisos sobre PB (confirmado: 11, como la planilla, el Anexo III y el esquema de montantes)
+  floorHeightM: 3, // altura entre pisos
+  monoPerFloor: 2, // 3 ambientes
+  triPerFloor: 2, // 4 ambientes
+}
+/** Nombres de proyecto de las unidades funcionales (GDE: grado de electrificación). */
+export const UF_LABEL = {
+  mono: 'UF 3 Ambientes (GDE Mínimo - Alimentación Monofásica)',
+  tri: 'UF 4 Ambientes (GDE Superior - Alimentación Trifásica)',
+} as const
+export const floorsList = Array.from({ length: BUILDING.floors }, (_, i) => i + 1)
+
+/* ------------------------------------------------------------------ */
+/* Circuitos                                                           */
+/* ------------------------------------------------------------------ */
+
+const c = (circuit: Circuit): Circuit => circuit
+
+const monoGroups: readonly Group[] = [
+  {
+    rcd: null,
+    circuits: [
+      c({ tag: 'C1', name: 'Iluminación de uso general 1', kind: 'lights', phases: ['R'], poles: 2, ratingA: 10, curve: 'C', cableMm2: 1.5, loadVA: 1300, bocas: 13, lengthM: 16 }),
+      c({ tag: 'C2', name: 'Tomacorrientes de uso general 1', kind: 'outlets', phases: ['R'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 2200, bocas: 15, lengthM: 22 }),
+    ],
+  },
+]
+
+const triGroups: readonly Group[] = [
+  {
+    rcd: { tag: 'ID-1', poles: 2, ratingA: 40, mA: RCD_MA, type: 'A', model: 'ABB FH202' },
+    circuits: [
+      c({ tag: 'C1', name: 'Iluminación de uso general 1', kind: 'lights', phases: ['R'], poles: 2, ratingA: 10, curve: 'C', cableMm2: 1.5, loadVA: 600, bocas: 6, lengthM: 15, model: 'ABB SH202' }),
+      c({ tag: 'C2', name: 'Tomacorrientes de uso general 1', kind: 'outlets', phases: ['R'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 2200, bocas: 11, lengthM: 20, model: 'ABB SH202' }),
+      c({ tag: 'C3', name: 'Tomacorrientes de uso especial 1', kind: 'outlets', phases: ['R'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 3300, bocas: 2, lengthM: 25, model: 'ABB SH202' }),
+    ],
+  },
+  {
+    rcd: { tag: 'ID-2', poles: 2, ratingA: 40, mA: RCD_MA, type: 'A', model: 'ABB FH202' },
+    circuits: [
+      c({ tag: 'C4', name: 'Iluminación de uso general 2', kind: 'lights', phases: ['S'], poles: 2, ratingA: 10, curve: 'C', cableMm2: 1.5, loadVA: 700, bocas: 7, lengthM: 18, model: 'ABB SH202' }),
+      c({ tag: 'C5', name: 'Tomacorrientes de uso general 2', kind: 'outlets', phases: ['S'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 2200, bocas: 11, lengthM: 21, model: 'ABB SH202' }),
+      c({ tag: 'C6', name: 'Tomacorrientes de uso especial 2', kind: 'outlets', phases: ['S'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 3300, bocas: 3, lengthM: 25, model: 'ABB SH202' }),
+    ],
+  },
+  {
+    rcd: { tag: 'ID-3', poles: 4, ratingA: 40, mA: RCD_MA, type: 'A', model: 'ABB FH204' },
+    circuits: [
+      c({ tag: 'C7', name: 'Alimentación de carga única', kind: 'other', phases: ['R', 'S', 'T'], poles: 4, ratingA: 25, curve: 'C', cableMm2: 6, loadVA: 6000, bocas: 1, lengthM: 8, model: 'ABB SH203' }),
+    ],
+  },
+]
+
+/* ------------------------------------------------------------------ */
+/* Caída de tensión (método de la planilla)                            */
+/* ------------------------------------------------------------------ */
+
+/** Cobre (Prysmian Superastic Flex, IRAM NM 247-3): R y X en Ω/km del Anexo III; corriente admisible en A de la planilla. */
+export const COPPER: Record<number, { iadm: number; r: number; x: number }> = {
+  1.5: { iadm: 13, r: 13.3, x: 0.189 },
+  2.5: { iadm: 21, r: 7.98, x: 0.189 },
+  4: { iadm: 28, r: 4.95, x: 0.189 },
+  6: { iadm: 36, r: 3.3, x: 0.18 },
+  10: { iadm: 50, r: 1.91, x: 0.17 },
+}
+export const DROP = {
+  /** Anexo III: medidor → montante 8 m, montante → TSUF 4 m (la planilla usaba 10 m y 8 m en el trifásico). */
+  meterToRiserM: 8,
+  riserToTsufMono: 4,
+  riserToTsufTri: 4,
+  /** Corriente de proyecto del alimentador, A (Anexo II: 3 300 VA / 220 V en monofásico; la carga única de 6 000 VA / 220 V, 27,3 A, en trifásico). */
+  designMonoA: 15,
+  designTriA: 27.3,
+  cosPhi: 0.85,
+  sinPhi: 0.53,
+  vPhase: 220,
+  vLine: 380,
+  /** Tope de la caída total (alimentador + circuito): iluminación 3 %, el resto 5 %. */
+  limitLightsPct: 3,
+  limitOthersPct: 5,
+}
+
+type Supply = 'mono' | 'tri'
+/** Caída de tensión en %: monofásica ida y vuelta (2) o trifásica (√3, sobre 380 V). */
+export function dropPct(currentA: number, lengthM: number, mm2: number, supply: Supply): number {
+  const { r, x } = COPPER[mm2]
+  const z = r * DROP.cosPhi + x * DROP.sinPhi
+  const volts = (supply === 'mono' ? 2 : Math.sqrt(3)) * currentA * (lengthM / 1000) * z
+  return (volts / (supply === 'mono' ? DROP.vPhase : DROP.vLine)) * 100
+}
+
+const allCircuits = (groups: readonly Group[]) => groups.flatMap(group => group.circuits)
+/** Corriente de un circuito, A: VA sobre 220 V (monofásico) o sobre √3·380 V (trifásico, por fase). */
+export const circuitCurrentA = (circuit: Circuit) => (circuit.loadVA ?? 0) / (circuit.phases.length === 3 ? Math.sqrt(3) * DROP.vLine : DROP.vPhase)
+/** Corriente de proyecto del alimentador, A (Anexo II). */
+export const designCurrentA = (_groups: readonly Group[], supply: Supply): number => (supply === 'mono' ? DROP.designMonoA : DROP.designTriA)
+export const feederLengthM = (floor: number, supply: Supply) =>
+  DROP.meterToRiserM + floor * BUILDING.floorHeightM + (supply === 'mono' ? DROP.riserToTsufMono : DROP.riserToTsufTri)
+
+const limitOf = (circuit: Circuit) => (circuit.kind === 'lights' ? DROP.limitLightsPct : DROP.limitOthersPct)
+/** Caída propia de un circuito, %. */
+export const circuitDropPct = (circuit: Circuit) =>
+  dropPct(circuitCurrentA(circuit), circuit.lengthM ?? 0, circuit.cableMm2, circuit.phases.length === 3 ? 'tri' : 'mono')
+
+const GROUPS: Record<Supply, readonly Group[]> = { mono: monoGroups, tri: triGroups }
+const SECTIONS: Record<Supply, readonly number[]> = { mono: [4, 6, 10], tri: [4, 6, 10] }
+
+/** Verificación del alimentador de un piso con una sección: corriente, su caída (< 3 %) y la caída total de cada circuito. */
+export function checkFeeder(floor: number, mm2: number, supply: Supply) {
+  const groups = GROUPS[supply]
+  const currentA = designCurrentA(groups, supply), lengthM = feederLengthM(floor, supply)
+  const feederPct = dropPct(currentA, lengthM, mm2, supply)
+  const circuits = allCircuits(groups).map(item => ({ circuit: item, totalPct: feederPct + circuitDropPct(item), limit: limitOf(item) }))
+  const ok = currentA < COPPER[mm2].iadm && feederPct < DROP.limitLightsPct && circuits.every(item => item.totalPct < item.limit)
+  return { floor, mm2, currentA, lengthM, feederPct, circuits, ok }
+}
+/** La menor sección que verifica en ese piso con los parámetros del Anexo III (si ninguna, la mayor disponible). */
+export const minimumSectionAt = (floor: number, supply: Supply) => SECTIONS[supply].find(mm2 => checkFeeder(floor, mm2, supply).ok) ?? SECTIONS[supply].at(-1)!
+
+/**
+ * Secciones adoptadas (Anexo III, decisión de proyecto): [sección, hasta qué piso]. Son las de la planilla, que
+ * usaba R y X mayores y 10 m hasta el montante; con los parámetros del propio anexo la mínima que verifica es menor,
+ * así que lo adoptado queda del lado conservador. El anexo y el edificio llegan al piso 11.
+ */
+const ADOPTED: Record<Supply, readonly (readonly [number, number])[]> = {
+  mono: [[4, 5], [6, 9], [10, 11]],
+  tri: [[4, 6], [6, 11]],
+}
+export const sectionAt = (floor: number, supply: Supply) => ADOPTED[supply].find(([, upTo]) => floor <= upTo)![0]
+
+/** Tramos de pisos que resultan para cada sección. */
+export const bands = (supply: Supply) =>
+  SECTIONS[supply].map(mm2 => {
+    const floors = floorsList.filter(floor => sectionAt(floor, supply) === mm2)
+    return { mm2, floors, from: floors[0], to: floors.at(-1)! }
+  }).filter(band => band.floors.length > 0)
+export const MONO_BANDS = bands('mono')
+export const TRI_BANDS = bands('tri')
+export const bandOf = (supply: Supply, mm2: number) => {
+  const band = bands(supply).find(item => item.mm2 === mm2)
+  if (!band) throw new Error(`Sección sin tramo de pisos: ${mm2} mm²`)
+  return band
+}
+export const floorsLabel = (supply: Supply, mm2: number) => { const { from, to } = bandOf(supply, mm2); return from === to ? `piso ${from}` : `pisos ${from} a ${to}` }
+const worstFloor = (supply: Supply, mm2: number) => bandOf(supply, mm2).to
+
+/* ------------------------------------------------------------------ */
+/* Tableros de los deptos                                              */
+/* ------------------------------------------------------------------ */
+
+const fmtPct = (n: number) => n.toFixed(2).replace('.', ',')
+const conduitFor = (mm2: number) => (mm2 >= 10 ? 32 : 25)
+
+export const monoBoard = (mm2: number): BoardSpec => {
+  const floor = worstFloor('mono', mm2)
+  const check = checkFeeder(floor, mm2, 'mono')
+  const main: Protection = { poles: 2, ratingA: 25, curve: 'C', breakingKA: 6 }
+  const rcd: Rcd = { tag: 'ID', poles: 2, ratingA: 40, mA: RCD_MA, type: 'A' }
+  const conduitMm = conduitFor(mm2)
+  return {
+    id: `monofasico-${mm2}`,
+    tag: 'TSUF',
+    title: UF_LABEL.mono,
+    subtitle: `${floorsLabel('mono', mm2)} · alimentador de ${mm2} mm² desde la sala de medidores (PB)`,
+    supply: 'monofásica 220 V',
+    feeder: `2x${mm2} mm² + PE=1x${mm2} mm²`,
+    feederMm2: mm2,
+    main,
+    mainRcd: { ...rcd, tag: 'ID principal' },
+    tpuf: { main, rcd },
+    models: { itm: 'ABB SH202', rcd: 'ABB FH202', cable: 'Prysmian' },
+    conduitMm,
+    bus: { secondary: '2x4 80A' },
+    feederDropPct: check.feederPct,
+    feederA: check.currentA,
+    feederLengthM: check.lengthM,
+    modulesPerRow: 12,
+    groups: monoGroups,
+    notes: [
+      `Alimentador de ${mm2} mm² en Ø${conduitMm} mm para ${floorsLabel('mono', mm2)}. Caso más desfavorable (piso ${floor}): ${fmtFloat(check.currentA)} A, ${check.lengthM} m (${DROP.meterToRiserM} m al montante + ${floor * BUILDING.floorHeightM} m de subida + ${DROP.riserToTsufMono} m al TSUF), caída ${fmtPct(check.feederPct)} %.`,
+      `Con el circuito, la caída total es ${check.circuits.map(item => `${item.circuit.tag} ${fmtPct(item.totalPct)} % (máx. ${item.limit} %)`).join(' y ')}. La sección sube con la altura; el resto del unifilar es igual en todos los pisos.`,
+      'TPUF (junto al medidor, en PB): térmica 2x25A + diferencial 2x40A 30 mA. TSUF (en el depto): principal 2x25A, diferencial principal 2x40A 30 mA / 30 ms y circuitos C1 y C2 desde la barra secundaria. Total conectado: 3 500 VA.',
+    ],
+  }
+}
+const fmtFloat = (n: number) => n.toFixed(1).replace('.', ',')
+
+export const triBoard = (mm2: number): BoardSpec => {
+  const floor = worstFloor('tri', mm2)
+  const check = checkFeeder(floor, mm2, 'tri')
+  const main: Protection = { poles: 4, ratingA: 32, curve: 'C', breakingKA: 6 }
+  const conduitMm = mm2 >= 6 ? 40 : 32
+  return {
+    id: `trifasico-${mm2}`,
+    tag: 'TSUF',
+    title: UF_LABEL.tri,
+    subtitle: `${floorsLabel('tri', mm2)} · alimentador de ${mm2} mm² desde la sala de medidores (PB)`,
+    supply: 'trifásica 380/220 V',
+    feeder: `4x${mm2} mm² + PE=1x${mm2} mm²`,
+    feederMm2: mm2,
+    main,
+    tpuf: { main, rcd: { tag: 'ID', poles: 4, ratingA: 40, mA: RCD_MA, type: 'A' } },
+    models: { itm: 'ABB SH204', rcd: 'ABB FH204', cable: 'Prysmian' },
+    bus: { primary: '2x6 80A', secondary: '2x6 80A' },
+    conduitMm,
+    feederDropPct: check.feederPct,
+    feederA: check.currentA,
+    feederLengthM: check.lengthM,
+    modulesPerRow: 18,
+    groups: triGroups,
+    notes: [
+      `Alimentador de ${mm2} mm² en Ø${conduitMm} mm para ${floorsLabel('tri', mm2)}. Caso más desfavorable (piso ${floor}): ${fmtFloat(check.currentA)} A (corriente de proyecto del Anexo II), ${check.lengthM} m, caída ${fmtPct(check.feederPct)} % sobre 380 V.`,
+      'Desde la barra primaria cuelgan tres ramas, cada una con su diferencial de 30 mA / 30 ms: R (C1, C2, C3: 6 100 VA), S (C4, C5, C6: 6 200 VA) y C7, la carga única de 6 000 VA (FH204 4x40A, térmica 4x25A).',
+      `Con el circuito, la caída total es ${check.circuits.map(item => `${item.circuit.tag} ${fmtPct(item.totalPct)} %`).join(', ')} (máx. 3 % en iluminación, 5 % en el resto).`,
+    ],
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Servicios generales (bombas, ascensores, áreas comunes)             */
+/* ------------------------------------------------------------------ */
+
+const RCD_SG = (tag: string, poles: 2 | 4, ratingA: number): Rcd => ({ tag, poles, ratingA, mA: RCD_MA, type: 'A', model: 'Siemens 5SM1' })
+const sg = (tag: string, name: string, kind: CircuitKind, phases: readonly Phase[], poles: 2 | 3 | 4, ratingA: number, curve: 'C' | 'D', cableMm2: number, loadVA: number, bocas: number): Circuit =>
+  ({ tag, name, kind, phases, poles, ratingA, curve, cableMm2, loadVA, bocas, breakingKA: 3 })
+const ALL: readonly Phase[] = ['R', 'S', 'T']
+
+/**
+ * Servicios generales: el tablero y sus 16 circuitos, del unifilar de servicios generales (sg.pdf). Los aparatos son Siemens: la térmica
+ * general 5SX6, los diferenciales 5SM1 y las térmicas de salida 5SQ2 (3 kA). Cada rama de la barra primaria tiene su diferencial: uno para
+ * cada ascensor (4x40A), uno para la bomba y el banco de capacitores (4x40A) y uno de 2x63A para cada fase (R, S y T) con la iluminación y los tomas.
+ */
+export const servicesBoard: BoardSpec = {
+  id: 'servicios-generales',
+  tag: 'TPSG',
+  title: 'Servicios generales (TPSG)',
+  subtitle: 'ascensores, bombeo, iluminación y tomas comunes · medidor trifásico propio en la sala de medidores (PB)',
+  supply: 'trifásica 380/220 V',
+  feeder: '4x16 mm² + PE=1x16 mm²',
+  feederMm2: 16,
+  conduitMm: 34,
+  boxed: true,
+  industrial: {
+    rows: [
+      { label: 'Cabecera', polesTotal: 24, groups: [{ caption: 'Principal y medición', items: [
+        { code: 'QG', ref: 'main', poles: 4, kind: 'main' }, { code: 'F1', poles: 1, kind: 'fuse' }, { code: 'F2', poles: 1, kind: 'fuse' }, { code: 'F3', poles: 1, kind: 'fuse' }, { code: 'MA1', poles: 3, kind: 'meter' },
+      ] }] },
+      { label: 'Fila 1 · 24 polos', polesTotal: 24, groups: [
+        { caption: 'FASE R', items: [{ code: 'D1', ref: 'ID-3', poles: 2, kind: 'rcd' }, { code: 'Q1', ref: 'C3', poles: 2, kind: 'breaker' }, { code: 'Q2', ref: 'C4', poles: 2, kind: 'breaker' }, { code: 'Q3', ref: 'C5', poles: 2, kind: 'breaker' }, { code: 'Q4', ref: 'C6', poles: 2, kind: 'breaker' }] },
+        { caption: 'FASE S', items: [{ code: 'D2', ref: 'ID-4', poles: 2, kind: 'rcd' }, { code: 'Q5', ref: 'C7', poles: 2, kind: 'breaker' }, { code: 'Q6', ref: 'C8', poles: 2, kind: 'breaker' }, { code: 'Q7', ref: 'C9', poles: 2, kind: 'breaker' }, { code: 'Q8', ref: 'C10', poles: 2, kind: 'breaker' }] },
+      ] },
+      { label: 'Fila 2 · 24 polos', polesTotal: 24, groups: [
+        { caption: 'FASE T', items: [{ code: 'D3', ref: 'ID-5', poles: 2, kind: 'rcd' }, { code: 'Q9', ref: 'C11', poles: 2, kind: 'breaker' }, { code: 'Q10', ref: 'C12', poles: 2, kind: 'breaker' }, { code: 'Q11', ref: 'C13', poles: 2, kind: 'breaker' }, { code: 'Q12', ref: 'C14', poles: 2, kind: 'breaker' }] },
+        { caption: 'BOMBA DE AGUA', items: [{ code: 'D4', ref: 'ID-6', poles: 4, kind: 'rcd' }, { code: 'Q16', ref: 'C15', poles: 4, kind: 'breaker' }] },
+      ] },
+      { label: 'Fila 3 · 24 polos', polesTotal: 24, groups: [
+        { caption: 'ASCENSOR 1', items: [{ code: 'D5', ref: 'ID-1', poles: 4, kind: 'rcd' }, { code: 'Q13', ref: 'C1', poles: 4, kind: 'breaker' }] },
+        { caption: 'ASCENSOR 2', items: [{ code: 'D6', ref: 'ID-2', poles: 4, kind: 'rcd' }, { code: 'Q14', ref: 'C2', poles: 4, kind: 'breaker' }] },
+        { caption: 'CAPACITORES', items: [{ code: 'Q15', ref: 'C16', poles: 4, kind: 'breaker' }] },
+      ] },
+    ],
+    extras: ['T1, T2 y T3: transformadores de corriente del analizador MA1', 'Bornera de salida y barra de P.A.T. (③) en la parte superior'],
+    legend: ['① Barras de Cu 15x5 mm - 8xØM5 c/aislador ITAL JB20R', '② Distribuidor 412125A (12 salidas)', '③ Barra de Cu 15x5 mm - 14xØM5 (P.A.T.), fija en cabezal'],
+    notes: [
+      'Gabinete industrial de dos cuerpos con puerta. En el frente, el cuerpo superior tiene 6 polos y 3 polos (MA1) en cabecera y tres filas de 24 polos; el cuerpo inferior, 4 polos y dos filas de 24 polos de reserva.',
+      'Canales de cableado CK070-70, CK040-70 y CK030-70 entre las filas.',
+      'El esquema de montaje rotula Q1 tanto al interruptor principal como al primero de la fila 1 (aquí el principal es QG), y Q8 al último de la fila 2, que por la numeración (Q1 a Q15) sería el Q16. Los bloques de los ascensores, la bomba y los capacitores ocupan 4 módulos, aunque el unifilar los dibuja tripolares.',
+    ],
+  },
+  source: { from: 'De acometida EDENOR', cable: '1 Sx(4x16) mm²', tap: 'Toma de energía serv. auxiliares (3x100)A' },
+  main: { poles: 4, ratingA: 63, curve: 'C', breakingKA: 6, model: 'Siemens 5SX6' },
+  models: { itm: 'Siemens 5SQ2', rcd: 'Siemens 5SM1' },
+  modulesPerRow: 24,
+  groups: [
+    { rcd: RCD_SG('ID-1', 4, 40), circuits: [sg('C1', 'Alimentación ascensor I', 'motor', ALL, 3, 32, 'D', 10, 5150, 1)] },
+    { rcd: RCD_SG('ID-2', 4, 40), circuits: [sg('C2', 'Alimentación ascensor II', 'motor', ALL, 3, 32, 'D', 10, 5150, 1)] },
+    {
+      rcd: RCD_SG('ID-3', 2, 63),
+      circuits: [
+        sg('C3', 'Luz de cabina ascensor I', 'lights', ['R'], 2, 10, 'C', 1.5, 82.5, 1),
+        sg('C4', 'Luz de cabina ascensor II', 'lights', ['R'], 2, 10, 'C', 1.5, 82.5, 1),
+        sg('C5', 'Iluminación hall de entrada', 'lights', ['R'], 2, 10, 'C', 1.5, 412.5, 5),
+        sg('C6', 'Alimentación balizamiento', 'lights', ['R'], 2, 10, 'C', 1.5, 82.5, 1),
+      ],
+    },
+    {
+      rcd: RCD_SG('ID-4', 2, 63),
+      circuits: [
+        sg('C7', 'Ilum. incinerador, azotea y sala de máquinas', 'lights', ['S'], 2, 10, 'C', 1.5, 1237.5, 15),
+        sg('C8', 'Iluminación escalera (PB al 11)', 'lights', ['S'], 2, 10, 'C', 1.5, 990, 12),
+        sg('C9', 'Tomacorriente (TUG) portero eléctrico', 'outlets', ['S'], 2, 10, 'C', 1.5, 2200, 1),
+        sg('C10', 'Iluminación farolas exteriores', 'lights', ['S'], 2, 16, 'C', 2.5, 247.5, 3),
+      ],
+    },
+    {
+      rcd: RCD_SG('ID-5', 2, 63),
+      circuits: [
+        sg('C11', 'Ilumi. palieres (PB al 11)', 'lights', ['T'], 2, 10, 'C', 1.5, 990, 12),
+        sg('C12', 'Tomacorriente (TUG) video cable', 'outlets', ['T'], 2, 10, 'C', 1.5, 2200, 1),
+        sg('C13', 'Tomacorriente (TUE) iluminación de emergencia', 'outlets', ['T'], 2, 16, 'C', 2.5, 2750, 1),
+        sg('C14', 'Tomacorrientes (TUE) exteriores', 'outlets', ['T'], 2, 16, 'C', 2.5, 2750, 3),
+      ],
+    },
+    {
+      rcd: RCD_SG('ID-6', 4, 40),
+      circuits: [
+        sg('C15', 'Alimentación bomba de agua', 'motor', ALL, 3, 16, 'C', 2.5, 2200, 1),
+        sg('C16', 'Banco de capacitores', 'other', ALL, 3, 25, 'C', 2.5, 2200, 1),
+      ],
+    },
+  ],
+  notes: [
+    'Acometida de EDENOR (1 Sx 4x16 mm²) a la toma de energía de servicios auxiliares (3x100)A, medidor trifásico propio y alimentador de 4x16 mm² + PE de 16 mm² en cañería Ø34, hasta la térmica general Siemens 5SX6 4x63A curva C, 6 kA.',
+    'De la barra primaria cuelgan seis ramas, cada una con su diferencial de 30 mA / 30 ms: uno por ascensor (4x40A), uno para la bomba de agua y el banco de capacitores (4x40A), y uno de 2x63A por cada fase (R, S y T) con la iluminación y los tomas comunes.',
+    'Las térmicas de salida son Siemens 5SQ2 con 3 kA de poder de corte: los ascensores (3x32A curva D, 4x10 mm²), la bomba (3x16A, 4x2,5 mm²) y el banco de capacitores (3x25A, 4x2,5 mm²) son tripolares; los demás circuitos son bipolares de 10 o 16 A.',
+    'Las potencias por fase de los circuitos monofásicos quedan muy desparejas: R 660 W, S 4 675 W y T 8 690 W.',
+    'El banco de capacitores (C16) tiene una térmica de 25 A con cable de 2,5 mm²: ese cable admite menos de lo que deja pasar la térmica, así que no queda protegido.',
+    'El dibujo agrega un dispositivo «Aut.» en serie con C11 (iluminación de palieres). El esquema de montantes llama TGSER a este tablero.',
+  ],
+}
+
+/* ------------------------------------------------------------------ */
+/* Cálculos de tablero                                                 */
+/* ------------------------------------------------------------------ */
+
+export const boardCircuits = (board: BoardSpec) => board.groups.flatMap(group => group.circuits)
+export const connectedVA = (board: BoardSpec) => boardCircuits(board).reduce((sum, item) => sum + (item.loadVA ?? 0), 0)
+/** Módulos de 18 mm: general + diferenciales + circuitos (uno por polo). */
+export const boardModules = (board: BoardSpec) =>
+  board.main.poles + (board.mainRcd?.poles ?? 0) + board.groups.reduce((sum, group) => sum + (group.rcd?.poles ?? 0) + group.circuits.reduce((s, item) => s + item.poles, 0), 0)
+/** Conductor de tierra de un circuito: el de la fase, con 2,5 mm² de mínimo. */
+export const earthMm2 = (circuit: Circuit) => Math.max(2.5, circuit.cableMm2)
+/** Caída total (alimentador + circuito) de un circuito del tablero, %, o undefined si el tablero no tiene su caída calculada. */
+export const totalDropPct = (board: BoardSpec, circuit: Circuit) =>
+  board.feederDropPct === undefined ? undefined : board.feederDropPct + circuitDropPct(circuit)
