@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# documentos de origen del trabajo (no se versionan)
+*.pdf
+*.docx
