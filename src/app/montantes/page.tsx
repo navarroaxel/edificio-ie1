@@ -12,7 +12,7 @@ export default function Page() {
       <section className="mt-6">
         <h2 className="mb-2 text-lg font-semibold">Notas</h2>
         <ul className="list-disc space-y-1 pl-5 text-sm">
-          <li>Cada piso tiene dos conductos Ø25 RL: el de los monofásicos A y B (2 conductores + PE, 4, 6 o 10 mm² según el piso) y el de los trifásicos C y D (4 conductores + PE, 4 o 6 mm²). Las secciones son las adoptadas en el Anexo III.</li>
+          <li>Cada piso tiene dos conductos Ø25 RL: el de los monofásicos A y B (2 conductores + PE, 4, 6 o 10 mm² según el piso) y el de los trifásicos C y D (4 conductores + PE, 6 mm² en todos los pisos). Las secciones son las de la planilla de caída de tensión (caida.xlsx).</li>
           <li>Las cantidades de conductos de PB (por sección) salen de esas secciones: 2 conductos por piso y por tipo de depto.</li>
           <li>La montante de servicios generales sale del tablero TGSER (medidor trifásico propio, alimentador 4x16 mm²) y lleva el alimentador de los ascensores (4x10 mm² cada uno) al tablero TS Asc. de la sala de máquinas, y el del tablero de bombas TS BBA (4x2,5 mm²).</li>
           <li>Los medidores se muestran agrupados como en el esquema: dos bancos trifásicos y uno monofásico, más el medidor de servicios generales.</li>

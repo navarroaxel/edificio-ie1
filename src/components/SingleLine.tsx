@@ -1,4 +1,4 @@
-import { BREAKING_KA, PHASE_COLOR, circuitCurrentA, earthMm2, totalDropPct, type BoardSpec, type Circuit, type Phase } from "@/data/electrical";
+import { BREAKING_KA, PHASE_COLOR, RCD_TRIP_MS, circuitCalcA, circuitIcon, earthMm2, totalDropPct, type BoardSpec, type Circuit, type Phase } from "@/data/electrical";
 
 /**
  * Unifilar de un tablero, de arriba hacia abajo: medidor → alimentador → térmica general → barra →
@@ -156,7 +156,9 @@ export function SingleLine({ board }: { board: BoardSpec }) {
   const loadY = boxBottom + 34;
   const tableTop = loadY + 32;
   const circuits = cols.flatMap(p => p.group.circuits);
-  const maxDest = Math.max(...circuits.map(c => wrap(c.name).length));
+  /** El destino en líneas: el emoji va pegado a la primera palabra. */
+  const destLines = (c: Circuit) => { const lines = wrap(c.name); const icon = circuitIcon(c); if (icon) lines[0] = `${icon} ${lines[0]}`; return lines; };
+  const maxDest = Math.max(...circuits.map(c => destLines(c).length));
   const hasDrop = board.feederDropPct !== undefined;
   const terminalsOf = (circuit: Circuit) => {
     const n = circuits.indexOf(circuit) + 1;
@@ -168,7 +170,7 @@ export function SingleLine({ board }: { board: BoardSpec }) {
   const rowY = (i: number) => tableTop + heights.slice(0, i).reduce((sum, h) => sum + h, 0);
   const height = rowY(heights.length) + 10;
   const itm = (label: string, p: { poles: number; ratingA: number; curve: string; breakingKA: number; model?: string }) => [label, ...(models ? [p.model ?? models.itm] : []), `${rating(p)} ${p.curve}`, `${fmt(p.breakingKA)} kA`];
-  const rcdLines = (r: NonNullable<BoardSpec["mainRcd"]>) => [r.tag, ...(models ? [r.model ?? models.rcd] : []), `${r.poles}x${r.ratingA}A`, `ΔI=${r.mA} mA · tipo ${r.type}`, "t=30 ms"];
+  const rcdLines = (r: NonNullable<BoardSpec["mainRcd"]>) => [r.tag, ...(models ? [r.model ?? models.rcd] : []), `${r.poles}x${r.ratingA}A`, `ΔI=${r.mA} mA · tipo ${r.type}`, `t=${RCD_TRIP_MS} ms`];
   const ticks = (y: number) => (
     <path className="ul-line" d={Array.from({ length: board.supply.startsWith("tri") ? 4 : 2 }, (_, n) => `M${trunk - 6} ${y + n * 5}l12 -4`).join("")} />
   );
@@ -306,7 +308,7 @@ export function SingleLine({ board }: { board: BoardSpec }) {
           <Txt key="c" x={x} y={0} cls="title">{c.tag}</Txt>,
           <Txt key="b" x={x} y={0}>{c.bocas ?? "—"}</Txt>,
           <Txt key="p" x={x} y={0}>{c.loadVA !== undefined ? fmt(c.loadVA) : "—"}</Txt>,
-          <Txt key="i" x={x} y={0}>{c.loadVA ? fmt(Math.round(circuitCurrentA(c) * 10) / 10) : "—"}</Txt>,
+          <Txt key="i" x={x} y={0}>{c.loadVA ? fmt(Math.round(circuitCalcA(c) * 100) / 100) : "—"}</Txt>,
           ...(circuits.some(cc => cc.lengthM !== undefined) ? [<Txt key="l" x={x} y={0}>{c.lengthM ?? "—"}</Txt>] : []),
           <text key="f" x={x} y={0} textAnchor="middle" className="ul-sub" fontFamily={FONT}>{c.phases.map(p => <tspan key={p} fill={PHASE_COLOR[p]} fontWeight={700}>{p}{" "}</tspan>)}</text>,
           ...(models?.cable ? [<Txt key="t" x={x} y={0}>{models.cable}</Txt>] : []),
@@ -320,7 +322,7 @@ export function SingleLine({ board }: { board: BoardSpec }) {
           <g key={c.tag}>
             <path className="ul-cell" d={`M${x - SL.col / 2} ${tableTop}V${rowY(heights.length)}`} />
             {cells.map((cell, i) => <g key={i} transform={`translate(0 ${rowY(i) + 12.5})`}>{cell}</g>)}
-            {wrap(c.name).map((line, n) => <Txt key={n} x={x} y={rowY(heights.length - 1) + 13 + n * 12}>{line}</Txt>)}
+            {destLines(c).map((line, n) => <Txt key={n} x={x} y={rowY(heights.length - 1) + 13 + n * 12}>{line}</Txt>)}
           </g>
         );
       })}
