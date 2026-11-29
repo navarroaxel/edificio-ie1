@@ -46,6 +46,8 @@ export default function Home() {
         <li><Link className="underline" href="/uf-3amb">{UF_LABEL.mono}</Link> — alimentador de {MONO_BANDS.map(b => `${b.mm2} mm² (pisos ${b.from} a ${b.to})`).join(", ")}; se elige el rango de pisos</li>
         <li><Link className="underline" href="/uf-4amb">{UF_LABEL.tri}</Link> — alimentador de {TRI_BANDS.map(b => `${b.mm2} mm² (pisos ${b.from} a ${b.to})`).join(", ")}; se elige el rango de pisos</li>
         <li><Link className="underline" href="/caida-de-tension">Caída de tensión interactiva</Link> — cambiá los parámetros y mirá qué sección verifica en cada piso</li>
+        <li><Link className="underline" href="/conductores">Ficha del conductor</Link> — cables Prysmian elegidos, datos de la guía y sección por piso</li>
+        <li><Link className="underline" href="/decisiones">Decisiones de diseño</Link> — preguntas y respuestas para estudiar la presentación</li>
         <li><Link className="underline" href="/montantes">Esquema de montantes</Link> — de la sala de medidores a cada piso</li>
         <li><Link className="underline" href="/servicios-generales">Servicios generales</Link> — bombas, ascensores, áreas comunes</li>
       </ul>
@@ -60,8 +62,8 @@ export default function Home() {
 
       <h2 className="mt-8 text-lg font-semibold">Caída de tensión del alimentador</h2>
       <p className="mt-1 text-sm opacity-75">
-        ΔU = K·I·L·(R cos φ + X sen φ), K = 2 (mono) o √3 (tri), cos φ {DROP.cosPhi}, R y X del Anexo III. L = {DROP.meterToRiserM} m (medidor → montante) + {BUILDING.floorHeightM} m × piso + {DROP.riserToTsufMono} m (montante → TSUF). I = {DROP.designMonoA} A (mono) y {DROP.designTriA} A (tri). Límites AEA: alimentador &lt; {DROP.limitLightsPct} % y alimentador + circuito &lt; {DROP.limitLightsPct} % (luces) / {DROP.limitOthersPct} % (resto). Tachado = no verifica.
-        La sección adoptada es la del Anexo III (mono 4 mm² hasta el piso 5, 6 mm² hasta el 9 y 10 mm² desde el 10; tri 4 mm² hasta el piso 6 y 6 mm² desde el 7); con los R y X de ese mismo anexo la mínima que verifica es menor, así que lo adoptado queda del lado seguro.
+        ΔU = K·I·L·(R cos φ + X sen φ), K = 2 (mono) o 1,73 (tri), cos φ {DROP.cosPhi}, R (a 70 °C) y X de la guía Prysmian. L = {DROP.meterToRiserM} m (medidor → montante) + {BUILDING.floorHeightM} m × piso + {DROP.riserToTsufMono} m (montante → TSUF; {DROP.riserToTsufTri} m en 4 ambientes). I = {DROP.designMonoA} A (mono) y {DROP.designTriA} A (tri). Iadm con 2 conductores cargados en monofásico y con 3 en trifásico. Límites AEA: alimentador &lt; {DROP.limitLightsPct} % y alimentador + circuito &lt; {DROP.limitLightsPct} % (luces) / {DROP.limitOthersPct} % (resto). Tachado = no verifica.
+        La sección adoptada es la de la planilla (3 ambientes: 4 mm² hasta el piso 5, 6 mm² hasta el 9 y 10 mm² desde el 10; 4 ambientes: 6 mm² en todos los pisos, porque con 3 conductores cargados 4 mm² admite 25 A y el alimentador lleva 27,27 A).
       </p>
       <h3 className="mt-4 font-semibold">{UF_LABEL.mono}</h3>
       <FeederTable supply="mono" sections={[4, 6, 10]} />

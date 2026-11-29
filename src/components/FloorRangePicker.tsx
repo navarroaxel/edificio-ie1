@@ -14,7 +14,7 @@ export function FloorRangePicker({ supply }: { supply: "mono" | "tri" }) {
   const board = supply === "mono" ? monoBoard(mm2) : triBoard(mm2);
   return (
     <>
-      <div role="group" aria-label="Rango de pisos" className="workspace-switcher no-print">
+      {bands.length > 1 && <div role="group" aria-label="Rango de pisos" className="workspace-switcher no-print">
         {bands.map(band => {
           const on = band.mm2 === mm2;
           return (
@@ -24,7 +24,7 @@ export function FloorRangePicker({ supply }: { supply: "mono" | "tri" }) {
             </button>
           );
         })}
-      </div>
+      </div>}
       <BoardView board={board} />
     </>
   );

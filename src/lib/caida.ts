@@ -1,11 +1,12 @@
 /**
- * Caída de tensión como en la planilla (caida.xlsx), con funciones puras y parámetros editables:
- * ΔU = K · I · L · (R cos φ + X sen φ), K = 2 (monofásico) o √3 (trifásico), con L en km.
- * El alimentador (medidor → montante → TSUF) y cada circuito se verifican por separado y en suma.
+ * Caída de tensión como en la planilla (caida.xlsx), con funciones puras y parámetros editables.
+ * - Alimentador (medidor → montante → TSUF): ΔU = K · I · L · (R cos φ + X sen φ), K = 2 (monofásico) o 1,73 (trifásico), L en km.
+ * - Circuitos de la UF: ΔU = GDC · I · L / 1000, con el gradiente de caída (GDC) del cable, en V/(A·km).
+ * - Se verifica I < Iadm, la caída del alimentador, y la caída total (circuito + alimentador) contra el límite de cada circuito.
  */
 export type Supply = "mono" | "tri";
-/** Cobre en cañería: corriente admisible (A), resistencia y reactancia (Ω/km). */
-export type Conductor = { iadm: number; r: number; x: number };
+/** Cobre en cañería (Guía Técnica Prysmian 2016). `iadm`: 2 conductores cargados + PE; `iadm3`: 3 conductores cargados + PE. R y X solo para los alimentadores. */
+export type Conductor = { iadm: number; iadm3: number; gdc: number; r?: number; x?: number };
 export type Params = {
   floors: number;
   floorHeightM: number;
@@ -25,13 +26,18 @@ export type CircuitIn = { tag: string; name: string; lights: boolean; threePhase
 
 export const V_PHASE = 220;
 export const V_LINE = 380;
+/** K de la planilla para el trifásico (≈ √3). */
+export const K_TRI = 1.73;
 
-const k = (supply: Supply) => (supply === "mono" ? 2 : Math.sqrt(3));
-const volts = (supply: Supply, currentA: number, lengthM: number, c: Conductor, cosPhi: number) =>
-  k(supply) * currentA * (lengthM / 1000) * (c.r * cosPhi + c.x * Math.sqrt(1 - cosPhi ** 2));
-const pct = (supply: Supply, v: number) => (v / (supply === "mono" ? V_PHASE : V_LINE)) * 100;
+const k = (supply: Supply) => (supply === "mono" ? 2 : K_TRI);
+const sinPhi = (cosPhi: number) => Math.sqrt(1 - cosPhi ** 2);
+const feederVolts = (supply: Supply, currentA: number, lengthM: number, c: Conductor, cosPhi: number) =>
+  k(supply) * currentA * (lengthM / 1000) * ((c.r ?? 0) * cosPhi + (c.x ?? 0) * sinPhi(cosPhi));
+const feederPct = (supply: Supply, v: number) => (v / (supply === "mono" ? V_PHASE : V_LINE)) * 100;
 
 export const feederLengthM = (p: Params, floor: number) => p.lh1M + floor * p.floorHeightM + p.lh2M;
+/** Corriente admisible del alimentador según el tipo de UF: monofásico, 2 conductores cargados; trifásico, 3. */
+export const feederIadm = (c: Conductor, supply: Supply) => (supply === "tri" ? c.iadm3 : c.iadm);
 
 export type CircuitResult = { circuit: CircuitIn; dropPct: number; totalPct: number; limit: number; ok: boolean; currentOk: boolean };
 export type FloorResult = {
@@ -52,36 +58,25 @@ export type FloorResult = {
 export function computeFloor(p: Params, supply: Supply, floor: number, mm2: number, circuits: readonly CircuitIn[]): FloorResult {
   const cond = p.conductors[mm2];
   const lengthM = feederLengthM(p, floor);
-  const dropV = volts(supply, p.designA, lengthM, cond, p.cosPhi);
-  const feederPct = pct(supply, dropV);
+  const dropV = feederVolts(supply, p.designA, lengthM, cond, p.cosPhi);
+  const fPct = feederPct(supply, dropV);
   const results = circuits.map<CircuitResult>(circuit => {
     const cc = p.conductors[circuit.mm2];
-    const s: Supply = circuit.threePhase ? "tri" : "mono";
-    const own = pct(s, volts(s, circuit.currentA, circuit.lengthM, cc, p.cosPhi));
+    const own = ((cc.gdc * circuit.currentA * (circuit.lengthM / 1000)) / V_PHASE) * 100;
     const limit = circuit.lights ? p.limitLightsPct : p.limitOthersPct;
-    const total = feederPct + own;
-    const currentOk = circuit.currentA < cc.iadm;
+    const total = fPct + own;
+    const currentOk = circuit.currentA < feederIadm(cc, circuit.threePhase ? "tri" : "mono");
     return { circuit, dropPct: own, totalPct: total, limit, ok: total < limit && currentOk, currentOk };
   });
   const worst = results.length ? results.reduce((a, b) => (b.totalPct - b.limit > a.totalPct - a.limit ? b : a)) : undefined;
-  const currentOk = p.designA < cond.iadm;
-  const feederOk = feederPct < p.limitFeederPct;
-  return { floor, mm2, lengthM, currentA: p.designA, iadm: cond.iadm, dropV, dropPct: feederPct, currentOk, feederOk, circuits: results, worst, ok: currentOk && feederOk && results.every(r => r.ok) };
+  const iadm = feederIadm(cond, supply);
+  const currentOk = p.designA < iadm;
+  const feederOk = fPct < p.limitFeederPct;
+  return { floor, mm2, lengthM, currentA: p.designA, iadm, dropV, dropPct: fPct, currentOk, feederOk, circuits: results, worst, ok: currentOk && feederOk && results.every(r => r.ok) };
 }
 
-/** La menor sección disponible (de 4 mm² en adelante) que verifica en ese piso; si ninguna, la mayor. */
+/** La menor sección disponible con R y X (4 mm² en adelante) que verifica en ese piso; si ninguna, la mayor. */
 export function minimumSection(p: Params, supply: Supply, floor: number, circuits: readonly CircuitIn[]): number {
-  const sections = Object.keys(p.conductors).map(Number).filter(s => s >= 4).sort((a, b) => a - b);
+  const sections = Object.entries(p.conductors).filter(([, c]) => c.r !== undefined && c.x !== undefined).map(([s]) => Number(s)).sort((a, b) => a - b);
   return sections.find(s => computeFloor(p, supply, floor, s, circuits).ok) ?? sections.at(-1)!;
 }
-
-/** Parámetros de la planilla `caida.xlsx` (10 m al montante; 4 m al TSUF en monofásico y 8 m en trifásico; R y X de sus tablas). */
-export const SHEET_CONDUCTORS: Record<number, Conductor> = {
-  1.5: { iadm: 13, r: 14.8, x: 0.2 },
-  2.5: { iadm: 21, r: 8.87, x: 0.19 },
-  4: { iadm: 28, r: 5.92, x: 0.189 },
-  6: { iadm: 36, r: 3.95, x: 0.18 },
-  10: { iadm: 50, r: 2.29, x: 0.179 },
-  16: { iadm: 66, r: 1.45, x: 0.162 },
-  25: { iadm: 88, r: 0.933, x: 0.154 },
-};

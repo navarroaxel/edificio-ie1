@@ -28,6 +28,8 @@ export type Circuit = {
   bocas?: number
   /** Longitud del circuito desde el tablero hasta su última boca, m (planilla). */
   lengthM?: number
+  /** Corriente con la que la planilla calcula la caída de tensión del circuito, A (si no está, VA sobre la tensión). */
+  calcA?: number
   /** Modelo de la térmica, si no es el del tablero. */
   model?: string
   /** Poder de corte de la térmica del circuito, kA, si no es el del tablero (4,5 kA). */
@@ -114,8 +116,8 @@ const monoGroups: readonly Group[] = [
   {
     rcd: null,
     circuits: [
-      c({ tag: 'C1', name: 'Iluminación de uso general 1', kind: 'lights', phases: ['R'], poles: 2, ratingA: 10, curve: 'C', cableMm2: 1.5, loadVA: 1300, bocas: 13, lengthM: 16 }),
-      c({ tag: 'C2', name: 'Tomacorrientes de uso general 1', kind: 'outlets', phases: ['R'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 2200, bocas: 15, lengthM: 22 }),
+      c({ tag: 'C1', name: 'Iluminación de uso general 1', kind: 'lights', phases: ['R'], poles: 2, ratingA: 10, curve: 'C', cableMm2: 1.5, loadVA: 1300, bocas: 13, lengthM: 16, calcA: 5 }),
+      c({ tag: 'C2', name: 'Tomacorrientes de uso general 1', kind: 'outlets', phases: ['R'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 2200, bocas: 15, lengthM: 22, calcA: 10 }),
     ],
   },
 ]
@@ -124,23 +126,23 @@ const triGroups: readonly Group[] = [
   {
     rcd: { tag: 'ID-1', poles: 2, ratingA: 40, mA: RCD_MA, type: 'A', model: 'ABB FH202' },
     circuits: [
-      c({ tag: 'C1', name: 'Iluminación de uso general 1', kind: 'lights', phases: ['R'], poles: 2, ratingA: 10, curve: 'C', cableMm2: 1.5, loadVA: 600, bocas: 6, lengthM: 15, model: 'ABB SH202' }),
-      c({ tag: 'C2', name: 'Tomacorrientes de uso general 1', kind: 'outlets', phases: ['R'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 2200, bocas: 11, lengthM: 20, model: 'ABB SH202' }),
-      c({ tag: 'C3', name: 'Tomacorrientes de uso especial 1', kind: 'outlets', phases: ['R'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 3300, bocas: 2, lengthM: 25, model: 'ABB SH202' }),
+      c({ tag: 'C1', name: 'Iluminación de uso general 1', kind: 'lights', phases: ['R'], poles: 2, ratingA: 10, curve: 'C', cableMm2: 1.5, loadVA: 600, bocas: 6, lengthM: 15, calcA: 2.73, model: 'ABB SH202' }),
+      c({ tag: 'C2', name: 'Tomacorrientes de uso general 1', kind: 'outlets', phases: ['R'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 2200, bocas: 11, lengthM: 20, calcA: 10, model: 'ABB SH202' }),
+      c({ tag: 'C3', name: 'Tomacorrientes de uso especial 1', kind: 'outlets', phases: ['R'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 3300, bocas: 2, lengthM: 25, calcA: 15, model: 'ABB SH202' }),
     ],
   },
   {
     rcd: { tag: 'ID-2', poles: 2, ratingA: 40, mA: RCD_MA, type: 'A', model: 'ABB FH202' },
     circuits: [
-      c({ tag: 'C4', name: 'Iluminación de uso general 2', kind: 'lights', phases: ['S'], poles: 2, ratingA: 10, curve: 'C', cableMm2: 1.5, loadVA: 700, bocas: 7, lengthM: 18, model: 'ABB SH202' }),
-      c({ tag: 'C5', name: 'Tomacorrientes de uso general 2', kind: 'outlets', phases: ['S'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 2200, bocas: 11, lengthM: 21, model: 'ABB SH202' }),
-      c({ tag: 'C6', name: 'Tomacorrientes de uso especial 2', kind: 'outlets', phases: ['S'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 3300, bocas: 3, lengthM: 25, model: 'ABB SH202' }),
+      c({ tag: 'C4', name: 'Iluminación de uso general 2', kind: 'lights', phases: ['S'], poles: 2, ratingA: 10, curve: 'C', cableMm2: 1.5, loadVA: 700, bocas: 7, lengthM: 18, calcA: 2.73, model: 'ABB SH202' }),
+      c({ tag: 'C5', name: 'Tomacorrientes de uso general 2', kind: 'outlets', phases: ['S'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 2200, bocas: 11, lengthM: 21, calcA: 10, model: 'ABB SH202' }),
+      c({ tag: 'C6', name: 'Tomacorrientes de uso especial 2', kind: 'outlets', phases: ['S'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 3300, bocas: 3, lengthM: 25, calcA: 15, model: 'ABB SH202' }),
     ],
   },
   {
     rcd: { tag: 'ID-3', poles: 4, ratingA: 40, mA: RCD_MA, type: 'A', model: 'ABB FH204' },
     circuits: [
-      c({ tag: 'C7', name: 'Alimentación de carga única', kind: 'other', phases: ['R', 'S', 'T'], poles: 4, ratingA: 25, curve: 'C', cableMm2: 6, loadVA: 6000, bocas: 1, lengthM: 8, model: 'ABB SH203' }),
+      c({ tag: 'C7', name: 'Alimentación de carga única', kind: 'other', phases: ['R', 'S', 'T'], poles: 4, ratingA: 25, curve: 'C', cableMm2: 6, loadVA: 6000, bocas: 1, lengthM: 8, calcA: 27.27, model: 'ABB SH203' }),
     ],
   },
 ]
@@ -149,22 +151,30 @@ const triGroups: readonly Group[] = [
 /* Caída de tensión (método de la planilla)                            */
 /* ------------------------------------------------------------------ */
 
-/** Cobre (Prysmian Superastic Flex, IRAM NM 247-3): R y X en Ω/km del Anexo III; corriente admisible en A de la planilla. */
-export const COPPER: Record<number, { iadm: number; r: number; x: number }> = {
-  1.5: { iadm: 13, r: 13.3, x: 0.189 },
-  2.5: { iadm: 21, r: 7.98, x: 0.189 },
-  4: { iadm: 28, r: 4.95, x: 0.189 },
-  6: { iadm: 36, r: 3.3, x: 0.18 },
-  10: { iadm: 50, r: 1.91, x: 0.17 },
+/**
+ * Cobre, de la planilla caida.xlsx (Guía Técnica Prysmian 2016):
+ * - `iadm`: intensidad admisible en cañería con 2 conductores cargados + PE (monofásico); `iadm3`: con 3 conductores cargados + PE (trifásico). Superastic Flex, página 7.
+ * - `gdc`: gradiente de caída de tensión, V/(A·km), con el que se calculan los circuitos. Superastic Flex, página 7.
+ * - `r` y `x`: resistencia a 70 °C y reactancia a 50 Hz, Ω/km, con los que se calcula el alimentador. Sintenax Valio (IRAM 2178), página 16.
+ */
+export type Copper = { iadm: number; iadm3: number; gdc: number; r?: number; x?: number }
+export const COPPER: Record<number, Copper> = {
+  1.5: { iadm: 13, iadm3: 14, gdc: 26 },
+  2.5: { iadm: 21, iadm3: 18, gdc: 15 },
+  4: { iadm: 28, iadm3: 25, gdc: 10, r: 5.92, x: 0.189 },
+  6: { iadm: 36, iadm3: 32, gdc: 6.5, r: 3.95, x: 0.18 },
+  10: { iadm: 50, iadm3: 44, gdc: 3.8, r: 2.29, x: 0.17 },
+  16: { iadm: 66, iadm3: 59, gdc: 2.4, r: 1.45, x: 0.162 },
+  25: { iadm: 88, iadm3: 77, gdc: 1.6, r: 0.933, x: 0.154 },
 }
 export const DROP = {
-  /** Anexo III: medidor → montante 8 m, montante → TSUF 4 m (la planilla usaba 10 m y 8 m en el trifásico). */
-  meterToRiserM: 8,
+  /** Planilla: medidor → montante 10 m; montante → TSUF 4 m en 3 ambientes y 8 m en 4 ambientes. */
+  meterToRiserM: 10,
   riserToTsufMono: 4,
-  riserToTsufTri: 4,
-  /** Corriente de proyecto del alimentador, A (Anexo II: 3 300 VA / 220 V en monofásico; la carga única de 6 000 VA / 220 V, 27,3 A, en trifásico). */
+  riserToTsufTri: 8,
+  /** Corriente de proyecto del alimentador, A (planilla: 3 300 VA / 220 V = 15 A en monofásico; en trifásico la del circuito ACU, 6 000 VA / 220 V = 27,27 A). */
   designMonoA: 15,
-  designTriA: 27.3,
+  designTriA: 27.27,
   cosPhi: 0.85,
   sinPhi: 0.53,
   vPhase: 220,
@@ -175,18 +185,20 @@ export const DROP = {
 }
 
 type Supply = 'mono' | 'tri'
-/** Caída de tensión en %: monofásica ida y vuelta (2) o trifásica (√3, sobre 380 V). */
+/** Caída de tensión en %: monofásica ida y vuelta (K = 2, sobre 220 V) o trifásica (K = 1,73 ≈ √3, como en la planilla, sobre 380 V). */
 export function dropPct(currentA: number, lengthM: number, mm2: number, supply: Supply): number {
-  const { r, x } = COPPER[mm2]
+  const { r, x } = COPPER[mm2] as Required<Copper>
   const z = r * DROP.cosPhi + x * DROP.sinPhi
-  const volts = (supply === 'mono' ? 2 : Math.sqrt(3)) * currentA * (lengthM / 1000) * z
+  const volts = (supply === 'mono' ? 2 : 1.73) * currentA * (lengthM / 1000) * z
   return (volts / (supply === 'mono' ? DROP.vPhase : DROP.vLine)) * 100
 }
 
 const allCircuits = (groups: readonly Group[]) => groups.flatMap(group => group.circuits)
 /** Corriente de un circuito, A: VA sobre 220 V (monofásico) o sobre √3·380 V (trifásico, por fase). */
 export const circuitCurrentA = (circuit: Circuit) => (circuit.loadVA ?? 0) / (circuit.phases.length === 3 ? Math.sqrt(3) * DROP.vLine : DROP.vPhase)
-/** Corriente de proyecto del alimentador, A (Anexo II). */
+/** Corriente con la que se calcula la caída de tensión de un circuito, A: la de la planilla si está, y si no los VA sobre la tensión. */
+export const circuitCalcA = (circuit: Circuit) => circuit.calcA ?? circuitCurrentA(circuit)
+/** Corriente de proyecto del alimentador, A (planilla): 15 A en monofásico; en trifásico, la del ACU (6 000 VA / 220 V = 27,27 A). */
 export const designCurrentA = (_groups: readonly Group[], supply: Supply): number => (supply === 'mono' ? DROP.designMonoA : DROP.designTriA)
 export const feederLengthM = (floor: number, supply: Supply) =>
   DROP.meterToRiserM + floor * BUILDING.floorHeightM + (supply === 'mono' ? DROP.riserToTsufMono : DROP.riserToTsufTri)
@@ -194,7 +206,9 @@ export const feederLengthM = (floor: number, supply: Supply) =>
 const limitOf = (circuit: Circuit) => (circuit.kind === 'lights' ? DROP.limitLightsPct : DROP.limitOthersPct)
 /** Caída propia de un circuito, %. */
 export const circuitDropPct = (circuit: Circuit) =>
-  dropPct(circuitCurrentA(circuit), circuit.lengthM ?? 0, circuit.cableMm2, circuit.phases.length === 3 ? 'tri' : 'mono')
+  ((COPPER[circuit.cableMm2].gdc * circuitCalcA(circuit) * ((circuit.lengthM ?? 0) / 1000)) / DROP.vPhase) * 100
+/** Corriente admisible del cable de un circuito: con 3 conductores cargados si es trifásico. */
+const circuitIadm = (circuit: Circuit) => (circuit.phases.length === 3 ? COPPER[circuit.cableMm2].iadm3 : COPPER[circuit.cableMm2].iadm)
 
 const GROUPS: Record<Supply, readonly Group[]> = { mono: monoGroups, tri: triGroups }
 const SECTIONS: Record<Supply, readonly number[]> = { mono: [4, 6, 10], tri: [4, 6, 10] }
@@ -204,21 +218,22 @@ export function checkFeeder(floor: number, mm2: number, supply: Supply) {
   const groups = GROUPS[supply]
   const currentA = designCurrentA(groups, supply), lengthM = feederLengthM(floor, supply)
   const feederPct = dropPct(currentA, lengthM, mm2, supply)
-  const circuits = allCircuits(groups).map(item => ({ circuit: item, totalPct: feederPct + circuitDropPct(item), limit: limitOf(item) }))
-  const ok = currentA < COPPER[mm2].iadm && feederPct < DROP.limitLightsPct && circuits.every(item => item.totalPct < item.limit)
-  return { floor, mm2, currentA, lengthM, feederPct, circuits, ok }
+  const circuits = allCircuits(groups).map(item => ({ circuit: item, totalPct: feederPct + circuitDropPct(item), limit: limitOf(item), currentOk: circuitCalcA(item) < circuitIadm(item) }))
+  // Alimentador trifásico: 3 conductores cargados + PE (la columna 2 de la guía); monofásico: 2.
+  const iadmA = supply === 'tri' ? COPPER[mm2].iadm3 : COPPER[mm2].iadm
+  const ok = currentA < iadmA && feederPct < DROP.limitLightsPct && circuits.every(item => item.totalPct < item.limit && item.currentOk)
+  return { floor, mm2, currentA, iadmA, lengthM, feederPct, circuits, ok }
 }
-/** La menor sección que verifica en ese piso con los parámetros del Anexo III (si ninguna, la mayor disponible). */
+/** La menor sección que verifica en ese piso con los parámetros de la planilla (si ninguna, la mayor disponible). */
 export const minimumSectionAt = (floor: number, supply: Supply) => SECTIONS[supply].find(mm2 => checkFeeder(floor, mm2, supply).ok) ?? SECTIONS[supply].at(-1)!
 
 /**
- * Secciones adoptadas (Anexo III, decisión de proyecto): [sección, hasta qué piso]. Son las de la planilla, que
- * usaba R y X mayores y 10 m hasta el montante; con los parámetros del propio anexo la mínima que verifica es menor,
- * así que lo adoptado queda del lado conservador. El anexo y el edificio llegan al piso 11.
+ * Secciones adoptadas (planilla caida.xlsx): [sección, hasta qué piso]. En 3 ambientes, 4 mm² hasta el piso 5, 6 mm² hasta el 9 y 10 mm² desde el 10.
+ * En 4 ambientes, 6 mm² en todos los pisos: el alimentador trifásico lleva 27,27 A y 4 mm² con 3 conductores cargados admite 25 A.
  */
 const ADOPTED: Record<Supply, readonly (readonly [number, number])[]> = {
   mono: [[4, 5], [6, 9], [10, 11]],
-  tri: [[4, 6], [6, 11]],
+  tri: [[6, 11]],
 }
 export const sectionAt = (floor: number, supply: Supply) => ADOPTED[supply].find(([, upTo]) => floor <= upTo)![0]
 
@@ -304,6 +319,7 @@ export const triBoard = (mm2: number): BoardSpec => {
     groups: triGroups,
     notes: [
       `Alimentador de ${mm2} mm² en Ø${conduitMm} mm para ${floorsLabel('tri', mm2)}. Caso más desfavorable (piso ${floor}): ${fmtFloat(check.currentA)} A (corriente de proyecto del Anexo II), ${check.lengthM} m, caída ${fmtPct(check.feederPct)} % sobre 380 V.`,
+      'La sección es la misma en todos los pisos porque manda la corriente admisible del cable (3 conductores cargados + PE: 25 A con 4 mm², 32 A con 6 mm²) y no la caída de tensión, que con 6 mm² es holgada en todos los pisos.',
       'Desde la barra primaria cuelgan tres ramas, cada una con su diferencial de 30 mA / 30 ms: R (C1, C2, C3: 6 100 VA), S (C4, C5, C6: 6 200 VA) y C7, la carga única de 6 000 VA (FH204 4x40A, térmica 4x25A).',
       `Con el circuito, la caída total es ${check.circuits.map(item => `${item.circuit.tag} ${fmtPct(item.totalPct)} %`).join(', ')} (máx. 3 % en iluminación, 5 % en el resto).`,
     ],

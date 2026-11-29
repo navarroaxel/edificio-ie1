@@ -1,4 +1,4 @@
-import { BREAKING_KA, PHASE_COLOR, circuitCurrentA, earthMm2, totalDropPct, type BoardSpec, type Circuit, type Phase } from "@/data/electrical";
+import { BREAKING_KA, PHASE_COLOR, circuitCalcA, earthMm2, totalDropPct, type BoardSpec, type Circuit, type Phase } from "@/data/electrical";
 
 /**
  * Unifilar de un tablero, de arriba hacia abajo: medidor → alimentador → térmica general → barra →
@@ -306,7 +306,7 @@ export function SingleLine({ board }: { board: BoardSpec }) {
           <Txt key="c" x={x} y={0} cls="title">{c.tag}</Txt>,
           <Txt key="b" x={x} y={0}>{c.bocas ?? "—"}</Txt>,
           <Txt key="p" x={x} y={0}>{c.loadVA !== undefined ? fmt(c.loadVA) : "—"}</Txt>,
-          <Txt key="i" x={x} y={0}>{c.loadVA ? fmt(Math.round(circuitCurrentA(c) * 10) / 10) : "—"}</Txt>,
+          <Txt key="i" x={x} y={0}>{c.loadVA ? fmt(Math.round(circuitCalcA(c) * 100) / 100) : "—"}</Txt>,
           ...(circuits.some(cc => cc.lengthM !== undefined) ? [<Txt key="l" x={x} y={0}>{c.lengthM ?? "—"}</Txt>] : []),
           <text key="f" x={x} y={0} textAnchor="middle" className="ul-sub" fontFamily={FONT}>{c.phases.map(p => <tspan key={p} fill={PHASE_COLOR[p]} fontWeight={700}>{p}{" "}</tspan>)}</text>,
           ...(models?.cable ? [<Txt key="t" x={x} y={0}>{models.cable}</Txt>] : []),

@@ -10,9 +10,11 @@ Tapalque (t3-designer), de donde vienen los símbolos IRAM del interruptor y del
 | --- | --- |
 | `/` | Resumen: descripción de la instalación (Anexo I), demanda (Anexo II) y tablas de caída de tensión del alimentador. |
 | `/uf-3amb` | **UF 3 ambientes (GDE Mínimo, alimentación monofásica).** Unifilar, tablero TPUF + TSUF y tabla de circuitos. El unifilar es el mismo en todos los pisos; un selector de rango de pisos cambia la sección del alimentador (4, 6 o 10 mm²), la cañería y la caída de tensión. |
-| `/uf-4amb` | **UF 4 ambientes (GDE Superior, alimentación trifásica).** Lo mismo, con alimentador de 4 o 6 mm². |
+| `/uf-4amb` | **UF 4 ambientes (GDE Superior, alimentación trifásica).** Lo mismo, con alimentador de 6 mm² en todos los pisos. |
 | `/servicios-generales` | **TPSG**: unifilar de `sg.pdf` (16 circuitos: ascensores, bomba, iluminación y tomas comunes) y tablero industrial de `tabsg.pdf`. |
-| `/caida-de-tension` | **Cálculo interactivo de la caída de tensión**, a partir de la planilla: se editan la geometría del edificio, los límites, los conductores (R, X, Iadm) y los circuitos (I, L, sección), con los parámetros del Anexo III o de la planilla, y se ve en cada piso si verifica y cuál es la sección mínima. |
+| `/caida-de-tension` | **Cálculo interactivo de la caída de tensión**, con los datos de la planilla: se editan la geometría del edificio, los límites, los conductores (Iadm con 2 y 3 conductores cargados, GDC, R y X) y los circuitos (I, L, sección), y se ve en cada piso si verifica y cuál es la sección mínima. |
+| `/conductores` | **Ficha del conductor elegido**: Superastic Jet/Flex (circuitos) y Sintenax Valio (alimentadores), con las tablas de la guía Prysmian, la sección de cada tramo y qué valor usa cada cálculo. |
+| `/decisiones` | **Decisiones de diseño**: preguntas y respuestas para estudiar la presentación, con filtros por tema y estado (definida o abierta) y búsqueda. |
 | `/montantes` | Esquema de montantes: sala de medidores (PB), alimentación a las UF, servicios generales y paliers. |
 
 GDE = grado de electrificación. TPUF = tablero de protección de la unidad funcional (junto al medidor, en PB);
@@ -46,24 +48,32 @@ STATIC_EXPORT=1 BASE_PATH=/edificio-ie1 npm run build   # genera ./out
 - `src/components/Montante.tsx` — esquema de montantes.
 - `src/lib/caida.ts` y `src/components/CaidaCalculator.tsx` — el cálculo de caída de tensión como funciones puras con
   parámetros editables, y la página interactiva que lo usa (con los valores por defecto de `src/data/electrical.ts`).
+- `src/data/conductores.ts` — datos de las fichas de los cables (guía Prysmian, con las páginas); `src/data/decisiones.ts` — las preguntas y
+  respuestas de `/decisiones`, con los números calculados desde los mismos datos del resto del sitio.
 - `src/app/globals.css` — paleta (claro y oscuro), encabezado, botonera y estilos de los diagramas.
 
 ## Caída de tensión
 
-Método de la planilla `caida.xlsx` y del Anexo III:
+Método y parámetros de la planilla `caida.xlsx` (datos de la Guía Técnica Prysmian 2016):
 
-- ΔU = K · I · L · (R cos φ + X sen φ), K = 2 (monofásico) o √3 (trifásico), cos φ 0,85, R y X por sección del Anexo III.
-- L = 8 m (medidor → montante) + 3 m × piso + 4 m (montante → TSUF).
-- Corriente de proyecto del alimentador (Anexo II): 15 A en monofásico y 27,3 A en trifásico.
-- Límites AEA: alimentador < 3 % y alimentador + circuito < 3 % (iluminación) o < 5 % (resto).
-- La sección **adoptada** por piso es la del Anexo III (monofásico 4 mm² hasta el piso 5, 6 mm² hasta el 9 y 10 mm² desde el 10;
-  trifásico 4 mm² hasta el 6 y 6 mm² desde el 7). Con los R y X de ese mismo anexo la mínima que verifica es menor; las
-  tablas del resumen muestran las dos.
+- **Alimentador** (medidor → TSUF): ΔU = K · I · L · (R cos φ + X sen φ), K = 2 (monofásico) o 1,73 (trifásico), cos φ 0,85,
+  R a 70 °C y X del cable Sintenax Valio (IRAM 2178); el porcentaje se refiere a 220 V (monofásico) o 380 V (trifásico).
+- **Circuitos de la UF:** ΔU = GDC · I · L / 1000, con el gradiente de caída del cable Superastic (26, 15 y 6,5 V/A·km para 1,5, 2,5 y 6 mm²).
+- L = 10 m (medidor → montante) + 3 m × piso + 4 m (montante → TSUF; 8 m en 4 ambientes).
+- Corriente de proyecto del alimentador: 15 A en monofásico y 27,27 A en trifásico (la del circuito ACU, 6.000 VA / 220 V).
+- Límites AEA: alimentador < 3 % y alimentador + circuito < 3 % (iluminación) o < 5 % (resto); además I < Iadm.
+- **Iadm según los conductores cargados** (guía, página 7): monofásico, 2 conductores cargados + PE (28 / 36 / 50 A para 4 / 6 / 10 mm²);
+  trifásico, 3 conductores cargados + PE (25 / 32 / 44 A).
+- **Secciones adoptadas:** 3 ambientes, 4 mm² hasta el piso 5, 6 mm² hasta el 9 y 10 mm² desde el 10 (manda la caída de tensión);
+  4 ambientes, 6 mm² en todos los pisos (manda la corriente admisible: con 3 conductores cargados 4 mm² admite 25 A y el alimentador lleva 27,27 A).
+- El sitio se validó contra la planilla: 176 comparaciones (largo, corriente, Iadm, caída del alimentador, caída total de cada circuito
+  y verificación) sin diferencias.
 
 ## Documentos de origen
 
-Los datos salen de `unif-mono.pdf`, `unif-trif.pdf`, `sg.pdf`, `tabsg.pdf`, `montante.pdf`, `caida.xlsx` y los tres anexos
-(`Anexo I`, `II` y `III`, en Word). Los PDF, los Word y la planilla **no se versionan** (están en `.gitignore`); se guardan en local.
+Los datos salen de `unif-mono.pdf`, `unif-trif.pdf`, `sg.pdf`, `tabsg.pdf`, `montante.pdf`, `caida.xlsx`, los tres anexos
+(`Anexo I`, `II` y `III`, en Word) y la guía técnica de Prysmian (`1BT_1_0_Guia_Tecnica_Prysmian_2016.pdf`). Los PDF, los Word, la planilla
+y la carpeta `informe/` (textos para el informe) **no se versionan** (están en `.gitignore`); se guardan en local.
 
 ## Publicación en GitHub Pages
 
@@ -76,13 +86,18 @@ hacia las URL nuevas) ni `cacheComponents`; esas opciones solo valen para `npm r
 
 ## Puntos abiertos
 
-- **C7 de UF 4 ambientes** (carga única de 6 000 VA): el unifilar la dibuja trifásica (4x25A), pero los corchetes R/S/T del
-  PDF sugieren una carga monofásica sobre T. Define el reparto de fases.
-- **Anexo II:** el criterio de simultaneidad dice 0,7 para GDE Superior pero el cálculo usa 0,6.
-- **Tramo trifásico, piso 7:** el esquema de montantes lo dibuja a 4x4 mm² y el Anexo III dice 6 mm² desde el 7. Se siguió el anexo.
-- **TPSG:** el banco de capacitores (C16) tiene una térmica de 25 A con cable de 2,5 mm²; C11 lleva un dispositivo «Aut.» que
-  no está dibujado; el esquema de montaje rotula dos veces Q1 y Q8 (el último de la fila 2 se tomó como Q16).
-- **Barras «2x4 80A» / «2x6 80A»** de los unifilares: se copiaron del PDF y hoy son fijas; falta confirmar si la sección
-  sigue la del alimentador.
+La lista completa, con la respuesta preparada para cada pregunta, está en la página `/decisiones` (filtro «Solo abiertas»). Los principales:
+
+- **C7 de UF 4 ambientes** (carga única de 6.000 VA): el unifilar la dibuja trifásica (4x25A), pero los corchetes R/S/T del PDF sugieren
+  una carga monofásica sobre T. Define el reparto de fases.
+- **Corriente del alimentador trifásico:** se usa 27,27 A (el ACU como monofásico); con la demanda serían unos 16,7 A.
+- **Cable del alimentador:** la planilla toma R y X de Sintenax (IRAM 2178) pero la corriente admisible de Superastic (H07V-K).
+- **Bocas y circuitos:** la cantidad de bocas difiere entre la planilla, el Anexo II y los unifilares, y el unifilar de 4 ambientes tiene dos
+  circuitos TUE contra uno en la planilla.
+- **Montante:** `montante.pdf` tiene que actualizarse a 22 conductos 4x6 mm² para los trifásicos (hoy 14 de 4x4 y 8 de 4x6).
+- **Sin calcular:** cortocircuito y selectividad, demanda total del edificio y acometida, reparto de fases del edificio y banco de capacitores (Anexo V).
+- **TPSG:** el banco de capacitores (C16) tiene una térmica de 25 A con cable de 2,5 mm²; C11 lleva un dispositivo «Aut.» sin dibujar; el esquema
+  de montaje rotula dos veces Q1 y Q8 (el último de la fila 2 se tomó como Q16).
+- **Barras «2x4 80A» / «2x6 80A»** de los unifilares: se copiaron del PDF y hoy son fijas; falta confirmar si la sección sigue la del alimentador.
 
 Todos los valores que no son dato de la consigna son decisiones de proyecto (AEA 90364, 220/380 V).

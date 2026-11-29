@@ -1,24 +1,23 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { COPPER, DROP, BUILDING, UF_LABEL, circuitCurrentA, monoBoard, triBoard, sectionAt } from "@/data/electrical";
-import { SHEET_CONDUCTORS, computeFloor, minimumSection, type CircuitIn, type Conductor, type Params, type Supply } from "@/lib/caida";
+import { COPPER, DROP, BUILDING, UF_LABEL, circuitCalcA, monoBoard, triBoard, sectionAt } from "@/data/electrical";
+import { computeFloor, minimumSection, type CircuitIn, type Conductor, type Params, type Supply } from "@/lib/caida";
 
 const fmt = (n: number, d = 2) => n.toFixed(d).replace(".", ",");
 
 const circuitsOf = (supply: Supply): CircuitIn[] =>
   (supply === "mono" ? monoBoard(4) : triBoard(4)).groups.flatMap(g =>
-    g.circuits.map(c => ({ tag: c.tag, name: c.name, lights: c.kind === "lights", threePhase: c.phases.length === 3, currentA: Math.round(circuitCurrentA(c) * 100) / 100, lengthM: c.lengthM ?? 0, mm2: c.cableMm2 })),
+    g.circuits.map(c => ({ tag: c.tag, name: c.name, lights: c.kind === "lights", threePhase: c.phases.length === 3, currentA: Math.round(circuitCalcA(c) * 100) / 100, lengthM: c.lengthM ?? 0, mm2: c.cableMm2 })),
   );
 
-/** Anexo III: los parámetros que usa el sitio (8 m al montante, 4 m al TSUF, R y X del anexo). */
-const annex = (supply: Supply): Params => ({
-  floors: BUILDING.floors, floorHeightM: BUILDING.floorHeightM, lh1M: DROP.meterToRiserM, lh2M: DROP.riserToTsufMono, cosPhi: DROP.cosPhi,
+/** Parámetros de la planilla caida.xlsx: los que usa el sitio. */
+const defaults = (supply: Supply): Params => ({
+  floors: BUILDING.floors, floorHeightM: BUILDING.floorHeightM, lh1M: DROP.meterToRiserM, lh2M: supply === "mono" ? DROP.riserToTsufMono : DROP.riserToTsufTri, cosPhi: DROP.cosPhi,
   designA: supply === "mono" ? DROP.designMonoA : DROP.designTriA,
   limitFeederPct: DROP.limitLightsPct, limitLightsPct: DROP.limitLightsPct, limitOthersPct: DROP.limitOthersPct,
   conductors: Object.fromEntries(Object.entries(COPPER).map(([s, c]) => [Number(s), { ...c }])),
 });
-const sheet = (supply: Supply): Params => ({ ...annex(supply), lh1M: 10, lh2M: supply === "mono" ? 4 : 8, conductors: Object.fromEntries(Object.entries(SHEET_CONDUCTORS).map(([s, c]) => [Number(s), { ...c }])) });
 
 function Num({ label, value, onChange, step = "any", unit }: { label: string; value: number; onChange: (n: number) => void; step?: string; unit?: string }) {
   return (
@@ -32,19 +31,18 @@ const Ok = ({ ok }: { ok: boolean }) => <span style={{ color: ok ? "var(--accent
 
 export function CaidaCalculator() {
   const [supply, setSupply] = useState<Supply>("mono");
-  const [preset, setPreset] = useState<"anexo" | "planilla">("anexo");
-  const [params, setParams] = useState<Params>(() => annex("mono"));
+  const [params, setParams] = useState<Params>(() => defaults("mono"));
   const [circuits, setCircuits] = useState<CircuitIn[]>(() => circuitsOf("mono"));
   const [manual, setManual] = useState<Record<number, number | undefined>>({});
 
-  const load = (s: Supply, p: "anexo" | "planilla") => { setSupply(s); setPreset(p); setParams(p === "anexo" ? annex(s) : sheet(s)); setCircuits(circuitsOf(s)); setManual({}); };
+  const load = (s: Supply) => { setSupply(s); setParams(defaults(s)); setCircuits(circuitsOf(s)); setManual({}); };
   const set = <K extends keyof Params>(key: K, value: Params[K]) => setParams(p => ({ ...p, [key]: value }));
   const setCond = (mm2: number, key: keyof Conductor, value: number) => setParams(p => ({ ...p, conductors: { ...p.conductors, [mm2]: { ...p.conductors[mm2], [key]: value } } }));
   const setCircuit = (i: number, patch: Partial<CircuitIn>) => setCircuits(list => list.map((c, n) => (n === i ? { ...c, ...patch } : c)));
 
   const valid = [params.floors, params.floorHeightM, params.lh1M, params.lh2M, params.cosPhi, params.designA].every(Number.isFinite) && params.cosPhi > 0 && params.cosPhi <= 1
     && circuits.every(c => Number.isFinite(c.currentA) && Number.isFinite(c.lengthM))
-    && Object.values(params.conductors).every(c => c.iadm > 0 && Number.isFinite(c.r) && Number.isFinite(c.x));
+    && Object.values(params.conductors).every(c => c.iadm > 0 && c.iadm3 > 0 && Number.isFinite(c.gdc) && (c.r === undefined || Number.isFinite(c.r)) && (c.x === undefined || Number.isFinite(c.x)));
   const floors = Array.from({ length: Math.max(0, Math.min(40, Math.floor(params.floors || 0))) }, (_, i) => i + 1);
   const rows = useMemo(() => (valid ? floors.map(f => {
     const auto = minimumSection(params, supply, f, circuits);
@@ -57,17 +55,14 @@ export function CaidaCalculator() {
   return (
     <div className="flex flex-col gap-6">
       <div className="workspace-switcher no-print" role="group" aria-label="Tipo de unidad funcional">
-        <button type="button" {...tab(supply === "mono")} onClick={() => load("mono", preset)}>{UF_LABEL.mono.split(" (")[0]}<span>monofásica</span></button>
-        <button type="button" {...tab(supply === "tri")} onClick={() => load("tri", preset)}>{UF_LABEL.tri.split(" (")[0]}<span>trifásica</span></button>
+        <button type="button" {...tab(supply === "mono")} onClick={() => load("mono")}>{UF_LABEL.mono.split(" (")[0]}<span>monofásica</span></button>
+        <button type="button" {...tab(supply === "tri")} onClick={() => load("tri")}>{UF_LABEL.tri.split(" (")[0]}<span>trifásica</span></button>
       </div>
 
       <section>
         <div className="mb-2 flex flex-wrap items-center gap-3">
           <h2 className="text-lg font-semibold">Parámetros</h2>
-          <div className="workspace-switcher no-print" style={{ margin: 0 }} role="group" aria-label="Conjunto de parámetros">
-            <button type="button" {...tab(preset === "anexo")} onClick={() => load(supply, "anexo")}>Anexo III</button>
-            <button type="button" {...tab(preset === "planilla")} onClick={() => load(supply, "planilla")}>Planilla (caida.xlsx)</button>
-          </div>
+          <button type="button" className="no-print rounded-full border px-3 py-1 text-xs" onClick={() => load(supply)}>Restablecer a la planilla</button>
         </div>
         <div className="flex flex-wrap gap-4">
           <Num label="Pisos" value={params.floors} onChange={n => set("floors", n)} step="1" />
@@ -86,22 +81,27 @@ export function CaidaCalculator() {
       </section>
 
       <section>
-        <h2 className="mb-2 text-lg font-semibold">Conductores (R, X e Iadm)</h2>
+        <h2 className="mb-2 text-lg font-semibold">Conductores (guía Prysmian)</h2>
         <div className="overflow-x-auto">
           <table className="border-collapse text-sm">
-            <thead><tr className="border-b text-left"><th className="px-2 py-1">Sección (mm²)</th><th className="px-2 py-1">R (Ω/km)</th><th className="px-2 py-1">X (Ω/km)</th><th className="px-2 py-1">Iadm (A)</th></tr></thead>
+            <thead><tr className="border-b text-left"><th className="px-2 py-1">Sección (mm²)</th><th className="px-2 py-1">Iadm, 2 cond. (A)</th><th className="px-2 py-1">Iadm, 3 cond. (A)</th><th className="px-2 py-1">GDC (V/A·km)</th><th className="px-2 py-1">R (Ω/km)</th><th className="px-2 py-1">X (Ω/km)</th></tr></thead>
             <tbody>
               {Object.keys(params.conductors).map(Number).sort((a, b) => a - b).map(s => (
                 <tr key={s} className="border-b">
                   <td className="px-2 py-1 font-semibold">{fmt(s, s % 1 ? 1 : 0)}</td>
-                  {(["r", "x", "iadm"] as const).map(key => (
-                    <td key={key} className="px-1 py-0.5"><input type="number" step="any" value={Number.isFinite(params.conductors[s][key]) ? params.conductors[s][key] : ""} onChange={e => setCond(s, key, e.target.value === "" ? NaN : Number(e.target.value))} className="w-24 rounded border bg-transparent px-2 py-0.5 text-sm" /></td>
+                  {(["iadm", "iadm3", "gdc", "r", "x"] as const).map(key => (
+                    <td key={key} className="px-1 py-0.5">
+                      {params.conductors[s][key] === undefined ? <span className="px-2 opacity-50">—</span> : <input type="number" step="any" value={Number.isFinite(params.conductors[s][key]!) ? params.conductors[s][key] : ""} onChange={e => setCond(s, key, e.target.value === "" ? NaN : Number(e.target.value))} className="w-24 rounded border bg-transparent px-2 py-0.5 text-sm" />}
+                    </td>
                   ))}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        <p className="mt-2 text-xs opacity-75">
+          El alimentador monofásico usa Iadm con 2 conductores cargados; el trifásico (R, S, T + PE), con 3. Los circuitos usan el gradiente de caída (GDC); el alimentador, R (a 70 °C) y X.
+        </p>
       </section>
 
       <section>
@@ -136,7 +136,7 @@ export function CaidaCalculator() {
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b text-left">
-                  {["Piso", "L (m)", "I (A)", "Sección", "Iadm", "ΔV (V)", "ΔV alim. (%)", "I < Iadm", "Alim. < límite", "Peor circuito", "Total (%)", "Verifica", "Anexo III", "Mínima"].map(h => <th key={h} className="px-2 py-1 font-semibold">{h}</th>)}
+                  {["Piso", "L (m)", "I (A)", "Sección", "Iadm", "ΔV (V)", "ΔV alim. (%)", "I < Iadm", "Alim. < límite", "Peor circuito", "Total (%)", "Verifica", "Adoptada", "Mínima"].map(h => <th key={h} className="px-2 py-1 font-semibold">{h}</th>)}
                 </tr>
               </thead>
               <tbody>
@@ -168,7 +168,7 @@ export function CaidaCalculator() {
           </div>
         )}
         <p className="mt-2 text-xs opacity-75">
-          La planilla calcula la iluminación con 5 A (11 bocas) y los circuitos del proyecto tienen 13 bocas (5,9 A), así que aun con sus parámetros la sección mínima puede diferir de la de la planilla; los datos de cada circuito se pueden editar arriba. «Anexo III» es la sección adoptada en el proyecto; «Mínima» es la menor que verifica con los parámetros de arriba. Los circuitos verifican si la caída del alimentador más la propia es menor que su límite y la corriente es menor que la admisible de su cable.
+          Los datos de los circuitos (corriente, longitud y sección) son los de la hoja «Circuitos» de la planilla y se pueden editar arriba. «Adoptada» es la sección del proyecto; «Mínima» es la menor que verifica con los parámetros de arriba. Los circuitos verifican si la caída del alimentador más la propia es menor que su límite y la corriente es menor que la admisible de su cable.
         </p>
       </section>
     </div>
