@@ -60,7 +60,7 @@ Método y parámetros de la planilla `caida.xlsx` (datos de la Guía Técnica Pr
   R a 70 °C y X del cable Sintenax Valio (IRAM 2178); el porcentaje se refiere a 220 V (monofásico) o 380 V (trifásico).
 - **Circuitos de la UF:** ΔU = GDC · I · L / 1000, con el gradiente de caída del cable Superastic (26, 15 y 6,5 V/A·km para 1,5, 2,5 y 6 mm²).
 - L = 10 m (medidor → montante) + 3 m × piso + 4 m (montante → TSUF; 8 m en 4 ambientes).
-- Corriente de proyecto del alimentador: 15 A en monofásico y 27,27 A en trifásico (la del circuito ACU, 6.000 VA / 220 V).
+- Corriente de proyecto del alimentador: 15 A en monofásico y 27,27 A en trifásico (la de la fase T: el circuito ACU, monofásico, 6.000 VA / 220 V).
 - Límites AEA: alimentador < 3 % y alimentador + circuito < 3 % (iluminación) o < 5 % (resto); además I < Iadm.
 - **Iadm según los conductores cargados** (guía, página 7): monofásico, 2 conductores cargados + PE (28 / 36 / 50 A para 4 / 6 / 10 mm²);
   trifásico, 3 conductores cargados + PE (25 / 32 / 44 A).
@@ -88,9 +88,9 @@ hacia las URL nuevas) ni `cacheComponents`; esas opciones solo valen para `npm r
 
 La lista completa, con la respuesta preparada para cada pregunta, está en la página `/decisiones` (filtro «Solo abiertas»). Los principales:
 
-- **C7 de UF 4 ambientes** (carga única de 6.000 VA): el unifilar la dibuja trifásica (4x25A), pero los corchetes R/S/T del PDF sugieren
-  una carga monofásica sobre T. Define el reparto de fases.
-- **Corriente del alimentador trifásico:** se usa 27,27 A (el ACU como monofásico); con la demanda serían unos 16,7 A.
+- **C7 de UF 4 ambientes** (carga única de 6.000 VA): es monofásico sobre la fase T (27,27 A, cable 2x6 mm², térmica 2x32A y diferencial 2x40A).
+  Las fases quedan equilibradas (R 6.100, S 6.200 y T 6.000 VA). `unif-trif.pdf` todavía lo dibuja con térmica 4x25A y diferencial 4x40A y hay que actualizarlo; la térmica y el diferencial son una propuesta a confirmar.
+- **Corriente del alimentador trifásico:** se usa 27,27 A (la de la fase T, con el ACU); las fases R y S conectadas llevan 27,7 y 28,2 A. Con la demanda y simultaneidad 0,6 serían unos 16,7 A.
 - **Cable del alimentador:** la planilla toma R y X de Sintenax (IRAM 2178) pero la corriente admisible de Superastic (H07V-K).
 - **Bocas y circuitos:** la cantidad de bocas difiere entre la planilla, el Anexo II y los unifilares, y el unifilar de 4 ambientes tiene dos
   circuitos TUE contra uno en la planilla.

@@ -37,7 +37,7 @@ export const SUPERASTIC: CableSheet = {
       { section: 1.5, used: 'Iluminación (IUG)', values: [0.26, 0.7, 3.0, 20, 15, 14, 26, 13.3] },
       { section: 2.5, used: 'Tomas (TUG y TUE)', values: [0.26, 0.8, 3.6, 31, 21, 18, 15, 7.98] },
       { section: 4, values: [0.31, 0.8, 4.1, 46, 28, 25, 10, 4.95] },
-      { section: 6, used: 'ACU trifásico', values: [0.31, 0.8, 4.7, 65, 36, 32, 6.5, 3.3] },
+      { section: 6, used: 'ACU (monofásico, fase T)', values: [0.31, 0.8, 4.7, 65, 36, 32, 6.5, 3.3] },
       { section: 10, values: [0.41, 1.0, 6.0, 107, 50, 44, 3.8, 1.91] },
       { section: 16, values: [0.41, 1.0, 7.0, 168, 66, 59, 2.4, 1.21] },
       { section: 25, values: [0.41, 1.2, 9.6, 268, 88, 77, 1.6, 0.78] },

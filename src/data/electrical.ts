@@ -140,9 +140,9 @@ const triGroups: readonly Group[] = [
     ],
   },
   {
-    rcd: { tag: 'ID-3', poles: 4, ratingA: 40, mA: RCD_MA, type: 'A', model: 'ABB FH204' },
+    rcd: { tag: 'ID-3', poles: 2, ratingA: 40, mA: RCD_MA, type: 'A', model: 'ABB FH202' },
     circuits: [
-      c({ tag: 'C7', name: 'Alimentación de carga única', kind: 'other', phases: ['R', 'S', 'T'], poles: 4, ratingA: 25, curve: 'C', cableMm2: 6, loadVA: 6000, bocas: 1, lengthM: 8, calcA: 27.27, model: 'ABB SH203' }),
+      c({ tag: 'C7', name: 'Alimentación de carga única', kind: 'other', phases: ['T'], poles: 2, ratingA: 32, curve: 'C', cableMm2: 6, loadVA: 6000, bocas: 1, lengthM: 8, calcA: 27.27 }),
     ],
   },
 ]
@@ -172,7 +172,7 @@ export const DROP = {
   meterToRiserM: 10,
   riserToTsufMono: 4,
   riserToTsufTri: 8,
-  /** Corriente de proyecto del alimentador, A (planilla: 3 300 VA / 220 V = 15 A en monofásico; en trifásico la del circuito ACU, 6 000 VA / 220 V = 27,27 A). */
+  /** Corriente de proyecto del alimentador, A (planilla: 3 300 VA / 220 V = 15 A en monofásico; en trifásico la del circuito ACU, monofásico sobre la fase T: 6 000 VA / 220 V = 27,27 A). */
   designMonoA: 15,
   designTriA: 27.27,
   cosPhi: 0.85,
@@ -198,7 +198,7 @@ const allCircuits = (groups: readonly Group[]) => groups.flatMap(group => group.
 export const circuitCurrentA = (circuit: Circuit) => (circuit.loadVA ?? 0) / (circuit.phases.length === 3 ? Math.sqrt(3) * DROP.vLine : DROP.vPhase)
 /** Corriente con la que se calcula la caída de tensión de un circuito, A: la de la planilla si está, y si no los VA sobre la tensión. */
 export const circuitCalcA = (circuit: Circuit) => circuit.calcA ?? circuitCurrentA(circuit)
-/** Corriente de proyecto del alimentador, A (planilla): 15 A en monofásico; en trifásico, la del ACU (6 000 VA / 220 V = 27,27 A). */
+/** Corriente de proyecto del alimentador, A (planilla): 15 A en monofásico; en trifásico, la del ACU, que es monofásico sobre la fase T (6 000 VA / 220 V = 27,27 A). */
 export const designCurrentA = (_groups: readonly Group[], supply: Supply): number => (supply === 'mono' ? DROP.designMonoA : DROP.designTriA)
 export const feederLengthM = (floor: number, supply: Supply) =>
   DROP.meterToRiserM + floor * BUILDING.floorHeightM + (supply === 'mono' ? DROP.riserToTsufMono : DROP.riserToTsufTri)
@@ -320,7 +320,7 @@ export const triBoard = (mm2: number): BoardSpec => {
     notes: [
       `Alimentador de ${mm2} mm² en Ø${conduitMm} mm para ${floorsLabel('tri', mm2)}. Caso más desfavorable (piso ${floor}): ${fmtFloat(check.currentA)} A (corriente de proyecto del Anexo II), ${check.lengthM} m, caída ${fmtPct(check.feederPct)} % sobre 380 V.`,
       'La sección es la misma en todos los pisos porque manda la corriente admisible del cable (3 conductores cargados + PE: 25 A con 4 mm², 32 A con 6 mm²) y no la caída de tensión, que con 6 mm² es holgada en todos los pisos.',
-      'Desde la barra primaria cuelgan tres ramas, cada una con su diferencial de 30 mA / 30 ms: R (C1, C2, C3: 6 100 VA), S (C4, C5, C6: 6 200 VA) y C7, la carga única de 6 000 VA (FH204 4x40A, térmica 4x25A).',
+      'Desde la barra primaria cuelgan tres ramas, una por fase, cada una con su diferencial de 30 mA / 30 ms: R (C1, C2, C3: 6 100 VA), S (C4, C5, C6: 6 200 VA) y T (C7, la carga única, monofásica de 6 000 VA = 27,27 A: térmica 2x32A y cable 2x6 mm²). Las tres fases quedan equilibradas.',
       `Con el circuito, la caída total es ${check.circuits.map(item => `${item.circuit.tag} ${fmtPct(item.totalPct)} %`).join(', ')} (máx. 3 % en iluminación, 5 % en el resto).`,
     ],
   }
