@@ -30,7 +30,8 @@ export const V_LINE = 380;
 export const K_TRI = 1.73;
 
 const k = (supply: Supply) => (supply === "mono" ? 2 : K_TRI);
-const sinPhi = (cosPhi: number) => Math.sqrt(1 - cosPhi ** 2);
+/** sen φ redondeado a 2 decimales, como la planilla (cos φ = 0,85 → sen φ = 0,53). */
+const sinPhi = (cosPhi: number) => Math.round(Math.sqrt(1 - cosPhi ** 2) * 100) / 100;
 const feederVolts = (supply: Supply, currentA: number, lengthM: number, c: Conductor, cosPhi: number) =>
   k(supply) * currentA * (lengthM / 1000) * ((c.r ?? 0) * cosPhi + (c.x ?? 0) * sinPhi(cosPhi));
 const feederPct = (supply: Supply, v: number) => (v / (supply === "mono" ? V_PHASE : V_LINE)) * 100;

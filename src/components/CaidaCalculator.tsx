@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { COPPER, DROP, BUILDING, UF_LABEL, circuitCalcA, monoBoard, triBoard, sectionAt } from "@/data/electrical";
+import { COPPER, DROP, BUILDING, MONO_BANDS, TRI_BANDS, UF_LABEL, circuitCalcA, monoBoard, triBoard, sectionAt } from "@/data/electrical";
 import { computeFloor, minimumSection, type CircuitIn, type Conductor, type Params, type Supply } from "@/lib/caida";
 
 const fmt = (n: number, d = 2) => n.toFixed(d).replace(".", ",");
 
 const circuitsOf = (supply: Supply): CircuitIn[] =>
-  (supply === "mono" ? monoBoard(4) : triBoard(4)).groups.flatMap(g =>
+  (supply === "mono" ? monoBoard(MONO_BANDS[0].mm2) : triBoard(TRI_BANDS[0].mm2)).groups.flatMap(g =>
     g.circuits.map(c => ({ tag: c.tag, name: c.name, lights: c.kind === "lights", threePhase: c.phases.length === 3, currentA: Math.round(circuitCalcA(c) * 100) / 100, lengthM: c.lengthM ?? 0, mm2: c.cableMm2 })),
   );
 

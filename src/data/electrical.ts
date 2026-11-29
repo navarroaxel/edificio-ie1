@@ -159,7 +159,7 @@ const triGroups: readonly Group[] = [
  */
 export type Copper = { iadm: number; iadm3: number; gdc: number; r?: number; x?: number }
 export const COPPER: Record<number, Copper> = {
-  1.5: { iadm: 13, iadm3: 14, gdc: 26 },
+  1.5: { iadm: 13, iadm3: 14, gdc: 26 }, // la guía da 15 A (2 conductores cargados); la planilla usa 13 A, del lado seguro
   2.5: { iadm: 21, iadm3: 18, gdc: 15 },
   4: { iadm: 28, iadm3: 25, gdc: 10, r: 5.92, x: 0.189 },
   6: { iadm: 36, iadm3: 32, gdc: 6.5, r: 3.95, x: 0.18 },

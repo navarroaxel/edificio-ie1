@@ -98,6 +98,7 @@ export default function Page() {
           <li><strong>Caída de tensión de los circuitos:</strong> gradiente de caída (GDC) de Superastic: {Object.entries(COPPER).filter(([s]) => [1.5, 2.5, 6].includes(Number(s))).map(([s, c]) => `${fmt(s)} mm² = ${fmt(c.gdc)} V/A·km`).join(", ")}.</li>
           <li><strong>Caída de tensión del alimentador:</strong> R a 70 °C y X de Sintenax Valio (4, 6 y 10 mm²).</li>
           <li><strong>Corriente admisible:</strong> columnas de Superastic, con 2 conductores cargados + PE en monofásico y 3 conductores cargados + PE en trifásico (R, S y T; el neutro solo cuenta si lleva corriente por desequilibrio).</li>
+          <li><strong>Excepción en 1,5 mm²:</strong> la guía da 15 A con 2 conductores cargados (14 A con 3), pero la planilla usa 13 A. Se conservó el valor de la planilla, que queda del lado seguro; con la corriente del IUG (5 A) no cambia ningún resultado.</li>
           <li><strong>Resistencia a 20 °C</strong> (Superastic) no se usa en el alimentador: subestima la caída porque el cable trabaja hasta 70 °C. Por eso R sube un 20 % aproximadamente (4,95 → 5,92 Ω/km a 4 mm²).</li>
         </ul>
         <p className="mt-3 max-w-3xl rounded border p-3 text-sm">

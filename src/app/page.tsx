@@ -44,7 +44,7 @@ export default function Home() {
       <h2 className="mt-6 text-lg font-semibold">Unifilares y tableros</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5">
         <li><Link className="underline" href="/uf-3amb">{UF_LABEL.mono}</Link> — alimentador de {MONO_BANDS.map(b => `${b.mm2} mm² (pisos ${b.from} a ${b.to})`).join(", ")}; se elige el rango de pisos</li>
-        <li><Link className="underline" href="/uf-4amb">{UF_LABEL.tri}</Link> — alimentador de {TRI_BANDS.map(b => `${b.mm2} mm² (pisos ${b.from} a ${b.to})`).join(", ")}; se elige el rango de pisos</li>
+        <li><Link className="underline" href="/uf-4amb">{UF_LABEL.tri}</Link> — alimentador de {TRI_BANDS.map(b => `${b.mm2} mm² (pisos ${b.from} a ${b.to})`).join(", ")}</li>
         <li><Link className="underline" href="/caida-de-tension">Caída de tensión interactiva</Link> — cambiá los parámetros y mirá qué sección verifica en cada piso</li>
         <li><Link className="underline" href="/conductores">Ficha del conductor</Link> — cables Prysmian elegidos, datos de la guía y sección por piso</li>
         <li><Link className="underline" href="/decisiones">Decisiones de diseño</Link> — preguntas y respuestas para estudiar la presentación</li>
