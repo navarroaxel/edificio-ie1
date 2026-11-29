@@ -427,7 +427,7 @@ export const servicesBoard: BoardSpec = {
       rcd: RCD_SG('ID-6', 4, 40),
       circuits: [
         sg('C15', 'Alimentación bomba de agua', 'motor', ALL, 3, 16, 'C', 2.5, 4000, 1),
-        { ...sg('C16', 'Banco de capacitores (7,5 kVAr)', 'other', ALL, 3, 16, 'C', 2.5, 0, 1), loadVA: undefined, reactiveVAr: 7500, calcA: 11.4 },
+        { ...sg('C16', 'Banco de capacitores', 'other', ALL, 3, 16, 'C', 2.5, 0, 1), loadVA: undefined, reactiveVAr: 7500, calcA: 11.4 },
       ],
     },
   ],
