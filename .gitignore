@@ -47,3 +47,4 @@ next-env.d.ts
 
 # textos para pegar en el informe (no se versionan)
 /informe/
+/catalogo/

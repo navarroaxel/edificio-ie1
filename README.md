@@ -11,7 +11,7 @@ Tapalque (t3-designer), de donde vienen los símbolos IRAM del interruptor y del
 | `/` | Resumen: descripción de la instalación (Anexo I), demanda (Anexo II) y tablas de caída de tensión del alimentador. |
 | `/uf-3amb` | **UF 3 ambientes (GDE Mínimo, alimentación monofásica).** Unifilar, tablero TPUF + TSUF y tabla de circuitos. El unifilar es el mismo en todos los pisos; un selector de rango de pisos cambia la sección del alimentador (4, 6 o 10 mm²), la cañería y la caída de tensión. |
 | `/uf-4amb` | **UF 4 ambientes (GDE Superior, alimentación trifásica).** Lo mismo, con alimentador de 6 mm² en todos los pisos. |
-| `/servicios-generales` | **TPSG**: unifilar de `sg.pdf` (16 circuitos: ascensores, bomba, iluminación y tomas comunes) y tablero industrial de `tabsg.pdf`. |
+| `/servicios-generales` | **TPSG**: unifilar de servicios generales (16 circuitos: ascensores, bomba, banco de capacitores, iluminación y tomas comunes) y tablero industrial. |
 | `/caida-de-tension` | **Cálculo interactivo de la caída de tensión**, con los datos de la planilla: se editan la geometría del edificio, los límites, los conductores (Iadm con 2 y 3 conductores cargados, GDC, R y X) y los circuitos (I, L, sección), y se ve en cada piso si verifica y cuál es la sección mínima. |
 | `/conductores` | **Ficha del conductor elegido**: Superastic Jet/Flex (circuitos) y Sintenax Valio (alimentadores), con las tablas de la guía Prysmian, la sección de cada tramo y qué valor usa cada cálculo. |
 | `/decisiones` | **Decisiones de diseño**: preguntas y respuestas para estudiar la presentación, con filtros por tema y estado (definida o abierta) y búsqueda. |
@@ -71,9 +71,9 @@ Método y parámetros de la planilla `caida.xlsx` (datos de la Guía Técnica Pr
 
 ## Documentos de origen
 
-Los datos salen de `unif-mono.pdf`, `unif-trif.pdf`, `sg.pdf`, `tabsg.pdf`, `montante.pdf`, `caida.xlsx`, los tres anexos
-(`Anexo I`, `II` y `III`, en Word) y la guía técnica de Prysmian (`1BT_1_0_Guia_Tecnica_Prysmian_2016.pdf`). Los PDF, los Word, la planilla
-y la carpeta `informe/` (textos para el informe) **no se versionan** (están en `.gitignore`); se guardan en local.
+Los datos salen de los planos (`planos/`: unifilares de 3 y 4 ambientes, servicios generales, tablero de servicios generales, montante y planta con cableado), `caida.xlsx`, los tres anexos
+(`Anexo I`, `II` y `III`, en Word), la guía técnica de Prysmian (`1BT_1_0_Guia_Tecnica_Prysmian_2016.pdf`), el catálogo comercial de ABB (`catalogo/`) y la norma AEA 90364-7-770 (edición 2017). Los PDF, los Word, la planilla,
+las carpetas `planos/` y `catalogo/` y la carpeta `informe/` (textos para el informe) **no se versionan** (están en `.gitignore`); se guardan en local.
 
 ## Publicación en GitHub Pages
 
@@ -94,10 +94,9 @@ La lista completa, con la respuesta preparada para cada pregunta, está en la p�
 - **Cable del alimentador:** la planilla toma R y X de Sintenax (IRAM 2178) pero la corriente admisible de Superastic (H07V-K).
 - **Bocas y circuitos:** la cantidad de bocas difiere entre la planilla, el Anexo II y los unifilares, y el unifilar de 4 ambientes tiene dos
   circuitos TUE contra uno en la planilla.
-- **Montante:** `montante.pdf` tiene que actualizarse a 22 conductos 4x6 mm² para los trifásicos (hoy 14 de 4x4 y 8 de 4x6).
-- **Sin calcular:** cortocircuito y selectividad, demanda total del edificio y acometida, reparto de fases del edificio y banco de capacitores (Anexo V).
-- **TPSG:** el banco de capacitores (C16) tiene una térmica de 25 A con cable de 2,5 mm²; C11 lleva un dispositivo «Aut.» sin dibujar; el esquema
-  de montaje rotula dos veces Q1 y Q8 (el último de la fila 2 se tomó como Q16).
+- **Montante:** el plano tiene que actualizarse: rótulos de conductos por piso (monofásicos 4, 6 y 10 mm²; trifásicos 4x6 mm² en todos los pisos), banco C y D con el piso 11, y cables y tomas según el cálculo del Anexo III, punto 5 (banco trifásico 186 A, toma interna con servicios generales 240 A, acometida 300 A). En servicios generales, caños RL32 (ascensores), RL19 (bomba) y RL51 (alimentador).
+- **Sin calcular:** cortocircuito y selectividad. La demanda del edificio, la acometida, el reparto de fases y el banco de capacitores (7,5 kVAr, Anexo V) ya están calculados.
+- **TPSG:** falta dibujar en el plano el circuito C16 del banco de capacitores (3x16A curva C, cable de 2,5 mm²); C9 y C12 (tomas de uso general) llevan 2,5 mm² y no 1,5 mm²; el alimentador es (3x25)/16 mm² en RL51; las térmicas de los ascensores se dibujan en curva D y el catálogo ABB de la serie SH200 solo trae curva C; C11 lleva un dispositivo «Aut.» (ABB E232).
 - **Barras «2x4 80A» / «2x6 80A»** de los unifilares: se copiaron del PDF y hoy son fijas; falta confirmar si la sección sigue la del alimentador.
 
 Todos los valores que no son dato de la consigna son decisiones de proyecto (AEA 90364, 220/380 V).
