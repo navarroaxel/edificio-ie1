@@ -77,8 +77,12 @@ export function Montante() {
   const tri = floorsList.map(n => ({ n, mm2: sectionAt(n, "tri") }));
   const count = (list: { mm2: number }[], mm2: number) => list.filter(i => i.mm2 === mm2).length * 2;
   const monoSections = [...new Set(mono.map(i => i.mm2))], triSections = [...new Set(tri.map(i => i.mm2))];
-  const bankMono = floorsList.map(n => `${n}A`), bankMonoB = floorsList.map(n => `${n}B`);
-  const half = Math.ceil(F / 2);
+  // Medidores monofásicos en dos bancos de 4 columnas (A y B); los que no entran en las dos primeras filas van en la tercera.
+  const PER_ROW = 4, monoA = floorsList.map(n => `${n}A`), monoB = floorsList.map(n => `${n}B`);
+  const rest = floorsList.filter(n => n > 2 * PER_ROW).flatMap(n => [`${n}A`, `${n}B`]), restHalf = Math.ceil(rest.length / 2);
+  const pad = (row: string[]) => [...row, ...Array(Math.max(0, PER_ROW - row.length)).fill("")];
+  const monoW = PER_ROW * 22, mono1X = 120, mono2X = mono1X + monoW + 14, triBankX = mono2X + monoW + 60;
+  const tomaX = mono1X + monoW + 7, internaX = triBankX + (F * 22) / 2;
   const triC = floorsList.map(n => `${n}C`), triD = floorsList.map(n => `${n}D`);
   const sgX = 980, sgR = 1004, palX = 1230, escX = 1400, azX = 1510;
 
@@ -116,21 +120,21 @@ export function Montante() {
       {/* planta baja: bancos de medidores y tomas */}
       <Label x={labelX} y={pbTop + 12} lines={triSections.map(s => `${count(tri, s)} Ø 25RL-(4x${s})+PE`)} />
       <Label x={labelX} y={pbTop + 56} lines={monoSections.map(s => `${count(mono, s)} Ø 25RL-(2x${s})+PE`)} />
-      <MeterBank x={120} y={pbTop + 90} cols={half} labels={[triC.slice(0, half), triD.slice(0, half)]} />
-      <MeterBank x={120 + half * 22 + 14} y={pbTop + 90} cols={F - half} labels={[triC.slice(half), triD.slice(half)]} />
-      <MeterBank x={120 + F * 22 + 28} y={pbTop + 90} cols={F} labels={[bankMono, bankMonoB]} />
-      <T x={120} y={pbTop + 80} size={8.5}>Medidores trifásicos (C y D)</T><T x={120 + F * 22 + 28} y={pbTop + 80} size={8.5}>Medidores monofásicos (A y B)</T>
-      <Wire d={`M${120 + (half * 22) / 2} ${pbTop + 90}V${pbTop + 60}H${triX}M${120 + half * 22 + 14 + ((F - half) * 22) / 2} ${pbTop + 90}V${pbTop + 60}M${120 + F * 22 + 28 + (F * 22) / 2} ${pbTop + 90}V${pbTop + 40}H${monoX}`} />
-      <Wire d={`M${120 + (half * 22) / 2} ${pbTop + 138}V${pbTop + 175}H${120 + half * 22 + 14 + ((F - half) * 22) / 2}V${pbTop + 138}`} />
-      <Tap x={180} y={pbTop + 205} /><T x={196} y={pbTop + 202} size={8.5}>TOMA DE ENERGÍA 2ª UF.</T><T x={196} y={pbTop + 213} size={8.5}>TRIFÁSICAS (3x400)A</T>
-      <Wire d={`M${120 + (half * 22) / 2} ${pbTop + 175}H180V${pbTop + 195}`} />
-      <Tap x={180} y={pbTop + 250} /><T x={196} y={pbTop + 247} size={8.5}>TOMA DE ENTRADA EXTERNA DEL EDIFICIO</T>
-      <Wire d={`M180 ${pbTop + 240}V${pbTop + 215}M60 ${pbTop + 250}H170`} />
+      <MeterBank x={mono1X} y={pbTop + 90} cols={PER_ROW} labels={[monoA.slice(0, PER_ROW), monoB.slice(0, PER_ROW), pad(rest.slice(0, restHalf))]} />
+      <MeterBank x={mono2X} y={pbTop + 90} cols={PER_ROW} labels={[monoA.slice(PER_ROW, 2 * PER_ROW), monoB.slice(PER_ROW, 2 * PER_ROW), pad(rest.slice(restHalf))]} />
+      <MeterBank x={triBankX} y={pbTop + 90} cols={F} labels={[triC, triD]} />
+      <T x={mono1X} y={pbTop + 80} size={8.5}>Medidores monofásicos (A y B)</T><T x={triBankX} y={pbTop + 80} size={8.5}>Medidores trifásicos (C y D)</T>
+      <Wire d={`M${mono1X + monoW / 2} ${pbTop + 90}V${pbTop + 40}H${monoX}M${mono2X + monoW / 2} ${pbTop + 90}V${pbTop + 40}M${triBankX + (F * 22) / 2} ${pbTop + 90}V${pbTop + 60}H${triX}`} />
+      <Wire d={`M${mono1X + monoW / 2} ${pbTop + 156}V${pbTop + 175}H${mono2X + monoW / 2}V${pbTop + 156}`} />
+      <Tap x={tomaX} y={pbTop + 205} /><T x={tomaX + 16} y={pbTop + 202} size={8.5}>TOMA DE ENERGÍA 2ª UF.</T><T x={tomaX + 16} y={pbTop + 213} size={8.5}>TRIFÁSICAS (3x400)A</T>
+      <Wire d={`M${tomaX} ${pbTop + 175}V${pbTop + 195}`} />
+      <Tap x={tomaX} y={pbTop + 250} /><T x={tomaX + 16} y={pbTop + 247} size={8.5}>TOMA DE ENTRADA EXTERNA DEL EDIFICIO</T>
+      <Wire d={`M${tomaX} ${pbTop + 240}V${pbTop + 215}M60 ${pbTop + 250}H${tomaX - 10}`} />
       <path d={`M60 ${pbTop + 244}L72 ${pbTop + 250}L60 ${pbTop + 256}Z`} fill="currentColor" /><T x={20} y={pbTop + 243} size={8.5}>DE CÍA.</T><T x={20} y={pbTop + 262} size={8.5}>EDENOR</T>
-      <T x={186} y={pbTop + 232} size={8}>Sx 4x(1x70)</T>
-      <Tap x={430} y={pbTop + 235} /><T x={446} y={pbTop + 232} size={8.5}>TOMA DE ENERGÍA</T><T x={446} y={pbTop + 243} size={8.5}>INTERNA (3x200)A</T>
-      <Wire d={`M190 ${pbTop + 250}H430V${pbTop + 245}M430 ${pbTop + 225}V${pbTop + 175}H${120 + F * 22 + 28 + (F * 22) / 2}V${pbTop + 138}`} />
-      <T x={300} y={pbTop + 262} size={8}>Sx 1(3x70/35)</T><T x={440} y={pbTop + 200} size={8}>Sx 1(3x50/25)</T>
+      <T x={tomaX + 6} y={pbTop + 232} size={8}>Sx 4x(1x70)</T>
+      <Tap x={internaX} y={pbTop + 235} /><T x={internaX + 16} y={pbTop + 232} size={8.5}>TOMA DE ENERGÍA</T><T x={internaX + 16} y={pbTop + 243} size={8.5}>INTERNA (3x200)A</T>
+      <Wire d={`M${tomaX + 10} ${pbTop + 250}H${internaX}V${pbTop + 245}M${internaX} ${pbTop + 225}V${pbTop + 140}`} />
+      <T x={(tomaX + internaX) / 2} y={pbTop + 262} size={8}>Sx 1(3x70/35)</T><T x={internaX + 6} y={pbTop + 185} size={8}>Sx 1(3x50/25)</T>
 
       {/* ---- montante de servicios generales ---- */}
       <Wire d={`M${sgX} ${HEAD + 30}V${pbTop + 60}M${sgR} ${HEAD + 50}V${pbTop + 60}`} />
@@ -153,7 +157,7 @@ export function Montante() {
       <Wire d={`M${sgX - 100} ${pbTop + 150 - 14}V${pbTop + 55}H${sgX - 15}`} />
       <Label x={sgX - 90} y={pbTop + 118} lines={["1 Ø 34RL-(4x16)+PE"]} />
       <Tap x={sgX - 100} y={pbTop + 205} /><T x={sgX - 84} y={pbTop + 202} size={8.5}>TOMA DE ENERGÍA</T><T x={sgX - 84} y={pbTop + 213} size={8.5}>SERV. GRALES. (3x100)A</T>
-      <Wire d={`M${sgX - 100} ${pbTop + 185}V${pbTop + 195}M${sgX - 100} ${pbTop + 215}V${pbTop + 235}H430`} />
+      <Wire d={`M${sgX - 100} ${pbTop + 185}V${pbTop + 195}M${sgX - 100} ${pbTop + 215}V${pbTop + 235}H${internaX + 10}`} />
       <T x={700} y={pbTop + 232} size={8}>Sx 1(4x16)</T>
       <Label x={sgX + 110} y={pbTop + 128} lines={["1 Ø 16RL-C10 (3x1,5)+PE", "1 Ø 16RL-C9 (2x1,5)+PE"]} />
 
