@@ -199,9 +199,9 @@ const allCircuits = (groups: readonly Group[]) => groups.flatMap(group => group.
 /** Corriente de un circuito, A: VA sobre 220 V (monofásico) o sobre √3·380 V (trifásico, por fase). */
 export const circuitCurrentA = (circuit: Circuit) => (circuit.loadVA ?? 0) / (circuit.phases.length === 3 ? Math.sqrt(3) * DROP.vLine : DROP.vPhase)
 /** Corriente con la que se calcula la caída de tensión de un circuito, A: la de la planilla si está, y si no los VA sobre la tensión. */
-/** Emoji del circuito: 💡 en los de iluminación (IUG), 🔌 en los tomacorrientes de uso general (TUG) y ♨️ en la carga única (ACU, la cocina eléctrica; Unicode no tiene un emoji de horno). Los de uso especial (TUE) no llevan. */
+/** Emoji del circuito: 💡 en los de iluminación (IUG), 🔌 en los tomacorrientes de uso general (TUG) y 🔥 en la carga única (ACU, la cocina eléctrica; Unicode no tiene un emoji de horno). Los de uso especial (TUE) no llevan. */
 export const circuitIcon = (circuit: Circuit): string =>
-  circuit.kind === 'lights' ? '💡' : circuit.kind === 'outlets' && /uso general|\(TUG\)/i.test(circuit.name) ? '🔌' : /carga única/i.test(circuit.name) ? '♨️' : ''
+  circuit.kind === 'lights' ? '💡' : circuit.kind === 'outlets' && /uso general|\(TUG\)/i.test(circuit.name) ? '🔌' : /carga única/i.test(circuit.name) ? '🔥' : ''
 /** El nombre del circuito con su emoji, si lo tiene. */
 export const circuitLabel = (circuit: Circuit): string => (circuitIcon(circuit) ? `${circuitIcon(circuit)} ${circuit.name}` : circuit.name)
 export const circuitCalcA = (circuit: Circuit) => circuit.calcA ?? circuitCurrentA(circuit)
