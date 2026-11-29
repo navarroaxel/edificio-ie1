@@ -39,7 +39,7 @@ export function BoardSchedule({ board }: { board: BoardSpec }) {
   const total = boardModules(board);
   const circuits = boardCircuits(board);
   /** El cable del alimentador: 2 conductores en monofásico y 4 en trifásico (3 fases + neutro), más el PE. */
-  const feederCable = `${board.supply.startsWith("tri") ? 4 : 2}x${fmt(board.feederMm2)} mm² + PE`;
+  const feederCable = `${board.feeder.replace(/ \+ PE.*/, "")} + PE`;
 
   return (
     <section className="mt-8 flex flex-col gap-6">
@@ -113,7 +113,7 @@ export function BoardSchedule({ board }: { board: BoardSpec }) {
                   <td className="px-2 py-1">{c.ratingA} A</td>
                   <td className="px-2 py-1">{c.curve}</td>
                   <td className="px-2 py-1">{c.phases.length === 3 ? 4 : 2}x{fmt(c.cableMm2)} mm²</td>
-                  <td className="px-2 py-1">{c.loadVA ? `${fmt(Math.round(c.loadVA / 10) / 100)} kVA` : "—"}</td>
+                  <td className="px-2 py-1">{c.loadVA ? `${fmt(Math.round(c.loadVA / 10) / 100)} kVA` : c.reactiveVAr ? `${fmt(c.reactiveVAr / 1000)} kVAr` : "—"}</td>
                   <td className="px-2 py-1">{c.motor ?? (g.rcd ? `${g.rcd.tag}` : board.mainRcd ? board.mainRcd.tag : "Sin diferencial")}</td>
                 </tr>
               )),

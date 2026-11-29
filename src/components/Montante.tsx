@@ -144,21 +144,21 @@ export function Montante() {
       <Board x={sgX + 40} y={HEAD + 24} w={30} h={13} label="TS Asc." />
       <Wire d={`M${sgX + 52} ${HEAD + 37}V${HEAD + 55}H${sgR}`} />
       <Label x={sgX + 80} y={HEAD + 4} lines={["1 Ø 16RL-(2x1,5)+PE", "1 Ø 16RL-(2x1,5)+PE"]} />
-      <Label x={sgX + 80} y={HEAD + 40} lines={["1 Ø 25RL-C1 (4x10)+PE", "1 Ø 25RL-C2 (4x10)+PE"]} />
+      <Label x={sgX + 80} y={HEAD + 40} lines={["1 Ø 32RL-C1 (4x10)+PE", "1 Ø 32RL-C2 (4x10)+PE"]} />
       <g className="ul-line" fill="none"><rect x={sgX - 78} y={HEAD + 44} width={12} height={12} className="ul-node" /><path d={`M${sgX - 78} ${HEAD + 44}L${sgX - 66} ${HEAD + 56}M${sgX - 66} ${HEAD + 44}L${sgX - 78} ${HEAD + 56}`} /></g><T x={sgX - 84} y={HEAD + 68} size={8.5}>Aut. BBA</T>
       <Lamp x={sgX - 36} y={HEAD + 38} /><T x={sgX - 44} y={HEAD + 24} size={8.5}>Baliza</T>
-      <Label x={sgR + 24} y={floorMid(1) - 18} lines={["1 Ø 25RL-C1 (4x10)+PE", "1 Ø 25RL-C2 (4x10)+PE", "1 Ø 16RL-(2x1,5)+PE", "1 Ø 16RL-(2x1,5)+PE"]} />
+      <Label x={sgR + 24} y={floorMid(1) - 18} lines={["1 Ø 32RL-C1 (4x10)+PE", "1 Ø 32RL-C2 (4x10)+PE", "1 Ø 16RL-(2x1,5)+PE", "1 Ø 16RL-(2x1,5)+PE"]} />
       <Board x={sgX - 15} y={pbTop + 48} w={44} h={14} label="TGSER" />
       <Board x={sgX + 100} y={pbTop + 70} w={34} h={14} label="TS BBA" />
       <Wire d={`M${sgX + 29} ${pbTop + 55}H${sgX + 100}V${pbTop + 70}`} />
-      <Label x={sgX + 40} y={pbTop + 100} lines={["1 Ø 16RL-C13 (4x2,5)+PE"]} />
+      <Label x={sgX + 40} y={pbTop + 100} lines={["1 Ø 19RL-C15 (4x2,5)+PE"]} />
       <MeterBox x={sgX - 100} y={pbTop + 150} />
       <T x={sgX - 100} y={pbTop + 118} anchor="middle" size={8.5}>M 3Ø</T>
       <Wire d={`M${sgX - 100} ${pbTop + 150 - 14}V${pbTop + 55}H${sgX - 15}`} />
-      <Label x={sgX - 90} y={pbTop + 118} lines={["1 Ø 34RL-(4x16)+PE"]} />
+      <Label x={sgX - 90} y={pbTop + 118} lines={["1 Ø 51RL-(3x25/16)+PE"]} />
       <Tap x={sgX - 100} y={pbTop + 205} /><T x={sgX - 84} y={pbTop + 202} size={8.5}>TOMA DE ENERGÍA</T><T x={sgX - 84} y={pbTop + 213} size={8.5}>SERV. GRALES. (3x100)A</T>
       <Wire d={`M${sgX - 100} ${pbTop + 185}V${pbTop + 195}M${sgX - 100} ${pbTop + 215}V${pbTop + 235}H${internaX + 10}`} />
-      <T x={700} y={pbTop + 232} size={8}>Sx 1(4x16)</T>
+      <T x={700} y={pbTop + 232} size={8}>Sx 1(3x25/16)</T>
       <Label x={sgX + 110} y={pbTop + 128} lines={["1 Ø 16RL-C10 (3x1,5)+PE", "1 Ø 16RL-C9 (2x1,5)+PE"]} />
 
       {/* ---- montante de paliers, escalera y azotea ---- */}
