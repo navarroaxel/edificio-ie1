@@ -139,7 +139,7 @@ export function Montante() {
       {/* ---- montante de servicios generales ---- */}
       <Wire d={`M${sgX} ${HEAD + 30}V${pbTop + 60}M${sgR} ${HEAD + 50}V${pbTop + 60}`} />
       {floorsList.map(n => <g key={n}><JBox x={sgX + 12} y={floorMid(n)} />{n % 3 === 0 && <Tick x={sgX} y={floorMid(n) - 10} />}</g>)}
-      <Label x={sgR + 24} y={floorMid(Math.ceil(F / 2)) - 24} lines={["1 Ø 16RL-C12 (2x1,5)+PE", "1 Ø 16RL-aux (2x1,5)+PE"]} />
+      <Label x={sgR + 24} y={floorMid(Math.ceil(F / 2)) - 24} lines={["1 Ø 16RL-C12 (2x2,5)+PE", "1 Ø 16RL-aux (2x1,5)+PE"]} />
       <Wire d={`M${sgX - 70} ${HEAD + 48}H${sgX}M${sgX - 40} ${HEAD + 38}H${sgX}`} />
       <Board x={sgX + 40} y={HEAD + 24} w={30} h={13} label="TS Asc." />
       <Wire d={`M${sgX + 52} ${HEAD + 37}V${HEAD + 55}H${sgR}`} />
@@ -159,7 +159,7 @@ export function Montante() {
       <Tap x={sgX - 100} y={pbTop + 205} /><T x={sgX - 84} y={pbTop + 202} size={8.5}>TOMA DE ENERGÍA</T><T x={sgX - 84} y={pbTop + 213} size={8.5}>SERV. GRALES. (3x100)A</T>
       <Wire d={`M${sgX - 100} ${pbTop + 185}V${pbTop + 195}M${sgX - 100} ${pbTop + 215}V${pbTop + 235}H${internaX + 10}`} />
       <T x={700} y={pbTop + 232} size={8}>Sx 1(3x25/16)</T>
-      <Label x={sgX + 110} y={pbTop + 128} lines={["1 Ø 16RL-C10 (3x1,5)+PE", "1 Ø 16RL-C9 (2x1,5)+PE"]} />
+      <Label x={sgX + 110} y={pbTop + 128} lines={["1 Ø 16RL-C10 (3x1,5)+PE", "1 Ø 16RL-C9 (2x2,5)+PE"]} />
 
       {/* ---- montante de paliers, escalera y azotea ---- */}
       <Wire d={`M${sgX + 117} ${pbTop + 70}V${pbTop + 40}H${palX}V${floorMid(F)}M${sgX + 117} ${pbTop + 70}V${pbTop + 52}H${escX}V${floorMid(F)}M${sgX + 117} ${pbTop + 70}V${pbTop + 64}H${azX}V${floorMid(F)}`} />

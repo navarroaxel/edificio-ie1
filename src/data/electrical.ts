@@ -24,6 +24,8 @@ export type Circuit = {
   cableMm2: number
   /** Potencia conectada, VA (dato de proyecto). */
   loadVA?: number
+  /** Potencia activa, W, si el plano la da en W (motores): loadVA es la aparente, activeW / cosPhi. */
+  activeW?: number
   /** Potencia reactiva, VAr (banco de capacitores): no suma a la demanda. */
   reactiveVAr?: number
   /** Cantidad de bocas del circuito. */
@@ -342,7 +344,12 @@ export const triBoard = (mm2: number): BoardSpec => {
 
 const RCD_SG = (tag: string, poles: 2 | 4, ratingA: number): Rcd => ({ tag, poles, ratingA, mA: RCD_MA, type: 'AC', model: poles === 2 ? 'ABB FH202' : 'ABB FH204' })
 const sg = (tag: string, name: string, kind: CircuitKind, phases: readonly Phase[], poles: 2 | 3 | 4, ratingA: number, curve: 'C' | 'D', cableMm2: number, loadVA: number, bocas: number): Circuit =>
-  ({ tag, name, kind, phases, poles, ratingA, curve, cableMm2, loadVA, bocas, breakingKA: 6, model: poles === 2 ? 'ABB SH202' : 'ABB SH203' })
+  ({ tag, name, kind, phases, poles, ratingA, curve, cableMm2, loadVA, bocas, breakingKA: 6, model: curve === 'D' ? 'A definir (curva D)' : poles === 2 ? 'ABB SH202' : 'ABB SH203' })
+/** Cos φ estimado de los motores de servicios generales (Anexo V). */
+const MOTOR_COS_PHI = 0.8
+/** Motor trifásico: el plano da la potencia activa en W, y el circuito se calcula con la aparente (W / cos φ). */
+const sgMotor = (tag: string, name: string, ratingA: number, curve: 'C' | 'D', cableMm2: number, watts: number): Circuit =>
+  ({ ...sg(tag, name, 'motor', ALL, 3, ratingA, curve, cableMm2, watts / MOTOR_COS_PHI, 1), activeW: watts })
 const ALL: readonly Phase[] = ['R', 'S', 'T']
 
 /**
@@ -394,8 +401,8 @@ export const servicesBoard: BoardSpec = {
   models: { itm: 'ABB SH202', rcd: 'ABB FH202' },
   modulesPerRow: 24,
   groups: [
-    { rcd: RCD_SG('ID-1', 4, 40), circuits: [sg('C1', 'Alimentación ascensor I', 'motor', ALL, 3, 32, 'D', 10, 5150, 1)] },
-    { rcd: RCD_SG('ID-2', 4, 40), circuits: [sg('C2', 'Alimentación ascensor II', 'motor', ALL, 3, 32, 'D', 10, 5150, 1)] },
+    { rcd: RCD_SG('ID-1', 4, 40), circuits: [sgMotor('C1', 'Alimentación ascensor I', 32, 'D', 10, 5150)] },
+    { rcd: RCD_SG('ID-2', 4, 40), circuits: [sgMotor('C2', 'Alimentación ascensor II', 32, 'D', 10, 5150)] },
     {
       rcd: RCD_SG('ID-3', 2, 63),
       circuits: [
@@ -426,7 +433,7 @@ export const servicesBoard: BoardSpec = {
     {
       rcd: RCD_SG('ID-6', 4, 40),
       circuits: [
-        sg('C15', 'Alimentación bomba de agua', 'motor', ALL, 3, 16, 'C', 2.5, 4000, 1),
+        sgMotor('C15', 'Alimentación bomba de agua', 16, 'C', 2.5, 4000),
         { ...sg('C16', 'Banco de capacitores', 'other', ALL, 3, 16, 'C', 2.5, 0, 1), loadVA: undefined, reactiveVAr: 7500, calcA: 11.4 },
       ],
     },
@@ -435,7 +442,7 @@ export const servicesBoard: BoardSpec = {
     'Acometida de EDENOR (1 Sx 3x25/16 mm²) a la toma de energía de servicios auxiliares (3x100)A, medidor trifásico propio y alimentador de 3x25 mm² + neutro de 16 mm² + PE de 25 mm² en cañería RL51 (el RL38 admite solo 3 cables de 25 mm² + PE), hasta la térmica general ABB SH204 4x63A curva C, 6 kA. Con la térmica de 63 A el cable embutido de 16 mm² (51 A) no quedaría protegido: por eso 25 mm² (66 A).',
     'De la barra primaria cuelgan seis ramas, cada una con su diferencial de 30 mA / 30 ms (ABB FH202 y FH204, tipo AC): uno por ascensor (4x40A), uno para la bomba de agua y el banco de capacitores (4x40A), y uno de 2x63A por cada fase (R, S y T) con la iluminación y los tomas comunes.',
     'Las térmicas de salida son ABB SH202 (bipolares) y SH203 (tripolares) de 6 kA: los ascensores (3x32A, 4x10 mm²), la bomba (3x16A, 4x2,5 mm²) y el banco de capacitores (3x16A, 4x2,5 mm²) son tripolares; los demás circuitos son bipolares de 10 o 16 A. El unifilar dibuja las térmicas de los ascensores en curva D, pero el catálogo ABB de la serie SH200 solo trae curva C.',
-    'Las potencias por fase de los circuitos monofásicos quedan muy desparejas: R 660 W, S 4 675 W y T 8 690 W. Las potencias del plano están en W: ascensores 2 x 5 150 W y bomba de agua 4 000 W.',
+    'Las potencias por fase de los circuitos monofásicos quedan muy desparejas: R 660 W, S 4 675 W y T 8 690 W. Las potencias del plano están en W: ascensores 2 x 5 150 W y bomba de agua 4 000 W; el circuito se calcula con la potencia aparente (cos φ 0,8): 6 437,5 y 5 000 VA, 9,8 y 7,6 A.',
     'El banco de capacitores (C16, 7,5 kVAr en 3 pasos de 2,5 kVAr, Anexo V) no suma potencia activa a la demanda: corriente nominal 11,4 A y de diseño 15,4 A (1,35 · Ic), cable de 2,5 mm² (3 conductores cargados: 18 A) y térmica de 16 A curva C. El plano todavía no lo dibuja.',
     'Los tomacorrientes de uso general C9 y C12 llevan cable de 2,5 mm² (mínimo de la Tabla 770.11.I); el plano los dibuja con 1,5 mm². El dibujo agrega un dispositivo «Aut.» (ABB E232) en serie con C11 (iluminación de palieres). El esquema de montantes llama TGSER a este tablero.',
   ],
