@@ -84,7 +84,7 @@ export function BoardSchedule({ board }: { board: BoardSpec }) {
               <>
                 <HeadRow tag="TM" name="TPUF: térmica (junto al medidor)" phases={phasesOf(circuits)} poles={board.tpuf.main.poles} ratingA={board.tpuf.main.ratingA} curve={board.tpuf.main.curve} cable={feederCable} power={`${fmt(Math.round(connectedVA(board) / 10) / 100)} kVA`} protection="Cabecera" />
                 <tr className="border-b ul-row-head">
-                  <td className="px-2 py-1 font-semibold">{board.tpuf.rcd.tag}</td><td className="px-2 py-1">TPUF: diferencial {board.tpuf.rcd.mA} mA / {RCD_TRIP_MS} ms, tipo {board.tpuf.rcd.type}</td>
+                  <td className="px-2 py-1 font-semibold">{board.tpuf.rcd.tag}</td><td className="px-2 py-1">⚡ TPUF: diferencial {board.tpuf.rcd.mA} mA / {RCD_TRIP_MS} ms, tipo {board.tpuf.rcd.type}</td>
                   <td className="px-2 py-1"><PhaseTags list={phasesOf(circuits)} /></td><td className="px-2 py-1">{board.tpuf.rcd.poles}</td><td className="px-2 py-1">{board.tpuf.rcd.ratingA} A</td><td className="px-2 py-1">—</td><td className="px-2 py-1">—</td><td className="px-2 py-1">—</td><td className="px-2 py-1">Bajo TM</td>
                 </tr>
               </>
@@ -92,7 +92,7 @@ export function BoardSchedule({ board }: { board: BoardSpec }) {
             <HeadRow tag="TM-G" name={`Térmica general del ${board.tag}`} phases={phasesOf(circuits)} poles={board.main.poles} ratingA={board.main.ratingA} curve={board.main.curve} cable={feederCable} power={`${fmt(Math.round(connectedVA(board) / 10) / 100)} kVA`} protection={board.tpuf ? "Bajo el TPUF" : "Cabecera"} />
             {board.mainRcd ? (
               <tr className="border-b ul-row-head">
-                <td className="px-2 py-1 font-semibold">{board.mainRcd.tag}</td><td className="px-2 py-1">Diferencial principal {board.mainRcd.mA} mA / {RCD_TRIP_MS} ms, tipo {board.mainRcd.type}</td>
+                <td className="px-2 py-1 font-semibold">{board.mainRcd.tag}</td><td className="px-2 py-1">⚡ Diferencial principal {board.mainRcd.mA} mA / {RCD_TRIP_MS} ms, tipo {board.mainRcd.type}</td>
                 <td className="px-2 py-1"><PhaseTags list={phasesOf(circuits)} /></td><td className="px-2 py-1">{board.mainRcd.poles}</td><td className="px-2 py-1">{board.mainRcd.ratingA} A</td><td className="px-2 py-1">—</td><td className="px-2 py-1">—</td><td className="px-2 py-1">—</td><td className="px-2 py-1">Bajo TM-G</td>
               </tr>
             ) : null}
@@ -100,7 +100,7 @@ export function BoardSchedule({ board }: { board: BoardSpec }) {
               ...(g.rcd ? [(
                 <tr key={g.rcd.tag} className="border-b ul-row-head">
                   <td className="px-2 py-1 font-semibold">{g.rcd.tag}</td>
-                  <td className="px-2 py-1">Diferencial {g.rcd.mA} mA / {RCD_TRIP_MS} ms, tipo {g.rcd.type}</td>
+                  <td className="px-2 py-1">⚡ Diferencial {g.rcd.mA} mA / {RCD_TRIP_MS} ms, tipo {g.rcd.type}</td>
                   <td className="px-2 py-1"><PhaseTags list={phasesOf(g.circuits)} /></td><td className="px-2 py-1">{g.rcd.poles}</td><td className="px-2 py-1">{g.rcd.ratingA} A</td><td className="px-2 py-1">—</td><td className="px-2 py-1">—</td><td className="px-2 py-1">—</td><td className="px-2 py-1">Bajo TM-G</td>
                 </tr>
               )] : []),
