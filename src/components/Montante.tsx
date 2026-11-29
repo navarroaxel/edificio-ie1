@@ -125,7 +125,7 @@ export function Montante() {
       <MeterBank x={triBankX} y={pbTop + 90} cols={F} labels={[triC, triD]} />
       <T x={mono1X} y={pbTop + 80} size={8.5}>Medidores monofásicos (A y B)</T><T x={triBankX} y={pbTop + 80} size={8.5}>Medidores trifásicos (C y D)</T>
       <Wire d={`M${mono1X + monoW / 2} ${pbTop + 90}V${pbTop + 40}H${monoX}M${mono2X + monoW / 2} ${pbTop + 90}V${pbTop + 40}M${triBankX + (F * 22) / 2} ${pbTop + 90}V${pbTop + 60}H${triX}`} />
-      <Wire d={`M${mono1X + monoW / 2} ${pbTop + 156}V${pbTop + 175}H${mono2X + monoW / 2}V${pbTop + 156}`} />
+      <Wire d={`M${mono1X + monoW / 2} ${pbTop + 152}V${pbTop + 175}H${mono2X + monoW / 2}V${pbTop + 152}`} />
       <Tap x={tomaX} y={pbTop + 205} /><T x={tomaX + 16} y={pbTop + 202} size={8.5}>TOMA DE ENERGÍA 2ª UF.</T><T x={tomaX + 16} y={pbTop + 213} size={8.5}>TRIFÁSICAS (3x400)A</T>
       <Wire d={`M${tomaX} ${pbTop + 175}V${pbTop + 195}`} />
       <Tap x={tomaX} y={pbTop + 250} /><T x={tomaX + 16} y={pbTop + 247} size={8.5}>TOMA DE ENTRADA EXTERNA DEL EDIFICIO</T>
