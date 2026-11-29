@@ -6,13 +6,13 @@ const fmt = (n: number) => String(n).replace(".", ",");
 
 /** El tablero: la riel módulo a módulo (18 mm por polo) y la tabla de cargas. */
 export function BoardSchedule({ board }: { board: BoardSpec }) {
-  const item = (tag: string, poles: number, rcd: boolean, rating: string, phase?: Phase): RailItem => ({ tag, poles, rcd, rating, phase });
+  const item = (tag: string, poles: number, rcd: boolean, rating: string, phase?: Phase, group?: string): RailItem => ({ tag, poles, rcd, rating, phase, group });
   const items: RailItem[] = [
     item("TM-G", board.main.poles, false, `${board.main.curve}${board.main.ratingA}`),
     ...(board.mainRcd ? [item(board.mainRcd.tag, board.mainRcd.poles, true, `${board.mainRcd.mA} mA`)] : []),
     ...board.groups.flatMap(g => [
-      ...(g.rcd ? [item(g.rcd.tag, g.rcd.poles, true, `${g.rcd.mA} mA`)] : []),
-      ...g.circuits.map(c => item(c.tag, c.poles, false, `${c.curve}${c.ratingA}`, c.phases.length === 1 ? c.phases[0] : undefined)),
+      ...(g.rcd ? [item(g.rcd.tag, g.rcd.poles, true, `${g.rcd.mA} mA`, undefined, g.rcd.tag)] : []),
+      ...g.circuits.map(c => item(c.tag, c.poles, false, `${c.curve}${c.ratingA}`, c.phases.length === 1 ? c.phases[0] : undefined, g.rcd?.tag)),
     ]),
   ];
   const rows = Math.ceil(items.reduce((sum, i) => sum + i.poles, 0) / board.modulesPerRow);

@@ -1,7 +1,7 @@
 import { PHASE_COLOR, type Phase } from "@/data/electrical";
 
 /** Un aparato del riel: térmica o diferencial, con los módulos (polos) que ocupa. */
-export type RailItem = { tag: string; poles: number; rcd: boolean; rating: string; phase?: Phase; /** Fusible o analizador, en vez de una térmica o un diferencial. */ kind?: "fuse" | "meter" };
+export type RailItem = { tag: string; poles: number; rcd: boolean; rating: string; phase?: Phase; /** Fusible o analizador, en vez de una térmica o un diferencial. */ kind?: "fuse" | "meter"; /** Grupo al que pertenece (un diferencial y sus térmicas): no se parte entre filas. */ group?: string };
 
 const MODULE_W = 18, DEVICE_H = 80, MODULE_PX = 26;
 
@@ -55,17 +55,23 @@ export function ModuleIcon({ x, item }: { x: number; item: RailItem }) {
   );
 }
 
-/** El tablero fila por fila, de izquierda a derecha: un módulo es de 18 mm y cada aparato ocupa tantos como polos tiene; arriba los de más polos. Los módulos libres van punteados. */
+/** El tablero fila por fila, de izquierda a derecha: un módulo es de 18 mm y cada aparato ocupa tantos como polos tiene. Un diferencial y sus térmicas (un grupo) van siempre en la misma fila. Los módulos libres van punteados. */
 export function BoardRail({ items, perRow, label }: { items: readonly RailItem[]; perRow: number; label: string }) {
-  // Primero los aparatos de más polos (los tetrapolares arriba y los bipolares abajo), respetando el orden dentro de cada grupo;
-  // cada grupo de polos empieza fila nueva, y una fila se parte cuando se llena.
-  const sorted = [...items].sort((x, y) => y.poles - x.poles);
+  // En el orden dado: cada grupo (un diferencial con sus térmicas) pasa entero a la fila siguiente si no entra en la actual.
+  const runs: RailItem[][] = [];
+  for (const item of items) {
+    const last = runs.at(-1);
+    if (last && item.group !== undefined && last[0].group === item.group) last.push(item); else runs.push([item]);
+  }
   const rows: RailItem[][] = [[]];
   let used = 0;
-  for (const item of sorted) {
-    const row = rows.at(-1)!;
-    if (row.length && (used + item.poles > perRow || row[0].poles !== item.poles)) { rows.push([]); used = 0; }
-    rows.at(-1)!.push(item); used += item.poles;
+  for (const run of runs) {
+    const size = run.reduce((sum, i) => sum + i.poles, 0);
+    if (used > 0 && used + size > perRow) { rows.push([]); used = 0; }
+    for (const item of run) {
+      if (used > 0 && used + item.poles > perRow) { rows.push([]); used = 0; } // un grupo más ancho que la fila se parte
+      rows.at(-1)!.push(item); used += item.poles;
+    }
   }
   return (
     <div className="flex flex-col gap-2" role="list" aria-label={label}>
