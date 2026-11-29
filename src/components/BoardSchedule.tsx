@@ -4,6 +4,13 @@ import { IndustrialBoard } from "./IndustrialBoard";
 
 const fmt = (n: number) => String(n).replace(".", ",");
 
+/** Las fases de un diferencial: las de las térmicas que cuelgan de él, en el orden R, S, T. */
+const phasesOf = (circuits: readonly { phases: readonly Phase[] }[]) => (["R", "S", "T"] as const).filter(p => circuits.some(c => c.phases.includes(p)));
+/** Las letras de las fases, cada una en su color. */
+function PhaseTags({ list }: { list: readonly Phase[] }) {
+  return <>{list.map(p => <span key={p} style={{ color: PHASE_COLOR[p] }} className="mr-1 font-bold">{p}</span>)}</>;
+}
+
 /** El tablero: la riel módulo a módulo (18 mm por polo) y la tabla de cargas. */
 export function BoardSchedule({ board }: { board: BoardSpec }) {
   const item = (tag: string, poles: number, rcd: boolean, rating: string, phase?: Phase, group?: string): RailItem => ({ tag, poles, rcd, rating, phase, group });
@@ -62,7 +69,7 @@ export function BoardSchedule({ board }: { board: BoardSpec }) {
             {board.mainRcd ? (
               <tr className="border-b ul-row-head">
                 <td className="px-2 py-1 font-semibold">{board.mainRcd.tag}</td><td className="px-2 py-1">Diferencial principal {board.mainRcd.mA} mA, tipo {board.mainRcd.type}</td>
-                <td className="px-2 py-1">—</td><td className="px-2 py-1">{board.mainRcd.poles}</td><td className="px-2 py-1">{board.mainRcd.ratingA} A</td><td className="px-2 py-1">—</td><td className="px-2 py-1">—</td><td className="px-2 py-1">—</td><td className="px-2 py-1">Bajo TM-G</td>
+                <td className="px-2 py-1"><PhaseTags list={phasesOf(circuits)} /></td><td className="px-2 py-1">{board.mainRcd.poles}</td><td className="px-2 py-1">{board.mainRcd.ratingA} A</td><td className="px-2 py-1">—</td><td className="px-2 py-1">—</td><td className="px-2 py-1">—</td><td className="px-2 py-1">Bajo TM-G</td>
               </tr>
             ) : null}
             {board.groups.flatMap(g => [
@@ -70,14 +77,14 @@ export function BoardSchedule({ board }: { board: BoardSpec }) {
                 <tr key={g.rcd.tag} className="border-b ul-row-head">
                   <td className="px-2 py-1 font-semibold">{g.rcd.tag}</td>
                   <td className="px-2 py-1">Diferencial {g.rcd.mA} mA, tipo {g.rcd.type}</td>
-                  <td className="px-2 py-1">—</td><td className="px-2 py-1">{g.rcd.poles}</td><td className="px-2 py-1">{g.rcd.ratingA} A</td><td className="px-2 py-1">—</td><td className="px-2 py-1">—</td><td className="px-2 py-1">—</td><td className="px-2 py-1">Bajo TM-G</td>
+                  <td className="px-2 py-1"><PhaseTags list={phasesOf(g.circuits)} /></td><td className="px-2 py-1">{g.rcd.poles}</td><td className="px-2 py-1">{g.rcd.ratingA} A</td><td className="px-2 py-1">—</td><td className="px-2 py-1">—</td><td className="px-2 py-1">—</td><td className="px-2 py-1">Bajo TM-G</td>
                 </tr>
               )] : []),
               ...g.circuits.map(c => (
                 <tr key={c.tag} className="border-b">
                   <td className="px-2 py-1 font-semibold">{c.tag}</td>
                   <td className="px-2 py-1">{c.name}</td>
-                  <td className="px-2 py-1">{c.phases.map(p => <span key={p} style={{ color: PHASE_COLOR[p] }} className="mr-1 font-bold">{p}</span>)}</td>
+                  <td className="px-2 py-1"><PhaseTags list={c.phases} /></td>
                   <td className="px-2 py-1">{c.poles}</td>
                   <td className="px-2 py-1">{c.ratingA} A</td>
                   <td className="px-2 py-1">{c.curve}</td>
