@@ -42,7 +42,7 @@ export type Circuit = {
   motor?: string
 }
 
-export type Rcd = { tag: string; poles: 2 | 4; ratingA: number; mA: number; type: 'AC' | 'F' | 'AC'; /** Modelo, si no es el del tablero. */ model?: string }
+export type Rcd = { tag: string; poles: 2 | 4; ratingA: number; mA: number; type: 'A' | 'AC' | 'B'; /** Modelo, si no es el del tablero. */ model?: string }
 export type Group = { rcd: Rcd | null; circuits: readonly Circuit[] }
 /** Térmica: polos, corriente, curva y poder de corte. */
 export type Protection = { poles: 2 | 4; ratingA: number; curve: 'B' | 'C' | 'D'; breakingKA: number; /** Modelo, si no es el del tablero. */ model?: string }
@@ -131,7 +131,7 @@ const monoGroups: readonly Group[] = [
 
 const triGroups: readonly Group[] = [
   {
-    rcd: { tag: 'ID-1', poles: 2, ratingA: 40, mA: RCD_MA, type: 'AC', model: 'ABB FH202' },
+    rcd: { tag: 'ID-1', poles: 2, ratingA: 40, mA: RCD_MA, type: 'A', model: 'ABB F202' },
     circuits: [
       c({ tag: 'C1', name: 'Iluminación de uso general 1', kind: 'lights', phases: ['R'], poles: 2, ratingA: 10, curve: 'C', cableMm2: 1.5, loadVA: 600, bocas: 6, lengthM: 15, calcA: 2.73, model: 'ABB SH202' }),
       c({ tag: 'C2', name: 'Tomacorrientes de uso general 1', kind: 'outlets', phases: ['R'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 2200, bocas: 11, lengthM: 20, calcA: 10, model: 'ABB SH202' }),
@@ -139,7 +139,7 @@ const triGroups: readonly Group[] = [
     ],
   },
   {
-    rcd: { tag: 'ID-2', poles: 2, ratingA: 40, mA: RCD_MA, type: 'AC', model: 'ABB FH202' },
+    rcd: { tag: 'ID-2', poles: 2, ratingA: 40, mA: RCD_MA, type: 'A', model: 'ABB F202' },
     circuits: [
       c({ tag: 'C4', name: 'Iluminación de uso general 2', kind: 'lights', phases: ['S'], poles: 2, ratingA: 10, curve: 'C', cableMm2: 1.5, loadVA: 700, bocas: 7, lengthM: 18, calcA: 2.73, model: 'ABB SH202' }),
       c({ tag: 'C5', name: 'Tomacorrientes de uso general 2', kind: 'outlets', phases: ['S'], poles: 2, ratingA: 16, curve: 'C', cableMm2: 2.5, loadVA: 2200, bocas: 11, lengthM: 21, calcA: 10, model: 'ABB SH202' }),
@@ -147,7 +147,7 @@ const triGroups: readonly Group[] = [
     ],
   },
   {
-    rcd: { tag: 'ID-3', poles: 2, ratingA: 40, mA: RCD_MA, type: 'AC', model: 'ABB FH202' },
+    rcd: { tag: 'ID-3', poles: 2, ratingA: 40, mA: RCD_MA, type: 'A', model: 'ABB F202' },
     circuits: [
       c({ tag: 'C7', name: 'Alimentación de carga única', kind: 'other', phases: ['T'], poles: 2, ratingA: 32, curve: 'C', cableMm2: 6, loadVA: 6000, bocas: 1, lengthM: 8, calcA: 27.27 }),
     ],
@@ -276,7 +276,7 @@ export const monoBoard = (mm2: number): BoardSpec => {
   const floor = worstFloor('mono', mm2)
   const check = checkFeeder(floor, mm2, 'mono')
   const main: Protection = { poles: 2, ratingA: 25, curve: 'C', breakingKA: 6 }
-  const rcd: Rcd = { tag: 'ID', poles: 2, ratingA: 40, mA: RCD_MA, type: 'AC' }
+  const rcd: Rcd = { tag: 'ID', poles: 2, ratingA: 40, mA: RCD_MA, type: 'A' }
   const conduitMm = conduitFor(mm2)
   return {
     id: `monofasico-${mm2}`,
@@ -289,7 +289,7 @@ export const monoBoard = (mm2: number): BoardSpec => {
     main,
     mainRcd: { ...rcd, tag: 'ID principal' },
     tpuf: { main, rcd },
-    models: { itm: 'ABB SH202', rcd: 'ABB FH202', cable: 'Prysmian' },
+    models: { itm: 'ABB SH202', rcd: 'ABB F202', cable: 'Prysmian' },
     conduitMm,
     bus: { secondary: '2x4 80A' },
     feederDropPct: check.feederPct,
@@ -320,8 +320,8 @@ export const triBoard = (mm2: number): BoardSpec => {
     feeder: `4x${mm2} mm² + PE=1x${mm2} mm²`,
     feederMm2: mm2,
     main,
-    tpuf: { main, rcd: { tag: 'ID', poles: 4, ratingA: 40, mA: RCD_MA, type: 'AC' } },
-    models: { itm: 'ABB SH204', rcd: 'ABB FH204', cable: 'Prysmian' },
+    tpuf: { main, rcd: { tag: 'ID', poles: 4, ratingA: 40, mA: RCD_MA, type: 'A' } },
+    models: { itm: 'ABB SH204', rcd: 'ABB F204', cable: 'Prysmian' },
     bus: { primary: '2x6 80A', secondary: '2x6 80A' },
     conduitMm,
     feederDropPct: check.feederPct,
@@ -342,7 +342,7 @@ export const triBoard = (mm2: number): BoardSpec => {
 /* Servicios generales (bombas, ascensores, áreas comunes)             */
 /* ------------------------------------------------------------------ */
 
-const RCD_SG = (tag: string, poles: 2 | 4, ratingA: number): Rcd => ({ tag, poles, ratingA, mA: RCD_MA, type: 'AC', model: poles === 2 ? 'ABB FH202' : 'ABB FH204' })
+const RCD_SG = (tag: string, poles: 2 | 4, ratingA: number): Rcd => ({ tag, poles, ratingA, mA: RCD_MA, type: 'A', model: poles === 2 ? 'ABB F202' : 'ABB F204' })
 const sg = (tag: string, name: string, kind: CircuitKind, phases: readonly Phase[], poles: 2 | 3 | 4, ratingA: number, curve: 'C' | 'D', cableMm2: number, loadVA: number, bocas: number): Circuit =>
   ({ tag, name, kind, phases, poles, ratingA, curve, cableMm2, loadVA, bocas, breakingKA: 6, model: curve === 'D' ? 'A definir (curva D)' : poles === 2 ? 'ABB SH202' : 'ABB SH203' })
 /** Cos φ estimado de los motores de servicios generales (Anexo V). */
@@ -355,7 +355,7 @@ const ALL: readonly Phase[] = ['R', 'S', 'T']
 /**
  * Servicios generales: el tablero y sus 16 circuitos, del unifilar de servicios generales (planos/servicios-generales.pdf, potencias en W; la
  * bomba de agua, 4 000 W) más el banco de capacitores (C16, 7,5 kVAr, que se agrega al plano). Los aparatos son ABB: térmica general SH204 C63,
- * térmicas de salida SH202 y SH203 de 6 kA y diferenciales FH202 y FH204 de 30 mA, tipo AC (catálogo ABB). Cada rama de la barra primaria tiene su
+ * térmicas de salida SH202 y SH203 de 6 kA y diferenciales F202 A y F204 A de 30 mA, tipo A (catálogo ABB). Cada rama de la barra primaria tiene su
  * diferencial: uno para cada ascensor (4x40A), uno para la bomba y el banco de capacitores (4x40A) y uno de 2x63A para cada fase (R, S y T) con la
  * iluminación y los tomas.
  */
@@ -398,7 +398,7 @@ export const servicesBoard: BoardSpec = {
   },
   source: { from: 'De acometida EDENOR', cable: '1 Sx(3x25/16) mm²', tap: 'Toma de energía serv. auxiliares (3x100)A' },
   main: { poles: 4, ratingA: 63, curve: 'C', breakingKA: 6, model: 'ABB SH204' },
-  models: { itm: 'ABB SH202', rcd: 'ABB FH202' },
+  models: { itm: 'ABB SH202', rcd: 'ABB F202' },
   modulesPerRow: 24,
   groups: [
     { rcd: RCD_SG('ID-1', 4, 40), circuits: [sgMotor('C1', 'Alimentación ascensor I', 32, 'D', 10, 5150)] },
@@ -440,7 +440,7 @@ export const servicesBoard: BoardSpec = {
   ],
   notes: [
     'Acometida de EDENOR (1 Sx 3x25/16 mm²) a la toma de energía de servicios auxiliares (3x100)A, medidor trifásico propio y alimentador de 3x25 mm² + neutro de 16 mm² + PE de 25 mm² en cañería RL51 (el RL38 admite solo 3 cables de 25 mm² + PE), hasta la térmica general ABB SH204 4x63A curva C, 6 kA. Con la térmica de 63 A el cable embutido de 16 mm² (51 A) no quedaría protegido: por eso 25 mm² (66 A).',
-    'De la barra primaria cuelgan seis ramas, cada una con su diferencial de 30 mA / 30 ms (ABB FH202 y FH204, tipo AC): uno por ascensor (4x40A), uno para la bomba de agua y el banco de capacitores (4x40A), y uno de 2x63A por cada fase (R, S y T) con la iluminación y los tomas comunes.',
+    'De la barra primaria cuelgan seis ramas, cada una con su diferencial de 30 mA / 30 ms (ABB F202 A y F204 A, tipo A): uno por ascensor (4x40A), uno para la bomba de agua y el banco de capacitores (4x40A), y uno de 2x63A por cada fase (R, S y T) con la iluminación y los tomas comunes.',
     'Las térmicas de salida son ABB SH202 (bipolares) y SH203 (tripolares) de 6 kA: los ascensores (3x32A, 4x10 mm²), la bomba (3x16A, 4x2,5 mm²) y el banco de capacitores (3x16A, 4x2,5 mm²) son tripolares; los demás circuitos son bipolares de 10 o 16 A. El unifilar dibuja las térmicas de los ascensores en curva D, pero el catálogo ABB de la serie SH200 solo trae curva C.',
     'Las potencias por fase de los circuitos monofásicos quedan muy desparejas: R 660 W, S 4 675 W y T 8 690 W. Las potencias del plano están en W: ascensores 2 x 5 150 W y bomba de agua 4 000 W; el circuito se calcula con la potencia aparente (cos φ 0,8): 6 437,5 y 5 000 VA, 9,8 y 7,6 A.',
     'El banco de capacitores (C16, 7,5 kVAr en 3 pasos de 2,5 kVAr, Anexo V) no suma potencia activa a la demanda: corriente nominal 11,4 A y de diseño 15,4 A (1,35 · Ic), cable de 2,5 mm² (3 conductores cargados: 18 A) y térmica de 16 A curva C. El plano todavía no lo dibuja.',
