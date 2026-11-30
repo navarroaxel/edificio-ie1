@@ -155,10 +155,10 @@ export function Montante() {
       <MeterBox x={sgX - 100} y={pbTop + 150} />
       <T x={sgX - 100} y={pbTop + 118} anchor="middle" size={8.5}>M 3Ø</T>
       <Wire d={`M${sgX - 100} ${pbTop + 150 - 14}V${pbTop + 55}H${sgX - 15}`} />
-      <Label x={sgX - 90} y={pbTop + 118} lines={["1 Ø 51RL-(3x25/16)+PE"]} />
+      <Label x={sgX - 90} y={pbTop + 118} lines={["Bandeja perforada 4x16+PE"]} />
       <Tap x={sgX - 100} y={pbTop + 205} /><T x={sgX - 84} y={pbTop + 202} size={8.5}>TOMA DE ENERGÍA</T><T x={sgX - 84} y={pbTop + 213} size={8.5}>SERV. GRALES. (3x100)A</T>
       <Wire d={`M${sgX - 100} ${pbTop + 185}V${pbTop + 195}M${sgX - 100} ${pbTop + 215}V${pbTop + 235}H${internaX + 10}`} />
-      <T x={700} y={pbTop + 232} size={8}>Sx 1(3x25/16)</T>
+      <T x={700} y={pbTop + 232} size={8}>Sx 1(4x16)</T>
       <Label x={sgX + 110} y={pbTop + 128} lines={["1 Ø 16RL-C10 (3x1,5)+PE", "1 Ø 16RL-C9 (2x2,5)+PE"]} />
 
       {/* ---- montante de paliers, escalera y azotea ---- */}
