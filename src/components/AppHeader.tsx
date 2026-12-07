@@ -12,6 +12,7 @@ const VIEWS = [
   { href: "/caida-de-tension", title: "Caída de tensión", label: "Caída de tensión" },
   { href: "/conductores", title: "Ficha del conductor", label: "Conductores" },
   { href: "/decisiones", title: "Decisiones de diseño", label: "Decisiones" },
+  { href: "/informe", title: "Informe", label: "Informe" },
 ] as const;
 
 /** Encabezado y barra de pestañas, como el de Tapalque: etiqueta chica arriba, título con la sección actual y la botonera. */

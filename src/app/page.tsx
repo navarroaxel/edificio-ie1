@@ -49,6 +49,7 @@ export default function Home() {
         <li><Link className="underline" href="/conductores">Ficha del conductor</Link> — cables Prysmian elegidos, datos de la guía y sección por piso</li>
         <li><Link className="underline" href="/decisiones">Decisiones de diseño</Link> — preguntas y respuestas para estudiar la presentación</li>
         <li><Link className="underline" href="/montantes">Esquema de montantes</Link> — de la sala de medidores a cada piso</li>
+        <li><Link className="underline" href="/informe">Informe</Link> — memoria técnica del proyecto con sus anexos</li>
         <li><Link className="underline" href="/servicios-generales">Servicios generales</Link> — bombas, ascensores, áreas comunes</li>
       </ul>
 

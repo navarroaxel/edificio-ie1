@@ -1,0 +1,2915 @@
+{
+ "title": "Trabajo Práctico Nº 1",
+ "subtitle": "Proyecto Instalación Eléctrica Edificio Residencial",
+ "meta": [
+  "Grupo N° 1",
+  "Emisión: 30/11/2026",
+  "Rev. 00",
+  "Ciclo lectivo: 2026"
+ ],
+ "blocks": [
+  {
+   "t": "table",
+   "header": [
+    "Revisión",
+    "Fecha",
+    "Observaciones / correcciones"
+   ],
+   "rows": [
+    [
+     "00",
+     "30/11/2026",
+     "Emisión inicial"
+    ]
+   ],
+   "caption": "Registro de modificaciones"
+  },
+  {
+   "t": "h1",
+   "text": "1. OBJETIVOS"
+  },
+  {
+   "t": "p",
+   "text": "Desarrollar los temas y documentación (memoria técnica) aplicables al proyecto de instalación eléctrica en Edificio de Unidades Funcionales (Residenciales), siguiendo la Reglamentación AEA 90364-7-770 (edición 2017). En particular:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Asegurar la protección de las personas, de los animales domésticos y de los bienes materiales, aplicando la Reglamentación.",
+    "Proteger el inmueble y los circuitos contra fallas eléctricas: sobrecargas, cortocircuitos, contactos indirectos y riesgo de incendio por sobrecalentamiento.",
+    "Determinar el grado de electrificación de las unidades funcionales, sus circuitos y su demanda de potencia máxima simultánea.",
+    "Dimensionar y verificar alimentadores, cañerías y protecciones (caída de tensión, cortocircuito y puesta a tierra), y proyectar los servicios generales con la corrección del factor de potencia."
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "2. ALCANCES"
+  },
+  {
+   "t": "p",
+   "text": "El presente proyecto abarca el diseño integral, cálculo de parámetros eléctricos, dimensionado de componentes y confección de la documentación técnica normalizada para la instalación eléctrica de un edificio de viviendas multifamiliar de once (11) plantas, ubicado en el área de concesión de la empresa distribuidora EDENOR S.A., dentro de la Ciudad Autónoma de Buenos Aires. El alcance de los trabajos comprende la determinación precisa del Grado de Electrificación y la Demanda Máxima de Potencia Simultánea (DPMS) para un total de cuarenta y cuatro (44) unidades funcionales, distribuidas uniformemente en veintidós (22) departamentos de 3 ambientes y veintidós (22) departamentos de 4 ambientes. Asimismo, el proyecto contempla el dimensionado integral de los alimentadores y protecciones para cada unidad habitacional, el diseño del Tablero de Servicios Generales (TSG) para áreas comunes y servicios centrales, la verificación y cálculo de la línea principal de alimentación (montante vertical), y el dimensionado del banco automático de capacitores para la corrección centralizada del factor de potencia. El estudio concluye con la elaboración de la memoria descriptiva, memoria de cálculo y esquemas unifilares."
+  },
+  {
+   "t": "h1",
+   "text": "3. REFERENCIAS NORMATIVAS"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "AEA 90364 Parte 7 Sección 770, edición 2017: Viviendas, Oficinas y Locales (Unitarios).",
+    "AEA 90364 Parte 7 Sección 771, edición 2006: Viviendas, Oficinas y Locales (Unitarios); se cita solo por la Tabla 771.9.III (simultaneidad), la 771.3 (resistencia de puesta a tierra) y la 771.16.2.4 (armónicas).",
+    "AEA 90364 Parte 7 Sección 772, edición 2019: Instalaciones en espacios comunes y servicios generales."
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "4. ABREVIATURAS"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Abreviatura",
+    "Significado"
+   ],
+   "rows": [
+    [
+     "ACU",
+     "Alimentación de Carga Única"
+    ],
+    [
+     "CN°",
+     "Circuito Número"
+    ],
+    [
+     "DPMS",
+     "Demanda de Potencia Máxima Simultánea"
+    ],
+    [
+     "FP",
+     "Factor de Potencia"
+    ],
+    [
+     "GDE",
+     "Grado de Electrificación"
+    ],
+    [
+     "IUG",
+     "Iluminación de Usos Generales"
+    ],
+    [
+     "PAT",
+     "Puesta a Tierra"
+    ],
+    [
+     "PE",
+     "Conductor de Protección (del inglés “Protective Earth”)"
+    ],
+    [
+     "TPSG",
+     "Tablero Principal de Servicios Generales"
+    ],
+    [
+     "TPUF",
+     "Tablero Principal de la Unidad Funcional"
+    ],
+    [
+     "TSUF",
+     "Tablero Seccional de la Unidad Funcional"
+    ],
+    [
+     "TUE",
+     "Tomacorrientes de Usos Especiales"
+    ],
+    [
+     "TUG",
+     "Tomacorrientes de Usos Generales"
+    ],
+    [
+     "UF",
+     "Unidad Funcional"
+    ]
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "5. SIMBOLOGÍAS / NOMENCLATURAS"
+  },
+  {
+   "t": "p",
+   "text": "Se referirá puntualmente en cada plano"
+  },
+  {
+   "t": "h1",
+   "text": "6. LISTA DE GRÁFICOS / FIGURAS"
+  },
+  {
+   "t": "p",
+   "text": "Referirse a ANEXOS"
+  },
+  {
+   "t": "h1",
+   "text": "7. DESARROLLO"
+  },
+  {
+   "t": "p",
+   "text": "El proyecto se realizó a lo largo de doce clases en las cuales se fueron abordando distintos aspectos del mismo hasta llegar a la entrega final"
+  },
+  {
+   "t": "p",
+   "text": "Etapa 1 – Relevamiento arquitectónico y definición del alcance: A partir de los planos de planta tipo y sala de medidores del edificio (11 pisos, 4 UF por planta, total de 44 UF), se definieron los criterios iniciales de diseño. Se estableció un Grado de Electrificación (GDE) Mínimo con suministro monofásico para los 22 UF de 3 ambientes, y un GDE Superior con alimentación trifásica para los 22 UF de 4 ambientes (totalmente eléctricos, con circuito ACU para cocina eléctrica)."
+  },
+  {
+   "t": "p",
+   "text": "Etapa 2 – Cálculo de la DPMS: Aplicando las tablas normativas de puntos mínimos de utilización y coeficientes de simultaneidad (1 para GDE Mínimo y 0,6 para GDE Superior), se determinó la DPMS por unidad habitacional: 3.300 VA (15 A) para las UF de 3 ambientes y 10.980 VA para las UF de 4 ambientes."
+  },
+  {
+   "t": "p",
+   "text": "Etapa 3 – Disposición de bocas, canalizaciones y cableado: Se proyectó en AutoCAD la ubicación de bocas de iluminación (IUG) y tomacorrientes (TUG/TUE) por ambiente, trazando las cañerías embutidas de acero rígido liviano (RL16 para circuitos internos y RL25 para montantes) y definiendo la cantidad y sección de conductores por tramo según la Tabla 770.10.VII."
+  },
+  {
+   "t": "img",
+   "src": "/informe/tabla-771-12-ix.png",
+   "alt": "Tabla 771.12.IX - Máxima cantidad de conductores por canalización",
+   "caption": "Tabla 771.12.IX - Máxima cantidad de conductores por canalización (AEA 90364).",
+   "w": 914,
+   "h": 484
+  },
+  {
+   "t": "p",
+   "text": "Etapa 4 – Cálculo y verificación de alimentadores: Se dimensionaron los conductores de cobre aislados (Prysmian Superastic Jet/Flex en los circuitos y Sintenax Valio, IRAM 2178, en los alimentadores) verificando la corriente máxima admisible y la caída de tensión reglamentaria, con los límites de < 3 % en iluminación y < 5 % en tomas, aplicados a la suma de la caída del circuito interno y la del alimentador que va desde el medidor, en planta baja, hasta el TSUF. La longitud del alimentador se calculó como 10 m (medidor a montante) + 3 m por piso + 4 m (montante a TSUF; 8 m en las UF de 4 ambientes), con corrientes de proyecto de 15 A para las UF de 3 ambientes y de 27,27 A para las de 4 ambientes (la del circuito ACU). Para las UF de 3 ambientes, 4 mm² verifica hasta el piso 5, donde la caída total del circuito IUG llega a 2,97 %; en el piso 6 esa misma sección daría 3,18 % (superaría el 3 %), por lo que se adoptaron 6 mm² para los pisos 6 a 9 (caída total máxima de 2,88 % en el piso 9). En el piso 10, con 6 mm² la caída total sería de 3,02 %, por lo que desde el piso 10 se adoptaron 10 mm². Para las UF de 4 ambientes el alimentador es trifásico, con tres conductores cargados más el PE, y la corriente admisible de la guía del fabricante para esa condición es de 25 A en 4 mm² y de 32 A en 6 mm²: como la corriente de proyecto es de 27,27 A, 4 mm² no verifica y se adoptaron 6 mm² en todos los pisos (caída total máxima de 4,74 % en los tomas de uso especial, con un límite de 5 %). En todos los casos las verificaciones se detallan en el Anexo III."
+  },
+  {
+   "t": "p",
+   "text": "Etapa 5 – Esquemas unifilares y selección de protecciones: Se confeccionaron los diagramas unifilares de los tableros seccionales (TSUF) de ambas tipologías de vivienda, seleccionando interruptores termomagnéticos (curvas C y D según tipo de carga y poder de corte) e interruptores diferenciales de 30 mA para protección contra contactos indirectos."
+  },
+  {
+   "t": "p",
+   "text": "Etapa 6 – Tablero de Servicios Generales y esquemas topográficos: Se diseñó el Tablero Principal de Servicios Generales (TPSG/TGSA) contemplando los 16 circuitos de áreas comunes (ascensores, bombas de agua, iluminación de palieres, escaleras, hall y balizamiento), junto con su esquema unifilar, distribución topográfica en gabinete metálico (600 × 900mm) y disposición física de la sala de medidores y montantes."
+  },
+  {
+   "t": "p",
+   "text": "Etapa 7 – Corrección del FP: Se proyectó el banco automático de capacitores asociado a los Servicios Generales para compensar la potencia reactiva inductiva generada principalmente por los motores de ascensores y bombas, garantizando un cos φ = 0,95 conforme a las exigencias de EDENOR S.A. Etapa 8 – Balance de cargas trifásicas y documentación final: Se realizó el equilibrio de fases (R, S y T) tanto interno en los TSUF trifásicos de 4 ambientes como general, repartiendo las UF monofásicas entre los dos bancos monofásicos y las fases R, S y T de la montante. Finalmente, se integró la memoria técnica y los planos normalizados para su presentación y defensa"
+  },
+  {
+   "t": "h1",
+   "text": "8. CONCLUSIONES"
+  },
+  {
+   "t": "p",
+   "text": "Este trabajo práctico tuvo como finalidad desarrollar el proyecto de la instalación eléctrica de un edificio residencial colectivo de 11 pisos y 44 UF, aplicando los criterios técnicos y normativos de la Reglamentación AEA 90364-7-770 (edición 2017) para garantizar la seguridad de las personas y los bienes materiales."
+  },
+  {
+   "t": "p",
+   "text": "Se determinaron el grado de electrificación de cada tipo de unidad funcional, la distribución de bocas, canalizaciones y conductores, y la demanda de potencia máxima simultánea (3.300 VA en las UF de 3 ambientes y 10.980 VA en las de 4 ambientes), con la que se definieron los suministros monofásico y trifásico. Los alimentadores quedaron de 4, 6 y 10 mm² en las UF de 3 ambientes y de 6 mm² en todos los pisos en las de 4 ambientes, verificados por corriente admisible y por caída de tensión. Se calculó la carga del edificio (189,8 kVA y unos 297 A por fase en la acometida) y los cables de las montantes y de la acometida."
+  },
+  {
+   "t": "p",
+   "text": "Se verificaron las cañerías con la cantidad máxima de cables por caño, y se seleccionaron las protecciones de marca ABB: interruptores termomagnéticos de 6 kA y diferenciales de 30 mA de tipo A, coordinados con los cables (corriente admisible, energía pasante y corriente de cortocircuito mínima). Se verificó la protección contra contactos indirectos en esquema TT (resistencia de puesta a tierra de 40 Ω o menos, con tensión de contacto menor que 24 V) y se dimensionaron los conductores de protección. Se proyectaron los servicios generales con su banco automático de capacitores de 7,5 kVAr, que lleva el factor de potencia a 0,95, y se confeccionaron los esquemas unifilares y la documentación técnica requerida ante EDENOR S.A."
+  },
+  {
+   "t": "p",
+   "text": "Quedan por confirmar datos que no dependen del proyecto: la corriente de cortocircuito de la toma primaria, que informa EDENOR y de la que depende el poder de corte de las protecciones del TPUF; la clase de limitación de energía de los interruptores, que informa el fabricante; y el tipo de arranque de los motores de los ascensores y de la bomba. No hay selectividad entre las protecciones del TPUF y del TSUF, y las armónicas se evaluaron con criterios de sensibilidad, sin datos de los equipos. Queda por confirmar además si el edificio lleva pararrayos, de lo que depende que los protectores de sobretensión sean obligatorios."
+  },
+  {
+   "t": "p",
+   "text": "De este modo, se consolidaron los criterios fundamentales para el cálculo, verificación y presentación de un proyecto eléctrico ejecutivo conforme a la Reglamentación AEA 90364."
+  },
+  {
+   "t": "h1",
+   "text": "9. BIBLIOGRAFÍA"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "AEA 90364 Parte 7 Sección 770 (2017): Viviendas, Oficinas y Locales (Unitarios) y sus correspondientes Corrigendum.",
+    "AEA 90364 Parte 7 Secciones 771 (2006) y 772 (2019)."
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "10. ANEXOS"
+  },
+  {
+   "t": "p",
+   "text": "Listado de anexos:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Anexo I: Descripción de la Instalación",
+    "Anexo II: Análisis de Demanda de Potencia Máxima Simultánea",
+    "Anexo III: Detalle de Alimentadores",
+    "Anexo IV: Planilla de Cargas Servicios Generales",
+    "Anexo V: Cálculo de banco de capacitores",
+    "Anexo VI: Plano en planta tipo Departamento 3 Ambientes",
+    "Anexo VII: Plano en planta tipo Departamento 4 Ambientes",
+    "Anexo VIII: Esquema de Montante",
+    "Anexo IX: Unifilar Tipo Departamento 3 Ambientes",
+    "Anexo X: Unifilar Tipo Departamento 4 Ambientes",
+    "Anexo XI: Unifilar Tablero Servicios Generales",
+    "Anexo XII: Topográfico Servicios Generales"
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "Anexo I: Descripción de la Instalación"
+  },
+  {
+   "t": "h2",
+   "text": "1. Características Generales del Inmueble"
+  },
+  {
+   "t": "p",
+   "text": "El proyecto comprende el diseño de la instalación eléctrica para un edificio de uso residencial de 11 pisos. Cada planta está conformada por 4 UF: 2 departamentos de 3 ambientes y 2 departamentos de 4 ambientes, conformando un total de 44 UF. El edificio dispone también de servicios generales que incluyen ascensores, sistema de bombeo de agua e iluminación de espacios comunes (hall, palieres y exteriores)."
+  },
+  {
+   "t": "h2",
+   "text": "2. Suministro y Medición"
+  },
+  {
+   "t": "p",
+   "text": "La acometida será provista por la empresa distribuidora EDENOR S.A. La toma de energía principal derivará a la Sala de Medidores, donde se dispondrán de manera equilibrada los gabinetes modulares. Para evitar un costo excesivo en conductores (secciones de hasta 25 mm² para el piso 11 si las UF de 4 ambientes fueran monofásicas, contra 6 mm² con alimentación trifásica) se instalarán medidores trifásicos para las 22 UF de 4 ambientes (los cuales serán totalmente eléctricos) y medidores monofásicos para las 22 UF de 3 ambientes, además del medidor trifásico destinado al Tablero Principal de Servicios Generales (TPSG)."
+  },
+  {
+   "t": "h2",
+   "text": "3. Distribución Principal (Montantes)"
+  },
+  {
+   "t": "p",
+   "text": "La canalización desde la Sala de Medidores hasta el TSUF de cada UF se realiza con una montante vertical, con cajas de paso principales en los pisos 1 y 6 que derivan a las cajas secundarias de cada piso. En cada piso llegan dos conductos: uno para los medidores monofásicos (A y B) y otro para los trifásicos (C y D)."
+  },
+  {
+   "t": "p",
+   "text": "Modificaciones al esquema de montante entregado. El esquema original se adaptó a este proyecto en los siguientes puntos:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Se agregó el piso 11 (el esquema original tenía 10 pisos) y se dibujaron los bancos de medidores de la sala de planta baja agrupados por tipo: dos bancos monofásicos (A y B), con 11 UF cada uno, y un banco trifásico (C y D), con las 22 UF de 4 ambientes.",
+    "Se cambiaron las secciones de los conductos de cada piso según el cálculo de caída de tensión y de corriente admisible (Anexo III): 4, 6 y 10 mm² en los monofásicos, y 4x6 mm² en todos los pisos en los trifásicos.",
+    "Se recalcularon los cables de alimentación de los bancos y de la acometida con la carga de las 44 UF y de servicios generales (Anexo III, punto 5, Tabla 8).",
+    "Se corrigió la canalización de servicios generales: el alimentador del TPSG, de 4x16 mm², va en bandeja perforada, y la alimentación de los ascensores en RL32 (Anexo III, punto 6).",
+    "Las cajas de paso principales se ubican en los pisos 1 y 6 y derivan a las cajas secundarias de cada piso."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "4. Instalación en Unidades Funcionales"
+  },
+  {
+   "t": "p",
+   "text": "Las canalizaciones internas de cada UF serán del tipo embutidas, empleando caños de acero rígido liviano (tipo RL) y conductores de cobre con aislación termoplástica antillama acorde a norma IRAM NM247-3. Las UF de 3 ambientes se proyectan con un Grado de Electrificación Mínimo y contarán con alimentación monofásica. Por su parte, las UF de 4 ambientes serán totalmente eléctricas, por lo que contarán con alimentación trifásica para su Tablero Seccional (TSUF). Cada vivienda contará con protecciones termomagnéticas y diferenciales correspondientes para los circuitos de Iluminación de Uso General (IUG), Tomacorrientes de Uso General y Especial (TUG/TUE) y Alimentación de Carga Única (ACU)."
+  },
+  {
+   "t": "h1",
+   "text": "Anexo II: Análisis de Demanda de Potencia Máxima Simultánea"
+  },
+  {
+   "t": "h2",
+   "text": "1. Criterios de Cálculo"
+  },
+  {
+   "t": "p",
+   "text": "La Demanda de Potencia Máxima Simultánea (DPMS) se determinó aplicando los lineamientos de la Reglamentación AEA 90364-7-771. Se asignaron las siguientes potencias unitarias:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "IUG: 66% de las bocas a 150 VA (Mínimo/Medio). Para IUG se consideran los límites establecidos por norma.",
+    "TUG: 2200 VA por cada circuito.",
+    "TUE: 3300 VA por cada circuito.",
+    "ACU: Potencia nominal del equipo."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Se aplicaron los siguientes coeficientes de simultaneidad según el Grado de Electrificación (GDE):"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "GDE Mínimo: 1",
+    "GDE Superior: 0,6"
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "2. UF 3 Ambientes (GDE Mínimo - Alimentación Monofásica)"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Ambiente",
+    "Superficie (m²)",
+    "IUG",
+    "TUG"
+   ],
+   "rows": [
+    [
+     "Living",
+     "15,10",
+     "2",
+     "3"
+    ],
+    [
+     "Cocina",
+     "4,57",
+     "2",
+     "3"
+    ],
+    [
+     "Lavadero",
+     "1,79",
+     "1",
+     "1"
+    ],
+    [
+     "Balcón",
+     "3,98",
+     "1",
+     ""
+    ],
+    [
+     "Baño",
+     "4,55",
+     "2",
+     "1"
+    ],
+    [
+     "Pasillo",
+     "2,52",
+     "1",
+     ""
+    ],
+    [
+     "Dormitorio 1",
+     "11,54",
+     "1",
+     "3"
+    ],
+    [
+     "Dormitorio 2",
+     "11,86",
+     "1",
+     "3"
+    ],
+    [
+     "Total",
+     "",
+     "11",
+     "14"
+    ]
+   ],
+   "caption": "Bocas por ambiente, UF de 3 ambientes"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Coeficiente de Simultaneidad: 1",
+    "DPMS: 3.300 VA",
+    "Corriente de Proyecto (Monofásica 220 V): 15 A"
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "3. UF 4 Ambientes (GDE Superior - Alimentación Trifásica)"
+  },
+  {
+   "t": "p",
+   "text": "Al ser unidades totalmente eléctricas, se incorpora un circuito de Alimentación de Carga Única (ACU), elevando el GDE a Superior."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Ambiente",
+    "IUG1",
+    "IUG2",
+    "TUG1",
+    "TUG2",
+    "TUE",
+    "ACU"
+   ],
+   "rows": [
+    [
+     "Living",
+     "2",
+     "",
+     "4",
+     "",
+     "1",
+     ""
+    ],
+    [
+     "Cocina",
+     "2",
+     "",
+     "4",
+     "",
+     "",
+     "1"
+    ],
+    [
+     "Lavadero",
+     "1",
+     "",
+     "1",
+     "",
+     "1",
+     ""
+    ],
+    [
+     "Balcón",
+     "1",
+     "",
+     "1",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Baño",
+     "",
+     "2",
+     "",
+     "1",
+     "",
+     ""
+    ],
+    [
+     "Paso",
+     "",
+     "2",
+     "",
+     "1",
+     "",
+     ""
+    ],
+    [
+     "Dormitorio 1",
+     "",
+     "1",
+     "",
+     "3",
+     "1",
+     ""
+    ],
+    [
+     "Dormitorio 2",
+     "",
+     "1",
+     "",
+     "3",
+     "1",
+     ""
+    ],
+    [
+     "Dormitorio 3",
+     "",
+     "1",
+     "",
+     "3",
+     "1",
+     ""
+    ],
+    [
+     "Total",
+     "6",
+     "7",
+     "10",
+     "11",
+     "5",
+     "1"
+    ],
+    [
+     "Corriente",
+     "2,73 A",
+     "2,73 A",
+     "10 A",
+     "10 A",
+     "15 A",
+     "27,27 A"
+    ]
+   ],
+   "caption": "Bocas por ambiente, UF de 4 ambientes"
+  },
+  {
+   "t": "p",
+   "text": "La corriente de proyecto del alimentador trifásico se tomó igual a la del circuito ACU, que es monofásico sobre la fase T (6.000 VA / 220 V = 27,27 A). Las otras dos fases conectadas llevan 27,7 A (R) y 28,2 A (S)."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Coeficiente de Simultaneidad: 0,6",
+    "DPMS:10.980 VA"
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "Anexo III: Detalle de Alimentadores y Verificación de Caída de Tensión"
+  },
+  {
+   "t": "h2",
+   "text": "1. Criterios de Selección y Verificación"
+  },
+  {
+   "t": "p",
+   "text": "El dimensionamiento de los conductores se realizó verificando tanto la corriente máxima admisible como la caída de tensión (ΔU)."
+  },
+  {
+   "t": "p",
+   "text": "Para el alimentador (desde el medidor hasta el TSUF) la caída de tensión se calculó con la expresión:"
+  },
+  {
+   "t": "formula",
+   "text": "ΔU = K · I · L · (R cos φ + X sen φ)  [V]"
+  },
+  {
+   "t": "p",
+   "text": "Donde K = 2 para sistemas monofásicos y K = √3 ≈ 1,73 para sistemas trifásicos, I es la corriente de proyecto en A, L la longitud del alimentador en km, R y X la resistencia y la reactancia del conductor en Ω/km y cos φ = 0,85 (sen φ = 0,53). La caída porcentual se refirió a 220 V en los alimentadores monofásicos y a 380 V en los trifásicos."
+  },
+  {
+   "t": "p",
+   "text": "Para los circuitos internos de la unidad funcional se utilizó el gradiente de caída de tensión (GDC) del cable:"
+  },
+  {
+   "t": "formula",
+   "text": "ΔU = GDC · I · L / 1000  [V]"
+  },
+  {
+   "t": "p",
+   "text": "con GDC en V/(A·km), I en A y L en m, y su porcentaje referido a 220 V."
+  },
+  {
+   "t": "p",
+   "text": "Los límites máximos admisibles según la norma AEA son:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Circuitos de Iluminación: ΔU % < 3%",
+    "Circuitos de Tomacorrientes: ΔU % < 5%"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Estos límites se verificaron sobre la caída total, es decir, la del circuito más la del alimentador. Además se verificó que la caída del alimentador fuera menor al 3 % y que la corriente de proyecto fuera menor a la corriente admisible del conductor, tomada con 2 conductores cargados + PE en los circuitos y alimentadores monofásicos y con 3 conductores cargados + PE en los trifásicos."
+  },
+  {
+   "t": "h2",
+   "text": "2. Características de los Conductores"
+  },
+  {
+   "t": "p",
+   "text": "Para el cableado de los circuitos de las unidades funcionales se adoptaron conductores de cobre con aislación de PVC, modelo Prysmian Superastic Jet/Flex (IRAM NM 247-3). Para los alimentadores, Prysmian Sintenax Valio (IRAM 2178). Los parámetros utilizados, tomados de la Guía Técnica Prysmian 2016, se muestran en las tablas siguientes."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Sección (mm²)",
+    "R a 70 °C (Ω/km)",
+    "X a 50 Hz (Ω/km)",
+    "Iadm, 2 cond. cargados (A)",
+    "Iadm, 3 cond. cargados (A)"
+   ],
+   "rows": [
+    [
+     "4",
+     "5,92",
+     "0,189",
+     "28",
+     "25"
+    ],
+    [
+     "6",
+     "3,95",
+     "0,180",
+     "36",
+     "32"
+    ],
+    [
+     "10",
+     "2,29",
+     "0,170",
+     "50",
+     "44"
+    ]
+   ],
+   "caption": "TABLA 1. Alimentadores (medidor a TSUF). Cable Sintenax Valio, IRAM 2178, unipolar de cobre."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Sección (mm²)",
+    "V GDC ( A·km )",
+    "Iadm, 2 cond. cargados (A) Iadm, 3 cond. cargados (A)",
+    ""
+   ],
+   "rows": [
+    [
+     "1,5",
+     "26",
+     "13 (*)",
+     "14"
+    ],
+    [
+     "2,5",
+     "15",
+     "21",
+     "18"
+    ],
+    [
+     "6",
+     "6,5",
+     "36",
+     "32"
+    ]
+   ],
+   "caption": "TABLA 2. Circuitos internos de la UF. Cable Superastic Jet/Flex, IRAM NM 247-3."
+  },
+  {
+   "t": "p",
+   "text": "(*) La guía da 15 A para 1,5 mm²; la planilla usa 13 A, del lado seguro."
+  },
+  {
+   "t": "p",
+   "text": "Uso de cada columna: monofásico = 2 conductores cargados (fase + neutro) + PE; trifásico = 3 conductores cargados (R, S y T) + PE. El alimentador de 3 ambientes y todos los circuitos, incluido el ACU (monofásico, sobre la fase T), usan la columna de 2 conductores; solo el alimentador de 4 ambientes usa la de 3."
+  },
+  {
+   "t": "p",
+   "text": "Fuente (Guía Técnica Prysmian 2016): R y X de la Tabla A, página 16 del PDF (Sintenax Valio: resistencia máxima a 70 °C y 50 Hz, reactancia inductiva a 50 Hz). Iadm y GDC, página 7 del PDF (Superastic Jet/Flex, cañerías embutidas en mampostería, 40 °C: referencia 1 = 2 conductores cargados + PE, referencia 2 = 3 conductores cargados + PE)."
+  },
+  {
+   "t": "h2",
+   "text": "3. Cálculo de Longitud del Alimentador"
+  },
+  {
+   "t": "p",
+   "text": "La longitud del conductor alimentador (desde la Sala de Medidores hasta el TSUF de cada vivienda) se determinó con la siguiente topología:"
+  },
+  {
+   "t": "formula",
+   "text": "L_{total} = L_{H1} + (N · L_{V}) + L_{H2}"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "L_{H1} (distancia medidor a montante): 10 m",
+    "L_{V} (altura entre pisos): 3 m",
+    "N (número de piso)",
+    "L_{H2} (distancia montante a TSUF): 4 m en las UF de 3 ambientes y 8 m en las UF de 4 ambientes"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Por ejemplo, en el piso 5 la longitud es de 29 m para una UF de 3 ambientes y de 33 m para una UF de 4 ambientes."
+  },
+  {
+   "t": "h2",
+   "text": "4. Verificación Particular y Ajuste de Secciones"
+  },
+  {
+   "t": "p",
+   "text": "Considerando las caídas de tensión máximas admisibles se determinaron las secciones de los cables alimentadores para cada unidad siendo estas:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "UF de 3 ambientes (monofásica, I = 15 A): pisos 1 a 5, 4 mm²; pisos 6 a 9, 6 mm²; pisos 10 y 11, 10 mm².",
+    "UF de 4 ambientes (trifásica, I = 27,27 A): pisos 1 a 11, 6 mm²."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "La corriente de proyecto del alimentador trifásico se tomó igual a la del circuito ACU, que es monofásico sobre la fase T (6.000 VA a 220 V = 27,27 A). Las otras dos fases conectadas llevan 27,7 A (R: C1 a C3, 6.100 VA) y 28,2 A (S: C4 a C6, 6.200 VA), de modo que las tres fases quedan equilibradas."
+  },
+  {
+   "t": "p",
+   "text": "Criterio de cambio de sección:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "UF de 3 ambientes: en el piso 5 la caída total del IUG con 4 mm² es de 2,97 %; en el piso 6 sería de 3,18 % (> 3 %), por lo que se pasa a 6 mm². En el piso 10, con 6 mm² sería de 3,02 % (> 3 %), por lo que se pasa a 10 mm².",
+    "UF de 4 ambientes: el alimentador lleva 3 conductores cargados (R, S y T) más el PE, y con esa condición 4 mm² admite 25 A, menos que los 27,27 A de proyecto; por eso se adopta 6 mm², que admite 32 A, en todos los pisos."
+   ]
+  },
+  {
+   "t": "table",
+   "header": [
+    "Piso",
+    "L (m)",
+    "I (A)",
+    "Sección (mm²)",
+    "Iadm (A)",
+    "R (Ω/km)",
+    "X (Ω/km)",
+    "ΔU (V)",
+    "ΔU alim. (%)",
+    "I < Iadm",
+    "ΔU alim. < 3 %"
+   ],
+   "rows": [
+    [
+     "1",
+     "17",
+     "15,00",
+     "4",
+     "28",
+     "5,92",
+     "0,189",
+     "2,62",
+     "1,19",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "2",
+     "20",
+     "15,00",
+     "4",
+     "28",
+     "5,92",
+     "0,189",
+     "3,08",
+     "1,40",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "3",
+     "23",
+     "15,00",
+     "4",
+     "28",
+     "5,92",
+     "0,189",
+     "3,54",
+     "1,61",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "4",
+     "26",
+     "15,00",
+     "4",
+     "28",
+     "5,92",
+     "0,189",
+     "4,00",
+     "1,82",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "5",
+     "29",
+     "15,00",
+     "4",
+     "28",
+     "5,92",
+     "0,189",
+     "4,46",
+     "2,03",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "6",
+     "32",
+     "15,00",
+     "6",
+     "36",
+     "3,95",
+     "0,180",
+     "3,31",
+     "1,51",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "7",
+     "35",
+     "15,00",
+     "6",
+     "36",
+     "3,95",
+     "0,180",
+     "3,63",
+     "1,65",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "8",
+     "38",
+     "15,00",
+     "6",
+     "36",
+     "3,95",
+     "0,180",
+     "3,94",
+     "1,79",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "9",
+     "41",
+     "15,00",
+     "6",
+     "36",
+     "3,95",
+     "0,180",
+     "4,25",
+     "1,93",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "10",
+     "44",
+     "15,00",
+     "10",
+     "50",
+     "2,29",
+     "0,170",
+     "2,69",
+     "1,22",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "11",
+     "47",
+     "15,00",
+     "10",
+     "50",
+     "2,29",
+     "0,170",
+     "2,87",
+     "1,31",
+     "Sí",
+     "Sí"
+    ]
+   ],
+   "caption": "Alimentador de la UF de 3 ambientes (monofásica). L = 10 m + 3 m · N + 4 m; I = 15 A; K = 2; cos φ = 0,85; ΔU % sobre 220 V; Iadm con 2 conductores cargados + PE."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Piso",
+    "L (m)",
+    "I (A)",
+    "Sección (mm²)",
+    "Iadm (A)",
+    "R (Ω/km)",
+    "X (Ω/km)",
+    "ΔU (V)",
+    "ΔU alim. (%)",
+    "I < Iadm",
+    "ΔU alim. < 3 %"
+   ],
+   "rows": [
+    [
+     "1",
+     "21",
+     "27,27",
+     "6",
+     "32",
+     "3,95",
+     "0,180",
+     "3,42",
+     "0,90",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "2",
+     "24",
+     "27,27",
+     "6",
+     "32",
+     "3,95",
+     "0,180",
+     "3,91",
+     "1,03",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "3",
+     "27",
+     "27,27",
+     "6",
+     "32",
+     "3,95",
+     "0,180",
+     "4,40",
+     "1,16",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "4",
+     "30",
+     "27,27",
+     "6",
+     "32",
+     "3,95",
+     "0,180",
+     "4,89",
+     "1,29",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "5",
+     "33",
+     "27,27",
+     "6",
+     "32",
+     "3,95",
+     "0,180",
+     "5,38",
+     "1,41",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "6",
+     "36",
+     "27,27",
+     "6",
+     "32",
+     "3,95",
+     "0,180",
+     "5,86",
+     "1,54",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "7",
+     "39",
+     "27,27",
+     "6",
+     "32",
+     "3,95",
+     "0,180",
+     "6,35",
+     "1,67",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "8",
+     "42",
+     "27,27",
+     "6",
+     "32",
+     "3,95",
+     "0,180",
+     "6,84",
+     "1,80",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "9",
+     "45",
+     "27,27",
+     "6",
+     "32",
+     "3,95",
+     "0,180",
+     "7,33",
+     "1,93",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "10",
+     "48",
+     "27,27",
+     "6",
+     "32",
+     "3,95",
+     "0,180",
+     "7,82",
+     "2,06",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "11",
+     "51",
+     "27,27",
+     "6",
+     "32",
+     "3,95",
+     "0,180",
+     "8,31",
+     "2,19",
+     "Sí",
+     "Sí"
+    ]
+   ],
+   "caption": "Alimentador de la UF de 4 ambientes (trifásica). L [m] = 10 + 3 N + 8; I = 27,27 A; K = √3 ≈ 1,73; cos φ = 0,85; ΔU % sobre 380 V; Iadm con 3 conductores cargados + PE (6 mm²: 32 A; con 4 mm² serían 25 A y no verificaría)."
+  },
+  {
+   "t": "p",
+   "text": "TABLAS DE CIRCUITOS Y CAÍDA TOTAL (circuito + alimentador). La caída total de cada circuito es la suma de su caída propia (tablas 1 y 2) y la del alimentador del piso. Límites: IUG < 3 %; TUG, TUE y ACU < 5 %. Todos los valores se verifican."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Circuito",
+    "I (A)",
+    "L (m)",
+    "Sección (mm²)",
+    "Iadm (A)",
+    "GDC (V/A·km)",
+    "ΔU (V)",
+    "ΔU circuito (%)",
+    "I < Iadm",
+    "ΔU circuito < límite"
+   ],
+   "rows": [
+    [
+     "IUG",
+     "5,00",
+     "16",
+     "1,5",
+     "13",
+     "26,0",
+     "2,08",
+     "0,95",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "TUG",
+     "10,00",
+     "22",
+     "2,5",
+     "21",
+     "15,0",
+     "3,30",
+     "1,50",
+     "Sí",
+     "Sí"
+    ]
+   ],
+   "caption": "TABLA 3. Circuitos de la UF de 3 ambientes (valen para todos los pisos)."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Circuito",
+    "I (A)",
+    "L (m)",
+    "Sección (mm²)",
+    "Iadm (A)",
+    "GDC (V/A·km)",
+    "ΔU (V)",
+    "ΔU circuito (%)",
+    "I < Iadm",
+    "ΔU circuito < límite"
+   ],
+   "rows": [
+    [
+     "IUG1",
+     "2,73",
+     "15",
+     "1,5",
+     "13",
+     "26,0",
+     "1,06",
+     "0,48",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "IUG2",
+     "2,73",
+     "18",
+     "1,5",
+     "13",
+     "26,0",
+     "1,28",
+     "0,58",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "TUG1",
+     "10,00",
+     "20",
+     "2,5",
+     "21",
+     "15,0",
+     "3,00",
+     "1,36",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "TUG2",
+     "10,00",
+     "21",
+     "2,5",
+     "21",
+     "15,0",
+     "3,15",
+     "1,43",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "TUE",
+     "15,00",
+     "25",
+     "2,5",
+     "21",
+     "15,0",
+     "5,62",
+     "2,56",
+     "Sí",
+     "Sí"
+    ],
+    [
+     "ACU",
+     "27,27",
+     "8",
+     "6,0",
+     "36",
+     "6,5",
+     "1,42",
+     "0,64",
+     "Sí",
+     "Sí"
+    ]
+   ],
+   "caption": "TABLA 4. Circuitos de la UF de 4 ambientes (valen para todos los pisos). El ACU es monofásico, sobre la fase T: Iadm con 2 conductores cargados (6 mm²: 36 A)."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Piso",
+    "Sección alim. (mm²)",
+    "ΔU alim. (%)",
+    "IUG total (%)",
+    "TUG total (%)",
+    "Verifica"
+   ],
+   "rows": [
+    [
+     "1",
+     "4",
+     "1,19",
+     "2,14",
+     "2,69",
+     "Sí"
+    ],
+    [
+     "2",
+     "4",
+     "1,40",
+     "2,35",
+     "2,90",
+     "Sí"
+    ],
+    [
+     "3",
+     "4",
+     "1,61",
+     "2,56",
+     "3,11",
+     "Sí"
+    ],
+    [
+     "4",
+     "4",
+     "1,82",
+     "2,77",
+     "3,32",
+     "Sí"
+    ],
+    [
+     "5",
+     "4",
+     "2,03",
+     "2,97",
+     "3,53",
+     "Sí"
+    ],
+    [
+     "6",
+     "6",
+     "1,51",
+     "2,45",
+     "3,01",
+     "Sí"
+    ],
+    [
+     "7",
+     "6",
+     "1,65",
+     "2,59",
+     "3,15",
+     "Sí"
+    ],
+    [
+     "8",
+     "6",
+     "1,79",
+     "2,73",
+     "3,29",
+     "Sí"
+    ],
+    [
+     "9",
+     "6",
+     "1,93",
+     "2,88",
+     "3,43",
+     "Sí"
+    ],
+    [
+     "10",
+     "10",
+     "1,22",
+     "2,17",
+     "2,72",
+     "Sí"
+    ],
+    [
+     "11",
+     "10",
+     "1,31",
+     "2,25",
+     "2,81",
+     "Sí"
+    ]
+   ],
+   "caption": "TABLA 5. Caída total por piso, UF de 3 ambientes."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Piso",
+    "Sección alim. (mm²)",
+    "ΔU alim. (%)",
+    "IUG1 total (%)",
+    "IUG2 total (%)",
+    "TUG1 total (%)",
+    "TUG2 total (%)",
+    "TUE total (%)",
+    "ACU total (%)",
+    "Verifica"
+   ],
+   "rows": [
+    [
+     "1",
+     "6",
+     "0,90",
+     "1,38",
+     "1,48",
+     "2,26",
+     "2,33",
+     "3,46",
+     "1,54",
+     "Sí"
+    ],
+    [
+     "2",
+     "6",
+     "1,03",
+     "1,51",
+     "1,61",
+     "2,39",
+     "2,46",
+     "3,59",
+     "1,67",
+     "Sí"
+    ],
+    [
+     "3",
+     "6",
+     "1,16",
+     "1,64",
+     "1,74",
+     "2,52",
+     "2,59",
+     "3,71",
+     "1,80",
+     "Sí"
+    ],
+    [
+     "4",
+     "6",
+     "1,29",
+     "1,77",
+     "1,87",
+     "2,65",
+     "2,72",
+     "3,84",
+     "1,93",
+     "Sí"
+    ],
+    [
+     "5",
+     "6",
+     "1,41",
+     "1,90",
+     "2,00",
+     "2,78",
+     "2,85",
+     "3,97",
+     "2,06",
+     "Sí"
+    ],
+    [
+     "6",
+     "6",
+     "1,54",
+     "2,03",
+     "2,12",
+     "2,91",
+     "2,98",
+     "4,10",
+     "2,19",
+     "Sí"
+    ],
+    [
+     "7",
+     "6",
+     "1,67",
+     "2,16",
+     "2,25",
+     "3,04",
+     "3,10",
+     "4,23",
+     "2,32",
+     "Sí"
+    ],
+    [
+     "8",
+     "6",
+     "1,80",
+     "2,28",
+     "2,38",
+     "3,16",
+     "3,23",
+     "4,36",
+     "2,45",
+     "Sí"
+    ],
+    [
+     "9",
+     "6",
+     "1,93",
+     "2,41",
+     "2,51",
+     "3,29",
+     "3,36",
+     "4,49",
+     "2,57",
+     "Sí"
+    ],
+    [
+     "10",
+     "6",
+     "2,06",
+     "2,54",
+     "2,64",
+     "3,42",
+     "3,49",
+     "4,61",
+     "2,70",
+     "Sí"
+    ],
+    [
+     "11",
+     "6",
+     "2,19",
+     "2,67",
+     "2,77",
+     "3,55",
+     "3,62",
+     "4,74",
+     "2,83",
+     "Sí"
+    ]
+   ],
+   "caption": "TABLA 6. Caída total por piso, UF de 4 ambientes."
+  },
+  {
+   "t": "h2",
+   "text": "5. Alimentación de los bancos de medidores y acometida"
+  },
+  {
+   "t": "p",
+   "text": "Los medidores están en la Sala de Medidores (planta baja), agrupados por tipo de alimentación: dos bancos de medidores monofásicos (A y B), con 11 UF cada uno, y un banco de medidores trifásicos (C y D), con las 22 UF de 4 ambientes. Los bancos monofásicos se alimentan desde la toma de energía de la UF, y el banco trifásico, junto con el tablero de servicios generales, desde la toma de energía interna. Todos salen de la toma de entrada externa del edificio."
+  },
+  {
+   "t": "p",
+   "text": "Criterio de cálculo. La corriente por fase se calculó como potencia aparente por fase dividida por 220 V:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "UF de 3 ambientes (monofásica): DPMS de 3.300 VA, repartida entre fases (R: 9 UF, S: 8 UF y T: 5 UF) para equilibrar el edificio con los servicios generales.",
+    "UF de 4 ambientes (trifásica): DPMS de 10.980 VA, que por fase es 3.660 VA (R), 3.720 VA (S) y 3.600 VA (T): R lleva los circuitos C1 a C3, S los C4 a C6 y T el ACU (C7).",
+    "Coeficiente de simultaneidad del conjunto de viviendas (Tabla 771.9.III): 0,6 para las 22 UF de 3 ambientes (GDE Mínimo) y 0,5 para las 22 UF de 4 ambientes (GDE Superior).",
+    "Servicios generales: motores de ascensores y bomba con 125 % del mayor más el resto al 100 %, e iluminación y tomas al 100 %. El banco de capacitores no suma demanda."
+   ]
+  },
+  {
+   "t": "table",
+   "header": [
+    "Tramo",
+    "R (VA)",
+    "S (VA)",
+    "T (VA)",
+    "I en R (A)",
+    "I en S (A)",
+    "I en T (A)"
+   ],
+   "rows": [
+    [
+     "Banco monofásico 1 (11 UF)",
+     "9.900",
+     "5.940",
+     "5.940",
+     "45,0",
+     "27,0",
+     "27,0"
+    ],
+    [
+     "Banco monofásico 2 (11 UF)",
+     "7.920",
+     "9.900",
+     "3.960",
+     "36,0",
+     "45,0",
+     "18,0"
+    ],
+    [
+     "Total monofásicos (22 UF)",
+     "17.820",
+     "15.840",
+     "9.900",
+     "81,0",
+     "72,0",
+     "45,0"
+    ],
+    [
+     "Banco trifásico (22 UF)",
+     "40.260",
+     "40.920",
+     "39.600",
+     "183,0",
+     "186,0",
+     "180,0"
+    ],
+    [
+     "Servicios generales",
+     "4.472,5",
+     "8.487,5",
+     "12.502,5",
+     "20,3",
+     "38,6",
+     "56,8"
+    ],
+    [
+     "Toma interna (banco trifásico + SG)",
+     "44.732,5",
+     "49.407,5",
+     "52.102,5",
+     "203,3",
+     "224,6",
+     "236,8"
+    ],
+    [
+     "Edificio (acometida)",
+     "62.552,5",
+     "65.247,5",
+     "62.002,5",
+     "284,3",
+     "296,6",
+     "281,8"
+    ]
+   ],
+   "caption": "TABLA 7. Carga y corriente por fase (VA y A)"
+  },
+  {
+   "t": "p",
+   "text": "La carga total del edificio es de 189.802,5 VA y el desbalance entre fases es de 5,1 %."
+  },
+  {
+   "t": "p",
+   "text": "Selección de los cables. Se adoptaron cables Sintenax Valio (IRAM 2178), con la corriente admisible de la Guía Técnica Prysmian: cables tripolares y tetrapolares en caño enterrado (método D1) para los tetrapolares, tres cables unipolares en contacto directamente enterrados (método D2) para la acometida y un cable tetrapolar en bandeja perforada (método E) para el alimentador de servicios generales."
+  },
+  {
+   "t": "p",
+   "text": "Observación sobre los coeficientes de simultaneidad. Los coeficientes del conjunto de viviendas adoptados (0,6 para las 22 UF de 3 ambientes y 0,5 para las 22 UF de 4 ambientes) son los de la Tabla 771.9.III de la AEA 90364-7-771 y se aplican únicamente a las líneas que alimentan a varias UF a la vez (bancos de medidores, toma interna y acometida), no al alimentador propio de cada UF. La AEA 90364-7-772 (edición 2019), de instalaciones en espacios comunes y servicios generales, permitiría adoptar valores menores: su Tabla 772.9.III da para viviendas un coeficiente único según la cantidad de unidades funcionales que alimenta cada línea (0,7 para 2 a 4; 0,6 para 5 a 15; 0,5 para 15 a 25 y 0,4 para más de 25), de modo que para la acometida de 44 UF correspondería 0,4. Para los servicios generales, la Tabla 772.9.II da factores según la cantidad de circuitos del mismo tipo (0,8 para los tres circuitos de motores, 0,2 para los ocho de iluminación y 0,25 para los cuatro de tomacorrientes). Con esos valores la demanda del edificio resultaría de unos 143 kVA (unos 218 A por fase con las fases equilibradas), menor que los 189,8 kVA (unos 297 A) calculados. Se mantienen los valores más altos como margen de seguridad."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Tramo",
+    "Corriente máxima (A)",
+    "Cable",
+    "Iadm (A)",
+    "Verifica"
+   ],
+   "rows": [
+    [
+     "Toma de entrada a los bancos monofásicos",
+     "81,0",
+     "4x25 mm²",
+     "91",
+     "Sí"
+    ],
+    [
+     "Cada banco monofásico",
+     "45,0",
+     "4x16 mm²",
+     "71",
+     "Sí"
+    ],
+    [
+     "Toma interna a los medidores trifásicos",
+     "186,0",
+     "4x95/50 mm²",
+     "201",
+     "Sí"
+    ],
+    [
+     "Toma de entrada a la toma interna",
+     "236,8",
+     "4x150/70 mm²",
+     "258",
+     "Sí"
+    ],
+    [
+     "Servicios generales",
+     "56,8",
+     "4x16 mm² (bandeja perforada)",
+     "66",
+     "Sí"
+    ],
+    [
+     "Acometida (edificio)",
+     "296,6",
+     "4x(1x120) mm² unipolares",
+     "314",
+     "Sí"
+    ]
+   ],
+   "caption": "TABLA 8. Cables de alimentación"
+  },
+  {
+   "t": "p",
+   "text": "Las tomas de energía se dimensionan con la corriente máxima de cada tramo: la toma de los bancos monofásicos (81 A) y la toma interna (236,8 A)."
+  },
+  {
+   "t": "h2",
+   "text": "6. Cañerías"
+  },
+  {
+   "t": "p",
+   "text": "Se adoptaron cañerías de acero rígido liviano (RL) y la cantidad de cables por caño se verificó con la Tabla 770.10.VII (máxima cantidad de cables por canalización metálica) de la AEA 90364-7-770. En cada caso se cuentan los conductores activos y el conductor de protección (PE) de la misma sección. Los caños se eligieron por el cable de mayor sección que lleva cada tramo."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Tramo",
+    "Cables",
+    "Caño",
+    "Máximo admitido",
+    "Verifica"
+   ],
+   "rows": [
+    [
+     "Circuitos de iluminación y tomas de la UF",
+     "2x1,5 mm² o 2x2,5 mm² + PE",
+     "RL16",
+     "5x1,5 mm² o 3x2,5 mm² + PE",
+     "Sí"
+    ],
+    [
+     "Circuito ACU de la UF de 4 ambientes",
+     "2x6 mm² + PE",
+     "RL19",
+     "2x6 mm² + PE",
+     "Sí"
+    ],
+    [
+     "Montante, UF de 3 ambientes, 4 mm²",
+     "2x4 mm² + PE",
+     "RL25",
+     "7x4 mm² + PE",
+     "Sí"
+    ],
+    [
+     "Montante, UF de 3 ambientes, 6 mm²",
+     "2x6 mm² + PE",
+     "RL25",
+     "4x6 mm² + PE",
+     "Sí"
+    ],
+    [
+     "Montante, UF de 3 ambientes, 10 mm²",
+     "2x10 mm² + PE",
+     "RL25",
+     "2x10 mm² + PE",
+     "Sí"
+    ],
+    [
+     "Montante, UF de 4 ambientes, 6 mm²",
+     "4x6 mm² + PE",
+     "RL25",
+     "4x6 mm² + PE",
+     "Sí"
+    ],
+    [
+     "Alimentación de ascensores (servicios generales)",
+     "4x10 mm² + PE",
+     "RL32",
+     "4x10 mm² + PE",
+     "Sí"
+    ],
+    [
+     "Alimentación de la bomba (servicios generales)",
+     "4x2,5 mm² + PE",
+     "RL19",
+     "5x2,5 mm² + PE",
+     "Sí"
+    ],
+    [
+     "Palieres, escalera y azotea",
+     "2x1,5 o 3x1,5 mm² + PE",
+     "RL16",
+     "5x1,5 mm² + PE",
+     "Sí"
+    ]
+   ],
+   "caption": "TABLA 9. Verificación de las cañerías (cantidad máxima de cables por caño, Tabla 770.10.VII)."
+  },
+  {
+   "t": "p",
+   "text": "El alimentador del TPSG (4x16 mm² + PE) no va en caño: se instala en bandeja perforada, por lo que no figura en esta tabla."
+  },
+  {
+   "t": "p",
+   "text": "Bandeja portacables del alimentador del TPSG. El alimentador del TPSG (cable tetrapolar Sintenax Valio de 4x16 mm² más PE de 16 mm²) no va en caño: se instala en una bandeja portacables perforada, de chapa galvanizada, construida y ensayada según IEC 61537. La corriente admisible de 66 A que se adopta para este cable (guía Prysmian, método E) vale para una bandeja de fondo perforado, que según la AEA 90364 Parte 5 (521.12.1) es la que tiene más del 30 % de la superficie del fondo perforada. Por eso se adopta una bandeja de clase D de la Tabla 4 de la IEC 61537 (perforación mayor que 30 %); con 30 % o menos se la consideraría de fondo sólido y correspondería el método C. Las condiciones de instalación son:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "El cable va solo en la bandeja, separado de la pared al menos 0,3 veces su diámetro, para que circule el aire (método E).",
+    "La bandeja se instala en la sala de medidores a una altura de 2,2 m como mínimo donde circulen personas no calificadas (521.12.2). Si por el recorrido quedara a menos de 2,2 m, lleva tapa ventilada hasta esa altura (521.12.3), situación que se contempla en el cálculo de la corriente admisible.",
+    "Los tramos de 3 m se apoyan en al menos dos puntos, separados a 1,6 m (máximo 2 m).",
+    "La bandeja se conecta al conductor de protección para mantener la equipotencialidad a tierra a lo largo de todo el recorrido (521.12.3).",
+    "No se instala en huecos de ascensores ni donde pueda sufrir daños físicos (521.12.2)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Con esos 66 A se verifica la protección del cable: 56,8 A ≤ 63 A ≤ 66 A."
+  },
+  {
+   "t": "p",
+   "text": "En el plano de instalación el tramo de bandeja se representa con el símbolo 11-17-01 de la IEC 60617-11 (tramo recto, símbolo general), y en el unifilar se indica en el rótulo del alimentador: \"4x16 mm² + PE=1x16 mm² - bandeja perforada\"."
+  },
+  {
+   "t": "p",
+   "text": "Cada UF tiene su propio caño de montante: dos por piso, uno para los medidores monofásicos A y B (2 cables) y otro para los trifásicos C y D (4 cables). Los caños de la UF de 4 ambientes y de la de 3 ambientes con 10 mm² trabajan en el límite de la tabla."
+  },
+  {
+   "t": "p",
+   "text": "Cajas de paso. Se colocan cajas principales en dos plantas (primera y quinta) y una caja secundaria por piso, de chapa de hierro: 4 cajas principales de 20x40x8 cm y, por piso, 1 caja secundaria de 15x15x8 cm. Las cajas permiten el mantenimiento y evitan forzar los cables en los tramos largos de la montante."
+  },
+  {
+   "t": "h2",
+   "text": "7. Aparatos de Protección"
+  },
+  {
+   "t": "p",
+   "text": "Los interruptores termomagnéticos y diferenciales de las UF son de la marca ABB, del Catálogo Comercial ABB: interruptores termomagnéticos de las series SH200 (curva C, poder de corte 6 kA) y diferenciales de la serie F200-A (30 mA, tipo A). Los diferenciales de 30 mA son de acción instantánea y protegen contra contactos indirectos y, como medida complementaria, contra contactos directos. Se adopta el tipo A, que detecta corrientes de fuga alternas y continuas pulsantes, por el nivel de cargas electrónicas de las viviendas (el criterio se explica en el punto 9). El efecto de las armónicas sobre las térmicas tetrapolares y sobre el tipo de diferencial se trata en el punto 9."
+  },
+  {
+   "t": "table",
+   "header": [
+    "UF (Amb.)",
+    "Ubicación",
+    "Aparato",
+    "Circuito",
+    "Modelo ABB",
+    "Polos",
+    "In (A)",
+    "Curva",
+    "Poder de corte (kA)",
+    "Cantidad por UF"
+   ],
+   "rows": [
+    [
+     "3",
+     "TPUF",
+     "ITM",
+     "Cabecera",
+     "SH202 C25",
+     "2",
+     "25",
+     "C",
+     "6",
+     "1"
+    ],
+    [
+     "3",
+     "TPUF",
+     "ID",
+     "Cabecera",
+     "F202 A-40/0.03",
+     "2",
+     "40",
+     "-",
+     "-",
+     "1"
+    ],
+    [
+     "3",
+     "TSUF",
+     "ITM",
+     "Principal",
+     "SH202 C25",
+     "2",
+     "25",
+     "C",
+     "6",
+     "1"
+    ],
+    [
+     "3",
+     "TSUF",
+     "ID",
+     "Principal",
+     "F202 A-40/0.03",
+     "2",
+     "40",
+     "-",
+     "-",
+     "1"
+    ],
+    [
+     "3",
+     "TSUF",
+     "ITM",
+     "C1 (IUG)",
+     "SH202 C10",
+     "2",
+     "10",
+     "C",
+     "6",
+     "1"
+    ],
+    [
+     "3",
+     "TSUF",
+     "ITM",
+     "C2 (TUG)",
+     "SH202 C16",
+     "2",
+     "16",
+     "C",
+     "6",
+     "1"
+    ],
+    [
+     "4",
+     "TPUF",
+     "ITM",
+     "Cabecera",
+     "SH204 C32",
+     "4",
+     "32",
+     "C",
+     "6",
+     "1"
+    ],
+    [
+     "4",
+     "TPUF",
+     "ID",
+     "Cabecera",
+     "F204 A-40/0.03",
+     "4",
+     "40",
+     "-",
+     "-",
+     "1"
+    ],
+    [
+     "4",
+     "TSUF",
+     "ITM",
+     "Principal",
+     "SH204 C32",
+     "4",
+     "32",
+     "C",
+     "6",
+     "1"
+    ],
+    [
+     "4",
+     "TSUF",
+     "ID",
+     "ID-1 a ID-3",
+     "F202 A-40/0.03",
+     "2",
+     "40",
+     "-",
+     "-",
+     "3"
+    ],
+    [
+     "4",
+     "TSUF",
+     "ITM",
+     "C1 y C4 (IUG)",
+     "SH202 C10",
+     "2",
+     "10",
+     "C",
+     "6",
+     "2"
+    ],
+    [
+     "4",
+     "TSUF",
+     "ITM",
+     "C2, C3, C5 y C6 (TUG y TUE)",
+     "SH202 C16",
+     "2",
+     "16",
+     "C",
+     "6",
+     "4"
+    ],
+    [
+     "4",
+     "TSUF",
+     "ITM",
+     "C7 (ACU)",
+     "SH202 C32",
+     "2",
+     "32",
+     "C",
+     "6",
+     "1"
+    ]
+   ],
+   "caption": "TABLA 10. Aparatos de las unidades funcionales."
+  },
+  {
+   "t": "p",
+   "text": "Cantidades totales para el edificio (22 UF de cada tipo):"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "SH202 C10: 66;",
+    "SH202 C16: 110;",
+    "SH202 C25: 44;",
+    "SH202 C32: 22;",
+    "SH204 C32: 44;",
+    "F202 A-40/0.03: 110;",
+    "F204 A-40/0.03: 22."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Coordinación entre los cables y las protecciones. Cada térmica protege a su cable contra sobrecargas y cortocircuitos y se verificó Ib ≤ In ≤ Iz, donde Ib es la corriente de proyecto, In la corriente asignada de la térmica e Iz la corriente admisible del cable (Tabla 770.12.I). Para el interruptor de cabecera de cada UF, Iz es la del alimentador."
+  },
+  {
+   "t": "table",
+   "header": [
+    "UF (Amb.)",
+    "Circuito",
+    "Ib (A)",
+    "In (A)",
+    "Sección (mm²)",
+    "Iz (A)",
+    "Ib ≤ In ≤ Iz"
+   ],
+   "rows": [
+    [
+     "3",
+     "C1 (IUG)",
+     "5,00",
+     "10",
+     "1,5",
+     "15",
+     "Sí"
+    ],
+    [
+     "3",
+     "C2 (TUG)",
+     "10,00",
+     "16",
+     "2,5",
+     "21",
+     "Sí"
+    ],
+    [
+     "3",
+     "Alimentador (4 mm²)",
+     "15,00",
+     "25",
+     "4",
+     "28",
+     "Sí"
+    ],
+    [
+     "3",
+     "Alimentador (6 mm²)",
+     "15,00",
+     "25",
+     "6",
+     "36",
+     "Sí"
+    ],
+    [
+     "3",
+     "Alimentador (10 mm²)",
+     "15,00",
+     "25",
+     "10",
+     "50",
+     "Sí"
+    ],
+    [
+     "4",
+     "C1 y C4 (IUG)",
+     "2,73",
+     "10",
+     "1,5",
+     "15",
+     "Sí"
+    ],
+    [
+     "4",
+     "C2 y C5 (TUG)",
+     "10,00",
+     "16",
+     "2,5",
+     "21",
+     "Sí"
+    ],
+    [
+     "4",
+     "C3 y C6 (TUE)",
+     "15,00",
+     "16",
+     "2,5",
+     "21",
+     "Sí"
+    ],
+    [
+     "4",
+     "C7 (ACU)",
+     "27,27",
+     "32",
+     "6",
+     "36",
+     "Sí"
+    ],
+    [
+     "4",
+     "Alimentador (6 mm²)",
+     "27,27",
+     "32",
+     "6",
+     "32",
+     "Sí"
+    ]
+   ],
+   "caption": "TABLA 11. Verificación de las protecciones de los circuitos de la UF (Ib ≤ In ≤ Iz)."
+  },
+  {
+   "t": "p",
+   "text": "Diferenciales. La corriente asignada de cada diferencial (40 A) es mayor o igual que la de la térmica que lo protege aguas arriba (25 A en 3 amb. y 32 A en 4 amb.), como pide la 770.15.2.2.5 a). En la UF de 4 ambientes cada diferencial de 30 mA protege a las tres térmicas de una fase (R: C1 a C3; S: C4 a C6; T: C7). En servicios generales los diferenciales son ABB F202 A-63/0.03 (2x63 A, una por fase) y F204 A-40/0.03 (4x40 A, ascensores, bomba y banco de capacitores), también de tipo A."
+  },
+  {
+   "t": "h3",
+   "text": "Selectividad"
+  },
+  {
+   "t": "p",
+   "text": "La selectividad es que, ante una falla, dispare solo el aparato más cercano a la falla y no los de aguas arriba. Cada UF tiene dos tableros en serie: el TPUF, junto al medidor en planta baja, y el"
+  },
+  {
+   "t": "p",
+   "text": "TSUF, en el departamento. La selectividad entre ellos se analizó para los diferenciales y para las térmicas:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Diferenciales. El TPUF y el TSUF llevan cada uno un diferencial de 30 mA de actuación instantánea (F202 A-40/0.03 en 3 ambientes y F204 A-40/0.03 en 4 ambientes en el TPUF; F202 A-40/0.03 en el TSUF). Dos diferenciales de la misma sensibilidad y sin retardo no son selectivos entre sí: una fuga en un circuito de la UF puede hacer disparar tanto el del TSUF como el del TPUF. La selectividad diferencial exige que el diferencial de aguas arriba tenga una corriente de disparo mayor (al menos tres veces la de aguas abajo) y esté retardado (tipo S); la 770.14.3.2 b recomienda este arreglo, con diferenciales de hasta 300 mA aguas arriba, selectivos con los de 30 mA de aguas abajo, siempre que la resistencia de puesta a tierra no supere 40 Ω (con 300 mA y 40 Ω la tensión de contacto es 12 V, menor que 24 V).",
+    "Térmicas. El TPUF y la térmica principal del TSUF tienen la misma corriente asignada (2x25 A en 3 ambientes y 4x32 A en 4 ambientes), por lo que no hay selectividad por corriente entre ellas. Entre la térmica principal y las de los circuitos (10, 16 y 32 A) la relación de corrientes es de 1,5 a 2,5; el límite de selectividad se obtiene de las tablas de coordinación del fabricante. La corriente de cortocircuito en el TSUF es de 1,1 a 3,3 kA (Tabla 12)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Consecuencia: con el arreglo adoptado no hay selectividad entre TPUF y TSUF, de modo que una falla en un circuito puede cortar la alimentación en el TPUF, que está en la sala de medidores y no es accesible al usuario. La selectividad no se verificó con los datos del fabricante."
+  },
+  {
+   "t": "h3",
+   "text": "Poder de corte de los interruptores termomagnéticos"
+  },
+  {
+   "t": "p",
+   "text": "La regla de la AEA 90364-7-770 (770.15.2.2) es que todo dispositivo que asegure la protección contra cortocircuitos debe tener una capacidad de ruptura (PdCcc) mayor o igual a la máxima corriente de cortocircuito presunta (Ik'') en el punto donde está instalado:"
+  },
+  {
+   "t": "formula",
+   "text": "PdCcc ≥ Ik''"
+  },
+  {
+   "t": "p",
+   "text": "La corriente presunta en el origen de la instalación debe pedirse a la empresa distribuidora (770.15.2.2.2) y la Sección 770 solo se aplica si no supera los 10 kA (770.1). Aguas abajo, Ik'' disminuye por la impedancia de los cables, y se puede estimar con las hipótesis y tablas de orientación del Anexo 770-B (red de media tensión de 300 MVA, falla franca y sin resistencia de arco)."
+  },
+  {
+   "t": "p",
+   "text": "Ik'' en el TSUF y en los circuitos. Los interruptores de cada TSUF y de sus circuitos están aguas abajo del alimentador desde el medidor, cuya impedancia limita la corriente. Se calculó la máxima corriente de cortocircuito en el TSUF del caso más desfavorable (el piso con el alimentador más corto de cada sección), con la resistencia del cobre a 20 °C y despreciando la impedancia de la red aguas arriba (lo que da un valor mayor que el real):"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Ambientes",
+    "Alimentador",
+    "Piso",
+    "Longitud (m)",
+    "Falla",
+    "Ik'' en el TSUF (kA)",
+    "PdCcc adoptado (kA)",
+    "Verifica"
+   ],
+   "rows": [
+    [
+     "3",
+     "2x4 mm²",
+     "1",
+     "17",
+     "Fase-neutro",
+     "1,37",
+     "6",
+     "Sí"
+    ],
+    [
+     "3",
+     "2x6 mm²",
+     "6",
+     "32",
+     "Fase-neutro",
+     "1,09",
+     "6",
+     "Sí"
+    ],
+    [
+     "3",
+     "2x10 mm²",
+     "10",
+     "44",
+     "Fase-neutro",
+     "1,36",
+     "6",
+     "Sí"
+    ],
+    [
+     "4",
+     "4x6 mm²",
+     "1",
+     "21",
+     "Trifásica",
+     "3,33",
+     "6",
+     "Sí"
+    ],
+    [
+     "4",
+     "4x6 mm²",
+     "1",
+     "21",
+     "Fase-neutro",
+     "1,66",
+     "6",
+     "Sí"
+    ]
+   ],
+   "caption": "TABLA 12. Corriente de cortocircuito máxima en el TSUF."
+  },
+  {
+   "t": "p",
+   "text": "En todos los casos Ik'' es muy inferior a los 6 kA de las térmicas SH200 (ABB), que son las de menor poder de corte del tablero, por lo que se adopta el mismo valor en el TSUF y en los circuitos. En los circuitos la corriente baja aún más con la longitud del cable."
+  },
+  {
+   "t": "p",
+   "text": "Ik'' en el TPUF. El TPUF está en la sala de medidores, donde la corriente de cortocircuito es la de la toma primaria del edificio y depende de la red de EDENOR. Ese valor se solicita a la distribuidora. Como orientación, la Tabla 770-B.II da la corriente de cortocircuito en bornes de los transformadores de distribución: 3,57 kA (100 kVA), 7,07 kA (200 kVA) y 11,03 kA (315 kVA). Al llegar a la sala de medidores por la acometida de 4x(1x120) mm² (Anexo III, punto 5) la corriente se reduce:"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Transformador",
+    "Longitud de acometida 20 m (kA)",
+    "Longitud de acometida 50 m (kA)"
+   ],
+   "rows": [
+    [
+     "100 kVA",
+     "3,49",
+     "3,36"
+    ],
+    [
+     "200 kVA",
+     "6,74",
+     "6,23"
+    ],
+    [
+     "315 kVA",
+     "10,21",
+     "8,97"
+    ]
+   ],
+   "caption": "TABLA 13. Ik'' estimada en la sala de medidores."
+  },
+  {
+   "t": "p",
+   "text": "Los interruptores del TPUF (ITM de cabecera y ID) tienen un poder de corte de 6 kA, que verifica si la corriente presunta que informe EDENOR en la toma primaria es de 6 kA o menos (transformador de hasta unos 200 kVA con acometida larga o menor). Si EDENOR informa un valor mayor, hay que usar en el TPUF interruptores de mayor poder de corte (por ejemplo, ABB S200M de 10 kA), con un límite de 10 kA en el origen para que valga la Sección 770."
+  },
+  {
+   "t": "p",
+   "text": "Diferenciales. Según 770.15.2.2.5, los diferenciales deben tener una capacidad de ruptura igual o mayor a la corriente de falla a tierra presunta y soportar sin daños las corrientes de cortocircuito. Se los protege con los interruptores termomagnéticos instalados aguas abajo en el mismo tablero (770.15.2.2.5), de poder de corte 6 kA, y con corriente asignada de 40 A mayor o igual que la de la térmica aguas arriba."
+  },
+  {
+   "t": "p",
+   "text": "Protección de los cables contra la energía pasante. Además del poder de corte, la 770.15.2.2.3 pide que el cable soporte la energía que deja pasar la térmica hasta que abre el circuito:"
+  },
+  {
+   "t": "formula",
+   "text": "k² · S² ≥ I² · t"
+  },
+  {
+   "t": "p",
+   "text": "con k = 115 (cobre con aislación de PVC, Tabla 770.15.II) y S la sección del cable en mm². Para I²t se toman los valores máximos normalizados para interruptores EN 60898 de clase de limitación 3 y poder de corte 6 kA, curva C (Tablas 770-B.VIII, hasta 16 A, y 770-B.IX, de 16 a 32 A):"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Circuito",
+    "Sección (mm²)",
+    "ITM (In, curva)",
+    "k² · S² (A²s)",
+    "I²t máximo de la térmica (A²s)",
+    "Verifica"
+   ],
+   "rows": [
+    [
+     "IUG",
+     "1,5",
+     "10 A, C",
+     "29.756",
+     "42.000",
+     "Con el dato real (ver abajo)"
+    ],
+    [
+     "TUG y TUE",
+     "2,5",
+     "16 A, C",
+     "82.656",
+     "42.000",
+     "Sí"
+    ],
+    [
+     "Alimentador de 3 ambientes",
+     "4",
+     "25 A, C",
+     "211.600",
+     "55.000",
+     "Sí"
+    ],
+    [
+     "Alimentador de 3 ambientes",
+     "6",
+     "25 A, C",
+     "476.100",
+     "55.000",
+     "Sí"
+    ],
+    [
+     "Alimentador de 3 ambientes",
+     "10",
+     "25 A, C",
+     "1.322.500",
+     "55.000",
+     "Sí"
+    ],
+    [
+     "ACU y alimentador de 4 ambientes",
+     "6",
+     "32 A, C",
+     "476.100",
+     "55.000",
+     "Sí"
+    ]
+   ],
+   "caption": "TABLA 14. Energía pasante: cable e ITM."
+  },
+  {
+   "t": "p",
+   "text": "En el cable de 1,5 mm² el valor máximo de la tabla (42.000 A²s) supera lo que soporta el cable (29.756 A²s), pero ese máximo corresponde a la corriente de cortocircuito de 6 kA. La corriente real en el TSUF es mucho menor (1,37 kA en 3 ambientes y 1,66 kA, fase-neutro, en 4 ambientes), y a esas corrientes la térmica abre en menos de medio ciclo (10 ms), por lo que I²t ≤ Ik''² · 0,01 s: 18.800 A²s en 3 ambientes y 27.600 A²s en 4 ambientes, ambos menores que 29.756 A²s."
+  },
+  {
+   "t": "p",
+   "text": "Corriente de cortocircuito mínima. La 770.15.2.2.4 exige que la corriente de cortocircuito mínima, al final de cada circuito, haga actuar la térmica en forma instantánea. La Tabla 770-B.VII da la longitud máxima de cable para la actuación instantánea de interruptores con curva C (con una corriente de cortocircuito en el tablero de 1.500 A, la menor de la tabla):"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Circuito",
+    "Sección (mm²)",
+    "ITM (In, curva)",
+    "Longitud máxima (m)",
+    "Longitud del proyecto (m)",
+    "Verifica"
+   ],
+   "rows": [
+    [
+     "IUG",
+     "1,5",
+     "10 A, C",
+     "77",
+     "18",
+     "Sí"
+    ],
+    [
+     "TUG",
+     "2,5",
+     "16 A, C",
+     "77",
+     "22",
+     "Sí"
+    ],
+    [
+     "TUE",
+     "2,5",
+     "16 A, C",
+     "77",
+     "25",
+     "Sí"
+    ],
+    [
+     "ACU",
+     "6",
+     "32 A, C",
+     "81",
+     "8",
+     "Sí"
+    ],
+    [
+     "Alimentador de 3 ambientes (4 mm²)",
+     "4",
+     "25 A, C",
+     "73",
+     "29",
+     "Sí"
+    ],
+    [
+     "Alimentador de 4 ambientes (6 mm²)",
+     "6",
+     "32 A, C",
+     "81",
+     "51",
+     "Sí"
+    ]
+   ],
+   "caption": "TABLA 15. Longitud máxima de cable para la actuación instantánea."
+  },
+  {
+   "t": "p",
+   "text": "Las longitudes del proyecto son las máximas de cada circuito o piso (planilla de caída de tensión). El alimentador de 3 ambientes de 6 y 10 mm² tiene la misma térmica de 25 A, por lo que su longitud máxima es mayor y también verifica."
+  },
+  {
+   "t": "h2",
+   "text": "8. Puesta a tierra y protección contra contactos indirectos"
+  },
+  {
+   "t": "p",
+   "text": "Esquema de conexión a tierra. La instalación se alimenta desde la red pública de baja tensión, por lo que se adopta el esquema TT, obligatorio según la AEA 90364-7-770 (770.14.3.2). En el esquema TT la única medida aceptada para la protección contra los contactos indirectos por corte automático de la alimentación es el interruptor diferencial; no se aceptan los interruptores termomagnéticos para este fin. Por eso todos los circuitos terminales están protegidos por diferenciales de 30 mA de actuación instantánea (770.14.2.3), también como protección complementaria contra los contactos directos."
+  },
+  {
+   "t": "p",
+   "text": "Verificación de la protección. La norma da por cumplida la protección contra los contactos indirectos cuando la corriente diferencial asignada es de 30 mA o menos y la resistencia de la puesta a tierra de protección (RA) no es mayor que 40 Ω, porque la tensión de contacto queda por debajo del límite de 24 V (770.14.3.2 a). La tensión de contacto máxima es:"
+  },
+  {
+   "t": "formula",
+   "text": "UC = RA · IΔn = 40 Ω · 0,030 A = 1,2 V < 24 V"
+  },
+  {
+   "t": "p",
+   "text": "La resistencia máxima que admitiría ese límite de tensión es 24 V / 0,030 A = 800 Ω, de modo que el valor normativo de 40 Ω deja un margen amplio. El mismo valor de 40 Ω se mantiene en la Sección 771 (771.3 y Tabla 771.3.I). Todas las masas (carcasas de motores y de tableros, cañerías metálicas) se conectan al conductor de protección (PE), que cierra la falla a tierra y permite que el diferencial detecte la corriente residual y desconecte en 30 ms."
+  },
+  {
+   "t": "p",
+   "text": "Toma de tierra. La toma de tierra de protección es una jabalina de acero-cobre de 3 m y 5/8\" (12,7 mm) con cámara de inspección, en la sala de medidores. Con una resistividad del terreno de 30 Ω·m (suelo arcilloso, valor supuesto) su resistencia es:"
+  },
+  {
+   "t": "formula",
+   "text": "RA = ρ / (2π · L) · (ln(8 · L / d) − 1) = 30 / (2π · 3) · (ln(8 · 3 / 0,0127) − 1) ≈ 10 Ω"
+  },
+  {
+   "t": "p",
+   "text": "que es menor que 40 Ω. Ese valor se alcanzaría con una resistividad de hasta unos 115 Ω·m. La resistencia real se mide con telurímetro al habilitar la instalación; si supera 40 Ω se agregan electrodos en paralelo."
+  },
+  {
+   "t": "p",
+   "text": "Cable de puesta a tierra y conductores de protección. Se dimensionan con la Tabla 770.14.I (para línea de sección S: S ≤ 16 mm², PE = S; 16 mm² < S ≤ 35 mm², PE = 16 mm²; S > 35 mm², PE = S/2) y con el mínimo de 2,5 mm² de la Tabla 770.11.I. El cable de puesta a tierra, que une la toma de tierra con la barra principal de tierra, no debe ser menor que 4 mm² y se tiende en forma independiente del PE (770.14.4.4)."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Circuito o alimentador",
+    "Cables de línea (mm²)",
+    "PE mínimo (mm²)",
+    "PE adoptado (mm²)",
+    "Verifica"
+   ],
+   "rows": [
+    [
+     "IUG (UF)",
+     "1,5",
+     "2,5",
+     "2,5",
+     "Sí"
+    ],
+    [
+     "TUG y TUE (UF)",
+     "2,5",
+     "2,5",
+     "2,5",
+     "Sí"
+    ],
+    [
+     "ACU (UF de 4 ambientes)",
+     "6",
+     "6",
+     "6",
+     "Sí"
+    ],
+    [
+     "Alimentador de 3 ambientes",
+     "4, 6 y 10",
+     "4, 6 y 10",
+     "4, 6 y 10",
+     "Sí"
+    ],
+    [
+     "Alimentador de 4 ambientes",
+     "6",
+     "6",
+     "6",
+     "Sí"
+    ],
+    [
+     "Alimentador del TPSG",
+     "16",
+     "16",
+     "16",
+     "Sí"
+    ],
+    [
+     "Ascensores (TPSG) Bomba de agua y banco de",
+     "10",
+     "10",
+     "10",
+     "Sí"
+    ],
+    [
+     "capacitores (TPSG)",
+     "2,5",
+     "2,5",
+     "2,5",
+     "Sí"
+    ],
+    [
+     "Cable de puesta a tierra de la sala de medidores (línea de 120 mm²)",
+     "120",
+     "60",
+     "70",
+     "Sí"
+    ]
+   ],
+   "caption": "TABLA 16. Conductores de protección."
+  },
+  {
+   "t": "h2",
+   "text": "9. Armónicas"
+  },
+  {
+   "t": "p",
+   "text": "La AEA 90364 Parte 3 (330.1.1 d) identifica como fuentes de corrientes armónicas a los equipos de electrónica de potencia (rectificadores, variadores de velocidad), a las lámparas de descarga y a los equipos electrónicos y electrodomésticos, y clasifica a las redes de baja tensión de uso residencial en el nivel normal de armónicas (321.10.1.1, AM-1-2, con los límites de IEC 61000-2-2). La Sección 770 no establece requisitos específicos sobre armónicas. Según la 771.16.2.4 el contenido armónico lo declaran los fabricantes, y como en esta etapa no se dispone de esos datos no se calculó la distorsión (THD). Se verificó la sensibilidad del proyecto en los siguientes puntos:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Neutro de la UF de 4 ambientes. El neutro tiene la misma sección que las fases (4x6 mm²), como pide la 771.16.2.4, y las térmicas de cabecera son tetrapolares con los cuatro polos protegidos (771.20.5.2).",
+    "Alimentador de la UF de 4 ambientes. Con un contenido de tercera armónica de entre 15 % y 33 % en la corriente de línea, la Tabla 771.16.XIII reduce la corriente admisible con un factor de 0,86: 32 A · 0,86 = 27,5 A. Esa corriente es mayor que la de proyecto (27,27 A), pero menor que la corriente asignada de la térmica (32 A), por lo que en ese caso no se cumple Ib ≤ In ≤ Iz. Si los equipos conectados llegaran a tener ese contenido armónico, habría que subir la sección a 10 mm² (corriente admisible 44 A · 0,86 = 37,8 A, mayor que los 32 A de la térmica). Con un contenido de tercera armónica de hasta 15 % el factor es 1,00 y el alimentador de 6 mm² verifica. El dato lo deben declarar los fabricantes de los equipos.",
+    "Tipo de diferencial. Los equipos con electrónica de potencia (aires acondicionados y heladeras inverter, lavarropas, cargadores, iluminación LED, cocina de inducción) pueden tener fugas a tierra que no son alternas sinusoidales sino corrientes continuas pulsantes. El diferencial tipo AC solo detecta fugas alternas sinusoidales y no detecta las pulsantes, de modo que una fuga a tierra de un equipo así puede no hacerlo disparar. Si además la fuga tiene una componente continua lisa (por ejemplo, la de un variador trifásico con puente rectificador), esa corriente magnetiza el núcleo del toroide del diferencial y lo desensibiliza (\"cegamiento\"): el diferencial deja de detectar también las fugas alternas y pulsantes, aun siendo de tipo A, que solo tolera hasta unos 6 mA de continua lisa. Por eso se adoptan diferenciales de 30 mA de tipo A (ABB F202 A y F204 A) en todas las unidades funcionales y en servicios generales. Si los motores de los ascensores o de la bomba llevan variador de velocidad trifásico, el diferencial de esa rama debe ser de tipo B (ABB F204B), que detecta corriente continua lisa, y si hay variadores monofásicos puede usarse el tipo F, que además resiste frecuencias mixtas hasta 1 kHz.",
+    "Banco de capacitores. Si los motores llevan variador, las armónicas pueden entrar en resonancia con los capacitores (Parte 3, 330.1.1 d1) y el banco se proyectaría con reactancias antiarmónicas. El factor 1,35 · Ic adoptado en el Anexo V cubre una parte de la sobrecorriente armónica."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "10. Protección contra sobretensiones"
+  },
+  {
+   "t": "p",
+   "text": "La AEA 90364-7-770 (770.15.4) pide analizar si corresponde proteger la instalación contra sobretensiones transitorias, debidas sobre todo a descargas atmosféricas, con un sistema externo (pararrayos) o con un sistema interno: equipotencialidad de las masas y dispositivos de protección contra sobretensiones (DPS). La Tabla 770.15.III establece cuándo los DPS son obligatorios:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Si el inmueble tiene pararrayos, son obligatorios.",
+    "Si el inmueble se alimenta en baja tensión por una red totalmente subterránea y no tiene pararrayos, no son obligatorios, cualquiera sea el nivel ceráunico de la zona.",
+    "Si la red es total o parcialmente aérea, son obligatorios cuando el nivel ceráunico supera los 25 días de tormenta por año."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "El edificio se alimenta por una red subterránea de EDENOR, por lo que los DPS no son obligatorios, salvo que el edificio cuente con pararrayos. En esta etapa no se dimensionaron ni se incorporaron a los tableros. Queda por evaluar más adelante si el edificio lleva pararrayos, y si un análisis de riesgo (AEA 92305-2) justifica instalarlos aun sin obligación, por el costo y la indisponibilidad de los equipos sensibles (ascensores, banco automático de capacitores y equipos electrónicos de las unidades). Si se decidiera instalarlos, los DPS irían en el TPSG, en la sala de medidores, por ser el primer tablero propio aguas abajo del medidor (origen de la instalación) y el que alimenta a los equipos más sensibles (ascensores, banco de capacitores e iluminación y tomas comunes). Serían de tipo 2, con la protección de respaldo que indique el fabricante y conectados con cables lo más cortos posible a la barra de puesta a tierra; si el edificio tuviera pararrayos, pasarían a ser de tipo 1 o 1+2 en el mismo punto. En los TSUF no se justifican con red subterránea y sin pararrayos. Las sobretensiones permanentes, por ejemplo las debidas a la interrupción del conductor neutro de la red (que puede llevar a las cargas monofásicas a 380 V en lugar de 220 V), y las subtensiones figuran entre las protecciones altamente recomendables (770.13.1 b), y su adopción queda a criterio del proyectista (770.15.5). En esta etapa no se incorporan a los tableros; queda por evaluar más adelante un relé de monitoreo de tensión que abra el circuito ante sobretensión o subtensión."
+  },
+  {
+   "t": "h1",
+   "text": "Anexo IV: Planilla de Cargas Servicios Generales"
+  },
+  {
+   "t": "p",
+   "text": "El Tablero Principal de Servicios Generales (TPSG) se alimenta con un medidor trifásico propio, desde la toma de energía de servicios generales (3x100 A), con un cable de 4x16 mm² más PE de 16 mm², instalado en bandeja perforada. La protección general es una térmica tetrapolar de 63 A curva C de 6 kA (ABB SH204 C63). De la barra principal salen seis ramas, cada una con su interruptor diferencial de 30 mA: uno por ascensor (4x40 A), uno para la bomba de agua y el banco de capacitores (4x40 A) y uno de 2x63 A por cada fase (R, S y T) para la iluminación y los tomacorrientes comunes. Los interruptores termomagnéticos de los circuitos son ABB de las series SH202 (bipolares) y SH203 (tripolares) de 6 kA. Los interruptores diferenciales son ABB de tipo A: F202 A-63/0.03 (2x63 A) y F204 A-40/0.03 (4x40 A)."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Circuito",
+    "Descripción",
+    "Fases",
+    "ID",
+    "ITM (polos x In, curva)",
+    "Cable (mm²)",
+    "Bocas",
+    "Potencia (W)",
+    "Ib (A)"
+   ],
+   "rows": [
+    [
+     "C1",
+     "Alimentación ascensor I",
+     "R-S-T",
+     "ID-1 4x40",
+     "3x32 D",
+     "10",
+     "1",
+     "5.150",
+     "9,78"
+    ],
+    [
+     "C2",
+     "Alimentación ascensor II",
+     "R-S-T",
+     "ID-2 4x40",
+     "3x32 D",
+     "10",
+     "1",
+     "5.150",
+     "9,78"
+    ],
+    [
+     "C3",
+     "Luz de cabina ascensor I",
+     "R",
+     "ID-3 2x63",
+     "2x10 C",
+     "1,5",
+     "1",
+     "82,5",
+     "0,38"
+    ],
+    [
+     "C4",
+     "Luz de cabina ascensor II",
+     "R",
+     "ID-3 2x63",
+     "2x10 C",
+     "1,5",
+     "1",
+     "82,5",
+     "0,38"
+    ],
+    [
+     "C5",
+     "Iluminación hall de entrada",
+     "R",
+     "ID-3 2x63",
+     "2x10 C",
+     "1,5",
+     "5",
+     "412,5",
+     "1,88"
+    ],
+    [
+     "C6",
+     "Alimentación balizamiento",
+     "R",
+     "ID-3 2x63",
+     "2x10 C",
+     "1,5",
+     "1",
+     "82,5",
+     "0,38"
+    ],
+    [
+     "C7",
+     "Iluminación incinerador, azotea y sala de máquinas",
+     "S",
+     "ID-4 2x63",
+     "2x10 C",
+     "1,5",
+     "15",
+     "1.237,5",
+     "5,63"
+    ],
+    [
+     "C8",
+     "Iluminación escalera (PB al 11)",
+     "S",
+     "ID-4 2x63",
+     "2x10 C",
+     "1,5",
+     "12",
+     "990",
+     "4,50"
+    ],
+    [
+     "C9",
+     "Tomacorriente (TUG) portero eléctrico",
+     "S",
+     "ID-4 2x63",
+     "2x10 C",
+     "2,5",
+     "1",
+     "2.200",
+     "10,00"
+    ],
+    [
+     "C10",
+     "Iluminación farolas exteriores",
+     "S",
+     "ID-4 2x63",
+     "2x16 C",
+     "2,5",
+     "3",
+     "247,5",
+     "1,13"
+    ],
+    [
+     "C11",
+     "Iluminación palieres (PB al 11)",
+     "T",
+     "ID-5 2x63",
+     "2x10 C",
+     "1,5",
+     "12",
+     "990",
+     "4,50"
+    ],
+    [
+     "C12",
+     "Tomacorriente (TUG) video cable",
+     "T",
+     "ID-5 2x63",
+     "2x10 C",
+     "2,5",
+     "1",
+     "2.200",
+     "10,00"
+    ],
+    [
+     "C13",
+     "Tomacorriente (TUE) iluminación de emergencia",
+     "T",
+     "ID-5 2x63",
+     "2x16 C",
+     "2,5",
+     "1",
+     "2.750",
+     "12,50"
+    ],
+    [
+     "C14",
+     "Tomacorrientes (TUE) exteriores",
+     "T",
+     "ID-5 2x63",
+     "2x16 C",
+     "2,5",
+     "3",
+     "2.750",
+     "12,50"
+    ],
+    [
+     "C15",
+     "Alimentación bomba de agua",
+     "R-S-T",
+     "ID-6 4x40",
+     "3x16 C",
+     "2,5",
+     "1",
+     "4.000",
+     "7,60"
+    ],
+    [
+     "C16",
+     "Banco de capacitores",
+     "R-S-T",
+     "ID-6 4x40",
+     "3x16 C",
+     "2,5",
+     "1",
+     "7,5 kVAr",
+     "11,40"
+    ]
+   ],
+   "caption": "TABLA 17. Planilla de cargas de servicios generales."
+  },
+  {
+   "t": "p",
+   "text": "Ib: corriente de proyecto del circuito, con 220 V en los monofásicos y 380 V en los trifásicos. En los motores (ascensores y bomba) se calcula con un cos φ estimado de 0,8:"
+  },
+  {
+   "t": "formula",
+   "text": "Ib = P / (√3 · 380 V · 0,8)"
+  },
+  {
+   "t": "p",
+   "text": "El banco de capacitores es potencia reactiva: no suma potencia activa a la planilla (Ib = 7500 / (√3 · 380 V))."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Concepto",
+    "R (VA)",
+    "S (VA)",
+    "T (VA)",
+    "Total (VA)"
+   ],
+   "rows": [
+    [
+     "Circuitos monofásicos (C3 a C14)",
+     "660",
+     "4.675",
+     "8.690",
+     "14.025"
+    ],
+    [
+     "Motores trifásicos, por fase (potencia aparente 11.437,5 VA repartida en tres fases)",
+     "3.812,5",
+     "3.812,5",
+     "3.812,5",
+     "11.437,5"
+    ],
+    [
+     "Total por fase",
+     "4.472,5",
+     "8.487,5",
+     "12.502,5",
+     "25.462,5"
+    ],
+    [
+     "Corriente por fase (A)",
+     "20,3",
+     "38,6",
+     "56,8",
+     "-"
+    ]
+   ],
+   "caption": "TABLA 18. Carga por fase de servicios generales."
+  },
+  {
+   "t": "p",
+   "text": "La potencia de los motores se calculó con los mismos criterios del Anexo V: ascensores con factor de simultaneidad 0,5 (5.150 W), bomba de agua al 100 % (4.000 W) y cos φ 0,8, es decir (5.150 + 4.000) W / 0,8 = 11.437,5 VA. Iluminación y tomas al 100 %. El banco de capacitores no suma potencia aparente a la demanda."
+  },
+  {
+   "t": "p",
+   "text": "La fase más cargada, T, lleva 56,8 A, valor menor que los 63 A de la térmica general. El cable de alimentación de 4x16 mm² admite 66 A en bandeja perforada (cable tetrapolar, método E de la guía Prysmian), mayor que los 63 A de la térmica, por lo que queda protegido: 56,8 A ≤ 63 A ≤ 66 A. Con el cable en caño embutido admitiría solo 51 A y no alcanzaría. Las fases quedan desparejas (R: 20,3 A; S: 38,6 A y T: 56,8 A), por lo que se equilibran con la distribución de las UF monofásicas del edificio (ver el punto 5 del Anexo III)."
+  },
+  {
+   "t": "p",
+   "text": "Protección de los motores. La AEA 90364-7-770 (770.13.3) exige para los motores polifásicos un dispositivo de maniobra, un dispositivo que detecte la falta de una fase y una protección dedicada contra sobrecargas, y aclara que los fusibles y los interruptores automáticos no son aplicables a la protección contra la sobrecarga de un motor. Se supone que los motores de los ascensores y de la bomba de agua se proveen con el tablero de maniobra del fabricante, que incluye el contactor o arrancador, la protección térmica del motor y el relé de falta de fase. El TPSG alimenta a cada motor con un interruptor termomagnético tripolar (3x32 A curva D en los ascensores y 3x16 A curva C en la bomba) y un diferencial de 30 mA: el interruptor protege al cable de alimentación contra cortocircuitos y sobrecargas, y la curva D soporta la corriente de arranque de los ascensores; la sobrecarga propia del motor queda a cargo del tablero de maniobra del fabricante."
+  },
+  {
+   "t": "h1",
+   "text": "Anexo V: Cálculo de Banco de Capacitores"
+  },
+  {
+   "t": "h2",
+   "text": "1. Criterio de Compensación"
+  },
+  {
+   "t": "p",
+   "text": "Para evitar recargos por energía reactiva inductiva se adopta como objetivo un factor de potencia cos φ = 0,95 en el medidor de servicios generales, conforme a las exigencias de la empresa distribuidora EDENOR S.A."
+  },
+  {
+   "t": "p",
+   "text": "En un edificio de viviendas multifamiliar las unidades funcionales presentan cargas predominantemente resistivas y electrónicas, con bajo impacto reactivo. Las cargas inductivas del inmueble son los motores de los dos ascensores y de la bomba de agua, que se alimentan desde el Tablero Principal de Servicios Generales (TPSG). Por eso el banco automático de capacitores se proyecta asociado exclusivamente al TPSG, que tiene medidor trifásico propio."
+  },
+  {
+   "t": "h2",
+   "text": "2. Relevamiento de Cargas Inductivas a Compensar"
+  },
+  {
+   "t": "p",
+   "text": "Las potencias activas de los motores salen de la Planilla de Cargas de Servicios Generales (Anexo IV). Como no se dispone de la chapa de los motores, se adopta un cos φ estimado de 0,8 para todos."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Carga",
+    "Potencia nominal (W)",
+    "Factor de simultaneidad",
+    "Potencia activa efectiva (W)",
+    "cos φ estimado"
+   ],
+   "rows": [
+    [
+     "Ascensores (2 x 5.150)",
+     "10.300",
+     "0,5",
+     "5.150",
+     "0,8"
+    ],
+    [
+     "Bomba de agua",
+     "4.000",
+     "1",
+     "4.000",
+     "0,8"
+    ],
+    [
+     "Total en servicio normal",
+     "14.300",
+     "-",
+     "9.150",
+     "0,8"
+    ]
+   ],
+   "caption": "TABLA 19. Cargas a compensar."
+  },
+  {
+   "t": "p",
+   "text": "El factor de simultaneidad 0,5 de los ascensores supone que no funcionan a la vez en forma permanente. Para dimensionar el banco se verifica también el caso más desfavorable, con los dos ascensores y la bomba funcionando a la vez (14.300 W)."
+  },
+  {
+   "t": "h2",
+   "text": "3. Cálculo de la Potencia Reactiva"
+  },
+  {
+   "t": "p",
+   "text": "Para elevar el factor de potencia desde el valor inicial sin compensar (cos φ1 = 0,80) hasta el valor objetivo (cos φ2 = 0,95) se calcula la potencia reactiva capacitiva necesaria con la expresión:"
+  },
+  {
+   "t": "formula",
+   "text": "Qc = P · (tan φ1 − tan φ2)  [VAr]"
+  },
+  {
+   "t": "p",
+   "text": "donde P es la potencia activa a compensar en W. Se tiene: tan φ1 = tan(arccos 0,80) = 0,75 y tan φ2 = tan(arccos 0,95) = 0,3287. Por lo tanto tan φ1 − tan φ2 = 0,4213."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Caso",
+    "P (W)",
+    "Qc (VAr)"
+   ],
+   "rows": [
+    [
+     "Servicio normal (con simultaneidad 0,5 en ascensores)",
+     "9.150",
+     "3.860"
+    ],
+    [
+     "Ascensores y bomba funcionando a la vez",
+     "14.300",
+     "6.020"
+    ]
+   ],
+   "caption": "TABLA 20. Potencia reactiva necesaria."
+  },
+  {
+   "t": "h2",
+   "text": "4. Selección del Banco Automático y Dimensionamiento de Protecciones"
+  },
+  {
+   "t": "p",
+   "text": "Los ascensores y las bombas operan de forma intermitente según la demanda del edificio, por lo que se adopta un banco automático de capacitores trifásico (3 x 380 V, 50 Hz) comandado por un regulador varimétrico, que conecta y desconecta pasos según la carga y evita la sobrecompensación en horas de baja demanda. El banco se dimensiona para el caso más desfavorable."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Potencia comercial adoptada: 7,5 kVAr, dividido en 3 pasos de 2,5 kVAr cada uno.",
+    "Corriente nominal del banco: Ic = Qc / (√3 · 380 V) = 7500 / 658,2 = 11,4 A.",
+    "Corriente de diseño para el cable y la protección: Id = 1,35 · Ic = 15,4 A.",
+    "Conductor de alimentación: 2,5 mm² de cobre (IRAM NM 247-3), más PE. Con 3 conductores cargados admite 18 A (Tabla 770.12.I), mayor que Id.",
+    "Protección termomagnética: interruptor automático tripolar de 16 A, curva C, poder de corte 6 kA (ABB SH203 C16). Verifica Id ≤ In ≤ Iz (15,4 A ≤ 16 A ≤ 18 A).",
+    "Maniobra: contactores específicos para capacitores, con resistencias de preinserción para amortiguar los picos de corriente de conexión."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Verificación del factor de potencia resultante."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Caso",
+    "P (W)",
+    "Pasos conectados",
+    "Qc conectada (VAr)",
+    "cos φ final"
+   ],
+   "rows": [
+    [
+     "Servicio normal",
+     "9.150",
+     "2 de 3",
+     "5.000",
+     "0,98"
+    ],
+    [
+     "Ascensores y bomba a la vez",
+     "14.300",
+     "3 de 3",
+     "7.500",
+     "0,98"
+    ]
+   ],
+   "caption": "TABLA 21. Factor de potencia con el banco."
+  },
+  {
+   "t": "p",
+   "text": "El factor 1,35 · Ic del banco no figura en la 770 ni en la 771. Es un criterio habitual de fabricantes (IEC 60831-1 admite una sobrecorriente permanente de 1,3 · Ic y una tolerancia de capacidad)."
+  }
+ ]
+}
