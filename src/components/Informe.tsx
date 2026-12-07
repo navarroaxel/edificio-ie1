@@ -29,7 +29,7 @@ function Table({ b }: { b: Extract<Block, { t: "table" }> }) {
           </thead>
           <tbody>
             {b.rows.map((r, i) => (
-              <tr key={i} className="border-b even:bg-black/5">
+              <tr key={i} className="border-b even:bg-current/[0.06]">
                 {r.map((c, k) => <td key={k} className={"px-2 py-1 align-top " + (k > 0 && isNumeric(c) ? "tabular-nums" : "")}>{rich(c)}</td>)}
               </tr>
             ))}
@@ -46,7 +46,7 @@ function BlockView({ b }: { b: Block }) {
     case "h2": return <h3 id={slug(b.text)} className="mt-6 scroll-mt-4 text-lg font-semibold">{b.text}</h3>;
     case "h3": return <h4 className="mt-4 font-semibold">{b.text}</h4>;
     case "p": return <p className="mt-3 text-sm leading-relaxed">{rich(b.text)}</p>;
-    case "formula": return <p className="my-3 overflow-x-auto rounded bg-black/5 px-3 py-2 text-center font-mono text-sm">{rich(b.text)}</p>;
+    case "formula": return <p className="my-3 overflow-x-auto rounded bg-current/[0.06] px-3 py-2 text-center font-mono text-sm">{rich(b.text)}</p>;
     case "ul": return <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed">{b.items.map((it, i) => <li key={i}>{rich(it)}</li>)}</ul>;
     case "table": return <Table b={b} />;
     case "img": return (
