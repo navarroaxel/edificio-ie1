@@ -53,6 +53,18 @@ export default function Home() {
       </ul>
       <p className="mt-3 text-sm"><Link className="underline" href="/informe">Informe completo</Link> — memoria técnica del proyecto con sus anexos</p>
 
+      <h2 className="mt-8 text-lg font-semibold">Cómo empezar a dimensionar</h2>
+      <p className="mt-2 text-sm opacity-75">El orden en que se hizo el proyecto: cada paso usa el resultado del anterior.</p>
+      <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm">
+        <li><strong>Relevar el plano de planta.</strong> Medí los m² de cada ambiente y de cada unidad funcional. Con la superficie y el tipo de carga (cocina eléctrica o no) se define el grado de electrificación de cada tipo de UF.</li>
+        <li><strong>Ubicar las bocas y armar los circuitos.</strong> Ubicá las bocas de iluminación (IUG) y los tomacorrientes (TUG/TUE) de cada ambiente según los mínimos de la norma, trazá las cañerías y agrupá en circuitos. Medí el largo del circuito más largo de cada tipo: lo vas a necesitar para la caída de tensión.</li>
+        <li><strong>Calcular la DPMS.</strong> Sumá la potencia de cada circuito, aplicá el coeficiente de simultaneidad del grado de electrificación y sacá la corriente de proyecto. Ese valor decide si la UF es monofásica o trifásica (ver <Link className="underline" href="/informe#anexo-ii-analisis-de-demanda-de-potencia-maxima-simultanea">Anexo II</Link>).</li>
+        <li><strong>Dimensionar el alimentador.</strong> Desde el medidor hasta el tablero de la UF, para cada piso: la sección tiene que soportar la corriente de proyecto según la guía del fabricante (columna de 2 o de 3 conductores cargados, según sea mono o trifásico, y según el método de instalación: caño embutido o bandeja) y cumplir la caída de tensión total, que es la del alimentador más la del circuito más largo (IUG menor que 3 %, tomas menor que 5 %). Se verifica piso por piso porque el cable crece con la altura (<Link className="underline" href="/caida-de-tension">caída de tensión</Link>, <Link className="underline" href="/conductores">ficha del conductor</Link> y <Link className="underline" href="/informe#anexo-iii-detalle-de-alimentadores-y-verificacion-de-caida-de-tension">Anexo III</Link>).</li>
+        <li><strong>Elegir las protecciones.</strong> Termomagnética coordinada con el cable (Ib ≤ In ≤ Iz), diferencial de 30 mA, poder de corte frente a la corriente de cortocircuito y puesta a tierra. Después se dibuja el unifilar de cada tablero.</li>
+        <li><strong>Diseñar los servicios generales.</strong> Con las cargas comunes (ascensores, bomba, iluminación) armá la planilla de cargas y el tablero principal (<Link className="underline" href="/servicios-generales">servicios generales</Link>), y calculá el banco de capacitores si hace falta corregir el factor de potencia.</li>
+        <li><strong>Cerrar el edificio completo.</strong> Sumá todas las UF con el coeficiente de simultaneidad del conjunto, repartí las cargas entre fases y dimensioná los bancos de medidores, las montantes y la acometida (<Link className="underline" href="/montantes">montantes</Link>).</li>
+      </ol>
+
       <h2 className="mt-8 text-lg font-semibold">Descripción de la instalación</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
         <li>Edificio residencial de {BUILDING.floors} pisos y {BUILDING.floors * 4} unidades funcionales: por piso, dos deptos de 3 ambientes (monofásicos, grado de electrificación mínimo) y dos de 4 ambientes (trifásicos, totalmente eléctricos, grado superior), más servicios generales (ascensores, bombeo, iluminación común).</li>
