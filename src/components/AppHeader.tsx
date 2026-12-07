@@ -39,7 +39,7 @@ export function AppHeader() {
     <header className="no-print">
       <div className="app-header">
         <div>
-          <span className="eyebrow">Instalación eléctrica I - Ing. en Energía Eléctrica - UTN FRBA</span>
+          <span className="eyebrow"><span>Instalación eléctrica I</span> · <span>Ing. en Energía Eléctrica</span> · <span>UTN FRBA</span></span>
           <p className="app-title">Proyecto Instalación Eléctrica en Edificio Residencial <span className="stage-label" aria-label={`Sección: ${current.title}`}>› {current.title}</span></p>
         </div>
         <GitHubLink />

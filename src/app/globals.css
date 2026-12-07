@@ -91,6 +91,7 @@ body {
 .github-link { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border: 1px solid var(--ul-card-border); border-radius: 6px; background: var(--tab-bar); color: var(--tab-text); font-size: 12px; font-weight: 500; text-decoration: none; }
 .github-link:hover { background: var(--tab-hover); }
 .github-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow > span { white-space: nowrap; }
 .eyebrow { font-size: 10px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
 .app-title { font-size: 25px; letter-spacing: -.065rem; font-weight: 620; margin: 5px 0 0; }
 .stage-label { display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-left: 10px; vertical-align: middle; }
