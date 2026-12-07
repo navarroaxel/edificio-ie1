@@ -91,6 +91,20 @@ body {
 .github-link { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border: 1px solid var(--ul-card-border); border-radius: 6px; background: var(--tab-bar); color: var(--tab-text); font-size: 12px; font-weight: 500; text-decoration: none; }
 .github-link:hover { background: var(--tab-hover); }
 .github-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.menu-toggle { display: none; align-items: center; justify-content: center; padding: 8px; border: 1px solid var(--ul-card-border); border-radius: 6px; background: var(--tab-bar); color: var(--tab-text); cursor: pointer; }
+.menu-toggle:hover { background: var(--tab-hover); }
+.menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mobile-menu { display: flex; flex-direction: column; gap: 2px; margin: 0 0 16px; padding: 6px; border-radius: 7px; background: var(--tab-bar); }
+.mobile-menu a { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 4px; font-size: 13px; color: var(--tab-text); text-decoration: none; }
+.mobile-menu a:hover:not([aria-current=page]) { background: var(--tab-hover); }
+.mobile-menu a[aria-current=page] { background: var(--tab-on); color: var(--tab-on-text); box-shadow: 0 1px 5px #35413912; }
+.mobile-menu a span { font-size: 9px; color: var(--tab-tag); text-transform: uppercase; letter-spacing: .04em; }
+.mobile-menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (min-width: 641px) { .mobile-menu { display: none; } }
+.mobile-group { display: flex; flex-direction: column; gap: 2px; }
+.mobile-group-label { padding: 12px 14px 4px; font-size: 10px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.mobile-group a { padding-left: 26px; }
 .eyebrow > span { white-space: nowrap; }
 .eyebrow { font-size: 10px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
 .app-title { font-size: 25px; letter-spacing: -.065rem; font-weight: 620; margin: 5px 0 0; }
@@ -110,7 +124,6 @@ body {
   .github-label { display: none; }
   .github-link { padding: 8px; }
   .stage-label { display: block; margin: 4px 0 0; }
-  .workspace-switcher { flex-wrap: wrap; width: 100%; overflow-x: visible; }
-  .workspace-switcher > :is(a, button) { flex: 1 1 auto; text-align: center; padding: 10px 12px; font-size: 12px; }
-  .workspace-switcher > :is(a, button) span { display: block; margin: 2px 0 0; }
+  nav.desktop-nav { display: none; }
+  .menu-toggle { display: inline-flex; }
 }
