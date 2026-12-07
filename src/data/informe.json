@@ -2497,15 +2497,15 @@
   },
   {
    "t": "p",
-   "text": "Toma de tierra. La toma de tierra de protección es una jabalina de acero-cobre de 3 m y 5/8\" (12,7 mm) con cámara de inspección, en la sala de medidores. Con una resistividad del terreno de 30 Ω·m (suelo arcilloso, valor supuesto) su resistencia es:"
+   "text": "Toma de tierra. La toma de tierra de protección es una jabalina de acero-cobre de 3 m y 5/8\" (14,6 mm de diámetro exterior, Tabla 770.3.I) con cámara de inspección, en la sala de medidores. Con una resistividad del terreno de 30 Ω·m (suelo arcilloso, valor supuesto) su resistencia es:"
   },
   {
    "t": "formula",
-   "text": "RA = ρ / (2π · L) · (ln(8 · L / d) − 1) = 30 / (2π · 3) · (ln(8 · 3 / 0,0127) − 1) ≈ 10 Ω"
+   "text": "RA = ρ / (2π · L) · (ln(8 · L / d) − 1) = 30 / (2π · 3) · (ln(8 · 3 / 0,0146) − 1) ≈ 10 Ω"
   },
   {
    "t": "p",
-   "text": "que es menor que 40 Ω. Ese valor se alcanzaría con una resistividad de hasta unos 115 Ω·m. La resistencia real se mide con telurímetro al habilitar la instalación; si supera 40 Ω se agregan electrodos en paralelo."
+   "text": "que es menor que 40 Ω. Ese valor se alcanzaría con una resistividad de hasta unos 118 Ω·m. La resistencia real se mide con telurímetro al habilitar la instalación; si supera 40 Ω se agregan electrodos en paralelo."
   },
   {
    "t": "p",
