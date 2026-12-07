@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 const VIEWS = [
   { href: "/", title: "Resumen", label: "Resumen" },
+  { href: "/informe", title: "Informe", label: "Informe" },
   { href: "/uf-3amb", title: "UF 3 ambientes", label: "UF 3 amb.", tag: "GDE mín." },
   { href: "/uf-4amb", title: "UF 4 ambientes", label: "UF 4 amb.", tag: "GDE sup." },
   { href: "/servicios-generales", title: "Servicios generales", label: "Servicios generales" },
@@ -12,7 +13,6 @@ const VIEWS = [
   { href: "/caida-de-tension", title: "Caída de tensión", label: "Caída de tensión" },
   { href: "/conductores", title: "Ficha del conductor", label: "Conductores" },
   { href: "/decisiones", title: "Decisiones de diseño", label: "Decisiones" },
-  { href: "/informe", title: "Informe", label: "Informe" },
 ] as const;
 
 /** Encabezado y barra de pestañas, como el de Tapalque: etiqueta chica arriba, título con la sección actual y la botonera. */
