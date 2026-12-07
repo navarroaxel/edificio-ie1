@@ -16,7 +16,7 @@ export default function Page() {
         </p>
         {/* <img> y no next/image: es un SVG estático y en el export estático hay que anteponer el basePath a mano. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={PLANO} alt="Plano del tablero principal de servicios generales (TPSG): montaje interior con rieles, canaletas, aparatos y barras" className="mx-auto h-auto w-full max-w-[460px] rounded border bg-white" width={445} height={1100} />
+        <img src={PLANO} alt="Plano del tablero principal de servicios generales (TPSG): montaje interior con rieles, canaletas, aparatos y barras" className="mx-auto h-auto w-full max-w-[460px] rounded border" width={445} height={1100} />
       </section>
     </BoardPage>
   );
