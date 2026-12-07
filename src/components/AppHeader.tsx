@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GitHubLink } from "./GitHubLink";
@@ -38,9 +38,16 @@ export function AppHeader() {
   const subView = UNIFILARES.views.find(v => matches(v, path));
   const current = subView ?? TABS.filter((t): t is View => !isGroup(t)).find(v => matches(v, path)) ?? TABS[0] as View;
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      // Si el foco está dentro del panel, se devuelve al botón antes de desmontarlo.
+      if (menuRef.current?.contains(document.activeElement)) toggleRef.current?.focus();
+      setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -54,7 +61,7 @@ export function AppHeader() {
         </div>
         <div className="header-actions">
           <GitHubLink />
-          <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="menu-movil" aria-label={open ? "Cerrar menú" : "Abrir menú"} onClick={() => setOpen(o => !o)}>
+          <button ref={toggleRef} type="button" className="menu-toggle" aria-expanded={open} aria-controls="menu-movil" aria-label={open ? "Cerrar menú" : "Abrir menú"} onClick={() => setOpen(o => !o)}>
             <svg aria-hidden viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
               {open ? <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /> : <path d="M2 4h12M2 8h12M2 12h12" />}
             </svg>
@@ -62,7 +69,7 @@ export function AppHeader() {
         </div>
       </div>
       {open && (
-        <nav id="menu-movil" className="mobile-menu" aria-label="Secciones">
+        <nav ref={menuRef} id="menu-movil" className="mobile-menu" aria-label="Secciones">
           {TABS.map(t => isGroup(t)
             ? (
               <div key={t.label} className="mobile-group">
