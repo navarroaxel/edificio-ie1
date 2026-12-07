@@ -38,7 +38,7 @@ export function AppHeader() {
     <header className="no-print">
       <div className="app-header">
         <div>
-          <span className="eyebrow">Instalación eléctrica</span>
+          <span className="eyebrow">Instalación eléctrica I - Ing. Eléctrica - UTN FRBA</span>
           <p className="app-title">Edificio <span className="stage-label">{current.title}</span></p>
         </div>
       </div>
