@@ -6,22 +6,6 @@
  ],
  "blocks": [
   {
-   "t": "table",
-   "header": [
-    "Revisión",
-    "Fecha",
-    "Observaciones / correcciones"
-   ],
-   "rows": [
-    [
-     "00",
-     "30/11/2026",
-     "Emisión inicial"
-    ]
-   ],
-   "caption": "Registro de modificaciones"
-  },
-  {
    "t": "h1",
    "text": "1. OBJETIVOS"
   },
