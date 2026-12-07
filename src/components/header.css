@@ -1,0 +1,53 @@
+/* Encabezado y botonera, como los de Tapalque. Puntos de corte: 760 px (menú hamburguesa) y 640 px (encabezado compacto). */
+
+/* Título */
+.app-header { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 25px 0 20px; }
+.eyebrow { font-size: 10px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+.eyebrow > span { white-space: nowrap; }
+.app-title { font-size: 25px; letter-spacing: -.065rem; font-weight: 620; margin: 5px 0 0; }
+.stage-label { display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-left: 10px; vertical-align: middle; }
+
+/* Botones de la esquina: GitHub y menú */
+.header-actions { display: flex; align-items: center; gap: 8px; }
+:is(.github-link, .menu-toggle) { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid var(--ul-card-border); border-radius: 6px; background: var(--tab-bar); color: var(--tab-text); }
+:is(.github-link, .menu-toggle):hover { background: var(--tab-hover); }
+:is(.github-link, .menu-toggle):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.github-link { gap: 6px; padding: 6px 11px; font-size: 12px; font-weight: 500; text-decoration: none; }
+.menu-toggle { display: none; padding: 8px; cursor: pointer; }
+
+/* Botonera de escritorio y su barra secundaria */
+.workspace-switcher { display: flex; gap: 4px; margin: 0 0 16px; padding: 4px; border-radius: 7px; background: var(--tab-bar); width: fit-content; max-width: 100%; overflow-x: auto; }
+.workspace-switcher > :is(a, button) { flex-shrink: 0; white-space: nowrap; border: 0; border-radius: 4px; background: transparent; padding: 9px 17px; font: inherit; font-size: 11px; color: var(--tab-text); text-decoration: none; cursor: pointer; }
+.workspace-switcher > :is(a, button):hover:not([aria-pressed=true], [aria-current=page]) { background: var(--tab-hover); }
+.workspace-switcher > :is(a, button)[aria-pressed=true], .workspace-switcher > a[aria-current=page] { background: var(--tab-on); color: var(--tab-on-text); box-shadow: 0 1px 5px #35413912; }
+.workspace-switcher > :is(a, button) span { font-size: 8px; color: var(--tab-tag); margin-left: 8px; text-transform: uppercase; letter-spacing: .04em; }
+.workspace-switcher > :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sub-switcher { margin-top: -8px; background: transparent; border: 1px solid var(--tab-bar); }
+.sub-switcher > a { padding: 6px 13px; font-size: 10.5px; }
+
+/* Menú móvil (solo se muestra por debajo de 760 px) */
+.mobile-menu { display: none; flex-direction: column; gap: 2px; margin: 0 0 16px; padding: 6px; border-radius: 7px; background: var(--tab-bar); }
+.mobile-menu a { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 4px; font-size: 13px; color: var(--tab-text); text-decoration: none; }
+.mobile-menu a:hover:not([aria-current=page]) { background: var(--tab-hover); }
+.mobile-menu a[aria-current=page] { background: var(--tab-on); color: var(--tab-on-text); box-shadow: 0 1px 5px #35413912; }
+.mobile-menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.mobile-menu a span { font-size: 9px; color: var(--tab-tag); text-transform: uppercase; letter-spacing: .04em; }
+.mobile-group { display: flex; flex-direction: column; gap: 2px; }
+.mobile-group-label { padding: 12px 14px 4px; font-size: 10px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.mobile-group a { padding-left: 26px; }
+
+/* Las pestañas de escritorio miden unos 700 px: por debajo de 760 px se pasa al menú hamburguesa. */
+@media (max-width: 760px) {
+  nav.desktop-nav { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .mobile-menu { display: flex; }
+}
+
+/* Encabezado compacto: título más chico, sección en su propia línea y GitHub solo con el ícono. */
+@media (max-width: 640px) {
+  .app-header { padding: 16px 0 12px; }
+  .app-title { font-size: 18px; line-height: 1.2; }
+  .stage-label { display: block; margin: 4px 0 0; }
+  .github-label { display: none; }
+  .github-link { padding: 8px; }
+}

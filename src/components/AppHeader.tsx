@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GitHubLink } from "./GitHubLink";
+import "./header.css";
 
 type View = { href: string; title: string; label: string; tag?: string };
 type Group = { label: string; views: readonly View[] };
