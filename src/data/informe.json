@@ -2,9 +2,7 @@
  "title": "Trabajo Práctico Nº 1",
  "subtitle": "Proyecto Instalación Eléctrica Edificio Residencial",
  "meta": [
-  "Grupo N° 1",
   "Emisión: 30/11/2026",
-  "Rev. 00",
   "Ciclo lectivo: 2026"
  ],
  "blocks": [
@@ -167,12 +165,163 @@
    "text": "Etapa 3 – Disposición de bocas, canalizaciones y cableado: Se proyectó en AutoCAD la ubicación de bocas de iluminación (IUG) y tomacorrientes (TUG/TUE) por ambiente, trazando las cañerías embutidas de acero rígido liviano (RL16 para circuitos internos y RL25 para montantes) y definiendo la cantidad y sección de conductores por tramo según la Tabla 770.10.VII."
   },
   {
-   "t": "img",
-   "src": "/informe/tabla-771-12-ix.png",
-   "alt": "Tabla 771.12.IX - Máxima cantidad de conductores por canalización",
-   "caption": "Tabla 771.12.IX - Máxima cantidad de conductores por canalización (AEA 90364).",
-   "w": 914,
-   "h": 484
+   "t": "table",
+   "caption": "Tabla 771.12.IX - Máxima cantidad de conductores por canalización (AEA 90364). Cantidad de conductores por caño según la sección del conductor (mm²); RL: acero liviano, RS: acero semipesado.",
+   "header": [
+    "Caño según IRAM",
+    "Sección del caño (mm²)",
+    "1,50",
+    "2,50",
+    "4,00",
+    "6,00",
+    "10,00"
+   ],
+   "rows": [
+    [
+     "Diámetro exterior máximo del conductor (mm)",
+     "",
+     "3,50",
+     "4,20",
+     "4,80",
+     "6,30",
+     "7,60"
+    ],
+    [
+     "Sección total del conductor (mm²)",
+     "",
+     "9,62",
+     "13,85",
+     "18,10",
+     "31,17",
+     "45,36"
+    ],
+    [
+     "RS 16",
+     "132",
+     "4+PE",
+     "2+PE",
+     "-",
+     "-",
+     "-"
+    ],
+    [
+     "RL 16",
+     "154",
+     "5+PE",
+     "3+PE",
+     "2+PE",
+     "-",
+     "-"
+    ],
+    [
+     "RS 19",
+     "177",
+     "6+PE",
+     "4+PE",
+     "3+PE",
+     "-",
+     "-"
+    ],
+    [
+     "RL 19",
+     "227",
+     "7+PE",
+     "5+PE",
+     "4+PE",
+     "2+PE",
+     "-"
+    ],
+    [
+     "RS 22",
+     "255",
+     "9+PE",
+     "6+PE",
+     "4+PE",
+     "2+PE",
+     "-"
+    ],
+    [
+     "RL 22",
+     "314",
+     "11+PE",
+     "7+PE",
+     "5+PE",
+     "3+PE",
+     "2+PE"
+    ],
+    [
+     "RS 25",
+     "346",
+     "13+PE",
+     "9+PE",
+     "6+PE",
+     "3+PE",
+     "2+PE"
+    ],
+    [
+     "RL 25",
+     "416",
+     "",
+     "10+PE",
+     "7+PE",
+     "4+PE",
+     "2+PE"
+    ],
+    [
+     "RS 32",
+     "616",
+     "",
+     "15+PE",
+     "11+PE",
+     "6+PE",
+     "4+PE"
+    ],
+    [
+     "RL 32",
+     "661",
+     "",
+     "",
+     "12+PE",
+     "7+PE",
+     "4+PE"
+    ],
+    [
+     "RS 38",
+     "908",
+     "",
+     "",
+     "",
+     "9+PE",
+     "6+PE"
+    ],
+    [
+     "RL 38",
+     "962",
+     "",
+     "",
+     "",
+     "10+PE",
+     "7+PE"
+    ],
+    [
+     "RS 51",
+     "1662",
+     "",
+     "",
+     "",
+     "18+PE",
+     "12+PE"
+    ],
+    [
+     "RL 51",
+     "1810",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
   },
   {
    "t": "p",

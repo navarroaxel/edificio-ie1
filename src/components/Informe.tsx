@@ -4,10 +4,8 @@ import informe from "@/data/informe.json";
 type Block =
   | { t: "h1" | "h2" | "h3" | "p" | "formula"; text: string }
   | { t: "ul"; items: string[] }
-  | { t: "table"; caption?: string; header: string[]; rows: string[][] }
-  | { t: "img"; src: string; alt: string; caption?: string; w: number; h: number };
+  | { t: "table"; caption?: string; header: string[]; rows: string[][] };
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const blocks = informe.blocks as Block[];
 
 /** Subíndices con la sintaxis `L_{H1}`. */
@@ -49,14 +47,6 @@ function BlockView({ b }: { b: Block }) {
     case "formula": return <p className="my-3 overflow-x-auto rounded bg-current/[0.06] px-3 py-2 text-center font-mono text-sm">{rich(b.text)}</p>;
     case "ul": return <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed">{b.items.map((it, i) => <li key={i}>{rich(it)}</li>)}</ul>;
     case "table": return <Table b={b} />;
-    case "img": return (
-      <figure className="my-4">
-        {/* <img> y no next/image: en el export estático no hay optimizador y hay que anteponer el basePath a mano. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={BASE_PATH + b.src} alt={b.alt} width={b.w} height={b.h} className="h-auto max-w-full" />
-        {b.caption && <figcaption className="mt-1 text-xs opacity-75">{b.caption}</figcaption>}
-      </figure>
-    );
   }
 }
 
