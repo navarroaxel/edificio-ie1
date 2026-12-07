@@ -101,7 +101,7 @@ body {
 .mobile-menu a[aria-current=page] { background: var(--tab-on); color: var(--tab-on-text); box-shadow: 0 1px 5px #35413912; }
 .mobile-menu a span { font-size: 9px; color: var(--tab-tag); text-transform: uppercase; letter-spacing: .04em; }
 .mobile-menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-@media (min-width: 641px) { .mobile-menu { display: none; } }
+@media (min-width: 761px) { .mobile-menu { display: none; } }
 .mobile-group { display: flex; flex-direction: column; gap: 2px; }
 .mobile-group-label { padding: 12px 14px 4px; font-size: 10px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .mobile-group a { padding-left: 26px; }
@@ -124,6 +124,9 @@ body {
   .github-label { display: none; }
   .github-link { padding: 8px; }
   .stage-label { display: block; margin: 4px 0 0; }
+}
+/* Las pestañas de escritorio miden unos 700 px: por debajo de 760 px se pasa al menú hamburguesa. */
+@media (max-width: 760px) {
   nav.desktop-nav { display: none; }
   .menu-toggle { display: inline-flex; }
 }
