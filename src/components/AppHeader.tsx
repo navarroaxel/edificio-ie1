@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { GitHubLink } from "./GitHubLink";
 
 type View = { href: string; title: string; label: string; tag?: string };
 type Group = { label: string; views: readonly View[] };
@@ -41,6 +42,7 @@ export function AppHeader() {
           <span className="eyebrow">Instalación eléctrica I - Ing. en Energía Eléctrica - UTN FRBA</span>
           <p className="app-title">Proyecto Instalación Eléctrica en Edificio Residencial <span className="stage-label" aria-label={`Sección: ${current.title}`}>› {current.title}</span></p>
         </div>
+        <GitHubLink />
       </div>
       <nav className="workspace-switcher" aria-label="Secciones">
         {TABS.map(t => isGroup(t)

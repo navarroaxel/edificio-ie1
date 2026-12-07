@@ -88,6 +88,9 @@ body {
 
 /* Encabezado y botonera, como los de Tapalque. */
 .app-header { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 25px 0 20px; }
+.github-link { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border: 1px solid var(--ul-card-border); border-radius: 6px; background: var(--tab-bar); color: var(--tab-text); font-size: 12px; font-weight: 500; text-decoration: none; }
+.github-link:hover { background: var(--tab-hover); }
+.github-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .eyebrow { font-size: 10px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
 .app-title { font-size: 25px; letter-spacing: -.065rem; font-weight: 620; margin: 5px 0 0; }
 .stage-label { display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-left: 10px; vertical-align: middle; }
@@ -103,6 +106,8 @@ body {
 @media (max-width: 640px) {
   .app-header { padding: 16px 0 12px; }
   .app-title { font-size: 18px; line-height: 1.2; }
+  .github-label { display: none; }
+  .github-link { padding: 8px; }
   .stage-label { display: block; margin: 4px 0 0; }
   .workspace-switcher { flex-wrap: wrap; width: 100%; overflow-x: visible; }
   .workspace-switcher > :is(a, button) { flex: 1 1 auto; text-align: center; padding: 10px 12px; font-size: 12px; }
