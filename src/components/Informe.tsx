@@ -56,7 +56,6 @@ export function Informe() {
     <main className="mx-auto w-full max-w-[1400px] px-4 pb-10 pt-0">
       <div className="max-w-4xl">
         <h1 className="text-2xl font-semibold">{informe.title}</h1>
-        <p className="mt-1 text-lg">{informe.subtitle}</p>
         <p className="mt-1 text-sm opacity-75">{informe.meta.join(" · ")}</p>
 
         <nav aria-label="Índice del informe" className="mt-6">
