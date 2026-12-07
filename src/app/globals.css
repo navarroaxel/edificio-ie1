@@ -97,3 +97,11 @@ body {
 .workspace-switcher > :is(a, button)[aria-pressed=true], .workspace-switcher > a[aria-current=page] { background: var(--tab-on); color: var(--tab-on-text); box-shadow: 0 1px 5px #35413912; }
 .workspace-switcher > :is(a, button) span { font-size: 8px; color: var(--tab-tag); margin-left: 8px; text-transform: uppercase; letter-spacing: .04em; }
 .workspace-switcher > :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Pantallas angostas: la botonera pasa a varias filas en vez de scrollear, y las etiquetas chicas bajan a una segunda línea. */
+@media (max-width: 640px) {
+  .app-header { padding: 16px 0 12px; }
+  .app-title { font-size: 21px; }
+  .workspace-switcher { flex-wrap: wrap; width: 100%; overflow-x: visible; }
+  .workspace-switcher > :is(a, button) { flex: 1 1 auto; text-align: center; padding: 10px 12px; font-size: 12px; }
+  .workspace-switcher > :is(a, button) span { display: block; margin: 2px 0 0; }
+}
