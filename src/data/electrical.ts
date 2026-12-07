@@ -394,7 +394,7 @@ export const servicesBoard: BoardSpec = {
       'Canales de cableado CK070-70, CK040-70 y CK030-70 entre las filas.',
       'Ancho de los aparatos: cada polo mide 18 mm hasta 63 A; por encima de 63 A el ancho es de 1,5 polos (27 mm).',
       'Polos por fila: el riel útil es de 400 mm, y 400 mm / 18 mm = 22 polos por fila.',
-      'Separación vertical entre filas de térmicas (ITM): 180 mm.',
+      'Paso vertical entre filas de térmicas (ITM): 180 mm, medidos del borde superior de un ITM al borde superior del ITM de la fila siguiente. Incluye la altura del aparato más el margen para el cableado, no es el espacio libre entre filas.',
       'El esquema de montaje rotula Q1 tanto al interruptor principal como al primero de la fila 1 (aquí el principal es QG), y Q8 al último de la fila 2, que por la numeración (Q1 a Q15) sería el Q16. Los bloques de los ascensores, la bomba y los capacitores ocupan 4 módulos, aunque el unifilar los dibuja tripolares.',
     ],
   },
