@@ -8,6 +8,7 @@ import type { NextConfig } from "next";
 const isExport = process.env.STATIC_EXPORT === "1";
 
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_BASE_PATH: isExport ? (process.env.BASE_PATH ?? "") : "" },
   ...(isExport
     ? { output: "export" as const, trailingSlash: true, basePath: process.env.BASE_PATH ?? "" }
     : {

@@ -4,8 +4,8 @@ import type { BoardSpec, Circuit, Rcd } from "@/data/electrical";
 const MODULE_W = 18, DEVICE_H = 80, MODULE_PX = 26;
 
 /**
- * El tablero industrial del esquema de montaje (tabsg.pdf): la cabecera con el principal, los fusibles y el analizador, y tres filas de
- * 24 polos con cada diferencial y las térmicas que cuelgan de él. Cada aparato se rotula como en el esquema (Q y D), con el circuito del unifilar al que corresponde.
+ * El tablero industrial del esquema de montaje (tabsg.pdf): la cabecera con el principal, los fusibles y el medidor MA1, y tres filas de
+ * 22 polos con cada diferencial y las térmicas que cuelgan de él. Cada aparato se rotula como en el esquema (Q y D), con el circuito del unifilar al que corresponde.
  */
 export function IndustrialBoard({ board }: { board: BoardSpec }) {
   const panel = board.industrial!;

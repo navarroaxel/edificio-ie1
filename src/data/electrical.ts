@@ -361,8 +361,8 @@ const ALL: readonly Phase[] = ['R', 'S', 'T']
  */
 export const servicesBoard: BoardSpec = {
   id: 'servicios-generales',
-  tag: 'TPSG',
-  title: 'Servicios generales (TPSG)',
+  tag: 'TSSG',
+  title: 'Servicios generales (TSSG)',
   subtitle: 'ascensores, bombeo, iluminación y tomas comunes · medidor trifásico propio en la sala de medidores (PB)',
   supply: 'trifásica 380/220 V',
   feeder: '4x16 mm² + PE=1x16 mm² (bandeja perforada)',
@@ -370,28 +370,31 @@ export const servicesBoard: BoardSpec = {
   boxed: true,
   industrial: {
     rows: [
-      { label: 'Cabecera', polesTotal: 24, groups: [{ caption: 'Principal y medición', items: [
+      { label: 'Cabecera', polesTotal: 22, groups: [{ caption: 'Principal y medición', items: [
         { code: 'QG', ref: 'main', poles: 4, kind: 'main' }, { code: 'F1', poles: 1, kind: 'fuse' }, { code: 'F2', poles: 1, kind: 'fuse' }, { code: 'F3', poles: 1, kind: 'fuse' }, { code: 'MA1', poles: 3, kind: 'meter' },
       ] }] },
-      { label: 'Fila 1 · 24 polos', polesTotal: 24, groups: [
+      { label: 'Fila 1 · 22 polos', polesTotal: 22, groups: [
         { caption: 'FASE R', items: [{ code: 'D1', ref: 'ID-3', poles: 2, kind: 'rcd' }, { code: 'Q1', ref: 'C3', poles: 2, kind: 'breaker' }, { code: 'Q2', ref: 'C4', poles: 2, kind: 'breaker' }, { code: 'Q3', ref: 'C5', poles: 2, kind: 'breaker' }, { code: 'Q4', ref: 'C6', poles: 2, kind: 'breaker' }] },
         { caption: 'FASE S', items: [{ code: 'D2', ref: 'ID-4', poles: 2, kind: 'rcd' }, { code: 'Q5', ref: 'C7', poles: 2, kind: 'breaker' }, { code: 'Q6', ref: 'C8', poles: 2, kind: 'breaker' }, { code: 'Q7', ref: 'C9', poles: 2, kind: 'breaker' }, { code: 'Q8', ref: 'C10', poles: 2, kind: 'breaker' }] },
       ] },
-      { label: 'Fila 2 · 24 polos', polesTotal: 24, groups: [
+      { label: 'Fila 2 · 22 polos', polesTotal: 22, groups: [
         { caption: 'FASE T', items: [{ code: 'D3', ref: 'ID-5', poles: 2, kind: 'rcd' }, { code: 'Q9', ref: 'C11', poles: 2, kind: 'breaker' }, { code: 'Q10', ref: 'C12', poles: 2, kind: 'breaker' }, { code: 'Q11', ref: 'C13', poles: 2, kind: 'breaker' }, { code: 'Q12', ref: 'C14', poles: 2, kind: 'breaker' }] },
         { caption: 'BOMBA DE AGUA', items: [{ code: 'D4', ref: 'ID-6', poles: 4, kind: 'rcd' }, { code: 'Q16', ref: 'C15', poles: 4, kind: 'breaker' }] },
       ] },
-      { label: 'Fila 3 · 24 polos', polesTotal: 24, groups: [
+      { label: 'Fila 3 · 22 polos', polesTotal: 22, groups: [
         { caption: 'ASCENSOR 1', items: [{ code: 'D5', ref: 'ID-1', poles: 4, kind: 'rcd' }, { code: 'Q13', ref: 'C1', poles: 4, kind: 'breaker' }] },
         { caption: 'ASCENSOR 2', items: [{ code: 'D6', ref: 'ID-2', poles: 4, kind: 'rcd' }, { code: 'Q14', ref: 'C2', poles: 4, kind: 'breaker' }] },
         { caption: 'CAPACITORES', items: [{ code: 'Q15', ref: 'C16', poles: 4, kind: 'breaker' }] },
       ] },
     ],
-    extras: ['T1, T2 y T3: transformadores de corriente del analizador MA1', 'Bornera de salida y barra de P.A.T. (③) en la parte superior'],
+    extras: ['T1, T2 y T3: transformadores de corriente (TI) del medidor MA1, relación 100 A / 5 A = 20: el medidor recibe hasta 5 A y, con esa relación, toma el valor medido como la corriente real de la fase (5 A medidos equivalen a 100 A de fase)', 'Bornera de salida y barra de P.A.T. (③) en la parte superior'],
     legend: ['① Barras de Cu 15x5 mm - 8xØM5 c/aislador ITAL JB20R', '② Distribuidor 412125A (12 salidas)', '③ Barra de Cu 15x5 mm - 14xØM5 (P.A.T.), fija en cabezal'],
     notes: [
-      'Gabinete industrial de dos cuerpos con puerta. En el frente, el cuerpo superior tiene 6 polos y 3 polos (MA1) en cabecera y tres filas de 24 polos; el cuerpo inferior, 4 polos y dos filas de 24 polos de reserva.',
+      'Gabinete industrial de dos cuerpos con puerta. En el frente, el cuerpo superior tiene 6 polos y 3 polos (MA1) en cabecera y tres filas de 22 polos; el cuerpo inferior, 4 polos y dos filas de 22 polos de reserva.',
       'Canales de cableado CK070-70, CK040-70 y CK030-70 entre las filas.',
+      'Ancho de los aparatos: cada polo mide 18 mm hasta 63 A; por encima de 63 A el ancho es de 1,5 polos (27 mm).',
+      'Polos por fila: el riel útil es de 400 mm, y 400 mm / 18 mm = 22 polos por fila.',
+      'Paso vertical entre filas de térmicas (ITM): 180 mm, medidos del borde superior de un ITM al borde superior del ITM de la fila siguiente. Incluye la altura del aparato más el margen para el cableado, no es el espacio libre entre filas.',
       'El esquema de montaje rotula Q1 tanto al interruptor principal como al primero de la fila 1 (aquí el principal es QG), y Q8 al último de la fila 2, que por la numeración (Q1 a Q15) sería el Q16. Los bloques de los ascensores, la bomba y los capacitores ocupan 4 módulos, aunque el unifilar los dibuja tripolares.',
     ],
   },
