@@ -1,5 +1,5 @@
 {
- "title": "Proyecto Instalación Eléctrica en Edificio Residencial",
+ "title": "Memoria técnica del proyecto y anexos",
  "meta": [
   "Emisión: 30/11/2026",
   "Ciclo lectivo: 2026"
@@ -28,7 +28,7 @@
   },
   {
    "t": "p",
-   "text": "El presente proyecto abarca el diseño integral, cálculo de parámetros eléctricos, dimensionado de componentes y confección de la documentación técnica normalizada para la instalación eléctrica de un edificio de viviendas multifamiliar de once (11) plantas, ubicado en el área de concesión de la empresa distribuidora EDENOR S.A., dentro de la Ciudad Autónoma de Buenos Aires. El alcance de los trabajos comprende la determinación precisa del Grado de Electrificación y la Demanda Máxima de Potencia Simultánea (DPMS) para un total de cuarenta y cuatro (44) unidades funcionales, distribuidas uniformemente en veintidós (22) departamentos de 3 ambientes y veintidós (22) departamentos de 4 ambientes. Asimismo, el proyecto contempla el dimensionado integral de los alimentadores y protecciones para cada unidad habitacional, el diseño del Tablero de Servicios Generales (TSG) para áreas comunes y servicios centrales, la verificación y cálculo de la línea principal de alimentación (montante vertical), y el dimensionado del banco automático de capacitores para la corrección centralizada del factor de potencia. El estudio concluye con la elaboración de la memoria descriptiva, memoria de cálculo y esquemas unifilares."
+   "text": "El presente proyecto abarca el diseño integral, cálculo de parámetros eléctricos, dimensionado de componentes y confección de la documentación técnica normalizada para la instalación eléctrica de un edificio de viviendas multifamiliar de once (11) plantas, ubicado en el área de concesión de la empresa distribuidora EDENOR S.A., dentro de la Ciudad Autónoma de Buenos Aires. El alcance de los trabajos comprende la determinación precisa del Grado de Electrificación y la Demanda Máxima de Potencia Simultánea (DPMS) para un total de cuarenta y cuatro (44) unidades funcionales, distribuidas uniformemente en veintidós (22) departamentos de 3 ambientes y veintidós (22) departamentos de 4 ambientes. Asimismo, el proyecto contempla el dimensionado integral de los alimentadores y protecciones para cada unidad habitacional, el diseño del Tablero de Servicios Generales (TSSG) para áreas comunes y servicios centrales, la verificación y cálculo de la línea principal de alimentación (montante vertical), y el dimensionado del banco automático de capacitores para la corrección centralizada del factor de potencia. El estudio concluye con la elaboración de la memoria descriptiva, memoria de cálculo y esquemas unifilares."
   },
   {
    "t": "h1",

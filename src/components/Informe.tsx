@@ -27,7 +27,7 @@ function Table({ b }: { b: Extract<Block, { t: "table" }> }) {
           </thead>
           <tbody>
             {b.rows.map((r, i) => (
-              <tr key={i} className="border-b even:bg-current/[0.06]">
+              <tr key={i} className={"border-b even:bg-current/[0.06] " + (/^total\b/i.test(r[0]) ? "font-semibold" : "")}>
                 {r.map((c, k) => <td key={k} className={"px-2 py-1 align-top " + (k > 0 && isNumeric(c) ? "tabular-nums" : "")}>{rich(c)}</td>)}
               </tr>
             ))}
