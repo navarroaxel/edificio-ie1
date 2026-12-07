@@ -772,9 +772,9 @@
    "t": "table",
    "header": [
     "Sección (mm²)",
-    "V GDC ( A·km )",
-    "Iadm, 2 cond. cargados (A) Iadm, 3 cond. cargados (A)",
-    ""
+    "GDC (V/(A·km))",
+    "Iadm, 2 cond. cargados (A)",
+    "Iadm, 3 cond. cargados (A)"
    ],
    "rows": [
     [
@@ -2564,14 +2564,14 @@
      "Sí"
     ],
     [
-     "Ascensores (TSSG) Bomba de agua y banco de",
+     "Ascensores (TSSG)",
      "10",
      "10",
      "10",
      "Sí"
     ],
     [
-     "capacitores (TSSG)",
+     "Bomba de agua y banco de capacitores (TSSG)",
      "2,5",
      "2,5",
      "2,5",
