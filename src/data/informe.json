@@ -86,12 +86,12 @@
      "Conductor de Protección (del inglés “Protective Earth”)"
     ],
     [
-     "TPSG",
-     "Tablero Principal de Servicios Generales"
-    ],
-    [
      "TPUF",
      "Tablero Principal de la Unidad Funcional"
+    ],
+    [
+     "TSSG",
+     "Tablero Seccional de Servicios Generales"
     ],
     [
      "TSUF",
@@ -316,7 +316,7 @@
   },
   {
    "t": "p",
-   "text": "Etapa 6 – Tablero de Servicios Generales y esquemas topográficos: Se diseñó el Tablero Principal de Servicios Generales (TPSG/TGSA) contemplando los 16 circuitos de áreas comunes (ascensores, bombas de agua, iluminación de palieres, escaleras, hall y balizamiento), junto con su esquema unifilar, distribución topográfica en gabinete metálico (600 × 900mm) y disposición física de la sala de medidores y montantes."
+   "text": "Etapa 6 – Tablero de Servicios Generales y esquemas topográficos: Se diseñó el Tablero Seccional de Servicios Generales (TSSG/TGSA) contemplando los 16 circuitos de áreas comunes (ascensores, bombas de agua, iluminación de palieres, escaleras, hall y balizamiento), junto con su esquema unifilar, distribución topográfica en gabinete metálico (600 × 900mm) y disposición física de la sala de medidores y montantes."
   },
   {
    "t": "p",
@@ -400,7 +400,7 @@
   },
   {
    "t": "p",
-   "text": "La acometida será provista por la empresa distribuidora EDENOR S.A. La toma de energía principal derivará a la Sala de Medidores, donde se dispondrán de manera equilibrada los gabinetes modulares. Para evitar un costo excesivo en conductores (secciones de hasta 25 mm² para el piso 11 si las UF de 4 ambientes fueran monofásicas, contra 6 mm² con alimentación trifásica) se instalarán medidores trifásicos para las 22 UF de 4 ambientes (los cuales serán totalmente eléctricos) y medidores monofásicos para las 22 UF de 3 ambientes, además del medidor trifásico destinado al Tablero Principal de Servicios Generales (TPSG)."
+   "text": "La acometida será provista por la empresa distribuidora EDENOR S.A. La toma de energía principal derivará a la Sala de Medidores, donde se dispondrán de manera equilibrada los gabinetes modulares. Para evitar un costo excesivo en conductores (secciones de hasta 25 mm² para el piso 11 si las UF de 4 ambientes fueran monofásicas, contra 6 mm² con alimentación trifásica) se instalarán medidores trifásicos para las 22 UF de 4 ambientes (los cuales serán totalmente eléctricos) y medidores monofásicos para las 22 UF de 3 ambientes, además del medidor trifásico destinado al Tablero Seccional de Servicios Generales (TSSG)."
   },
   {
    "t": "h2",
@@ -420,7 +420,7 @@
     "Se agregó el piso 11 (el esquema original tenía 10 pisos) y se dibujaron los bancos de medidores de la sala de planta baja agrupados por tipo: dos bancos monofásicos (A y B), con 11 UF cada uno, y un banco trifásico (C y D), con las 22 UF de 4 ambientes.",
     "Se cambiaron las secciones de los conductos de cada piso según el cálculo de caída de tensión y de corriente admisible (Anexo III): 4, 6 y 10 mm² en los monofásicos, y 4x6 mm² en todos los pisos en los trifásicos.",
     "Se recalcularon los cables de alimentación de los bancos y de la acometida con la carga de las 44 UF y de servicios generales (Anexo III, punto 5, Tabla 8).",
-    "Se corrigió la canalización de servicios generales: el alimentador del TPSG, de 4x16 mm², va en bandeja perforada, y la alimentación de los ascensores en RL32 (Anexo III, punto 6).",
+    "Se corrigió la canalización de servicios generales: el alimentador del TSSG, de 4x16 mm², va en bandeja perforada, y la alimentación de los ascensores en RL32 (Anexo III, punto 6).",
     "Las cajas de paso principales se ubican en los pisos 1 y 6 y derivan a las cajas secundarias de cada piso."
    ]
   },
@@ -1833,11 +1833,11 @@
   },
   {
    "t": "p",
-   "text": "El alimentador del TPSG (4x16 mm² + PE) no va en caño: se instala en bandeja perforada, por lo que no figura en esta tabla."
+   "text": "El alimentador del TSSG (4x16 mm² + PE) no va en caño: se instala en bandeja perforada, por lo que no figura en esta tabla."
   },
   {
    "t": "p",
-   "text": "Bandeja portacables del alimentador del TPSG. El alimentador del TPSG (cable tetrapolar Sintenax Valio de 4x16 mm² más PE de 16 mm²) no va en caño: se instala en una bandeja portacables perforada, de chapa galvanizada, construida y ensayada según IEC 61537. La corriente admisible de 66 A que se adopta para este cable (guía Prysmian, método E) vale para una bandeja de fondo perforado, que según la AEA 90364 Parte 5 (521.12.1) es la que tiene más del 30 % de la superficie del fondo perforada. Por eso se adopta una bandeja de clase D de la Tabla 4 de la IEC 61537 (perforación mayor que 30 %); con 30 % o menos se la consideraría de fondo sólido y correspondería el método C. Las condiciones de instalación son:"
+   "text": "Bandeja portacables del alimentador del TSSG. El alimentador del TSSG (cable tetrapolar Sintenax Valio de 4x16 mm² más PE de 16 mm²) no va en caño: se instala en una bandeja portacables perforada, de chapa galvanizada, construida y ensayada según IEC 61537. La corriente admisible de 66 A que se adopta para este cable (guía Prysmian, método E) vale para una bandeja de fondo perforado, que según la AEA 90364 Parte 5 (521.12.1) es la que tiene más del 30 % de la superficie del fondo perforada. Por eso se adopta una bandeja de clase D de la Tabla 4 de la IEC 61537 (perforación mayor que 30 %); con 30 % o menos se la consideraría de fondo sólido y correspondería el método C. Las condiciones de instalación son:"
   },
   {
    "t": "ul",
@@ -2557,21 +2557,21 @@
      "Sí"
     ],
     [
-     "Alimentador del TPSG",
+     "Alimentador del TSSG",
      "16",
      "16",
      "16",
      "Sí"
     ],
     [
-     "Ascensores (TPSG) Bomba de agua y banco de",
+     "Ascensores (TSSG) Bomba de agua y banco de",
      "10",
      "10",
      "10",
      "Sí"
     ],
     [
-     "capacitores (TPSG)",
+     "capacitores (TSSG)",
      "2,5",
      "2,5",
      "2,5",
@@ -2622,7 +2622,7 @@
   },
   {
    "t": "p",
-   "text": "El edificio se alimenta por una red subterránea de EDENOR, por lo que los DPS no son obligatorios, salvo que el edificio cuente con pararrayos. En esta etapa no se dimensionaron ni se incorporaron a los tableros. Queda por evaluar más adelante si el edificio lleva pararrayos, y si un análisis de riesgo (AEA 92305-2) justifica instalarlos aun sin obligación, por el costo y la indisponibilidad de los equipos sensibles (ascensores, banco automático de capacitores y equipos electrónicos de las unidades). Si se decidiera instalarlos, los DPS irían en el TPSG, en la sala de medidores, por ser el primer tablero propio aguas abajo del medidor (origen de la instalación) y el que alimenta a los equipos más sensibles (ascensores, banco de capacitores e iluminación y tomas comunes). Serían de tipo 2, con la protección de respaldo que indique el fabricante y conectados con cables lo más cortos posible a la barra de puesta a tierra; si el edificio tuviera pararrayos, pasarían a ser de tipo 1 o 1+2 en el mismo punto. En los TSUF no se justifican con red subterránea y sin pararrayos. Las sobretensiones permanentes, por ejemplo las debidas a la interrupción del conductor neutro de la red (que puede llevar a las cargas monofásicas a 380 V en lugar de 220 V), y las subtensiones figuran entre las protecciones altamente recomendables (770.13.1 b), y su adopción queda a criterio del proyectista (770.15.5). En esta etapa no se incorporan a los tableros; queda por evaluar más adelante un relé de monitoreo de tensión que abra el circuito ante sobretensión o subtensión."
+   "text": "El edificio se alimenta por una red subterránea de EDENOR, por lo que los DPS no son obligatorios, salvo que el edificio cuente con pararrayos. En esta etapa no se dimensionaron ni se incorporaron a los tableros. Queda por evaluar más adelante si el edificio lleva pararrayos, y si un análisis de riesgo (AEA 92305-2) justifica instalarlos aun sin obligación, por el costo y la indisponibilidad de los equipos sensibles (ascensores, banco automático de capacitores y equipos electrónicos de las unidades). Si se decidiera instalarlos, los DPS irían en el TSSG, en la sala de medidores, por ser el primer tablero propio aguas abajo del medidor (origen de la instalación) y el que alimenta a los equipos más sensibles (ascensores, banco de capacitores e iluminación y tomas comunes). Serían de tipo 2, con la protección de respaldo que indique el fabricante y conectados con cables lo más cortos posible a la barra de puesta a tierra; si el edificio tuviera pararrayos, pasarían a ser de tipo 1 o 1+2 en el mismo punto. En los TSUF no se justifican con red subterránea y sin pararrayos. Las sobretensiones permanentes, por ejemplo las debidas a la interrupción del conductor neutro de la red (que puede llevar a las cargas monofásicas a 380 V en lugar de 220 V), y las subtensiones figuran entre las protecciones altamente recomendables (770.13.1 b), y su adopción queda a criterio del proyectista (770.15.5). En esta etapa no se incorporan a los tableros; queda por evaluar más adelante un relé de monitoreo de tensión que abra el circuito ante sobretensión o subtensión."
   },
   {
    "t": "h1",
@@ -2630,7 +2630,7 @@
   },
   {
    "t": "p",
-   "text": "El Tablero Principal de Servicios Generales (TPSG) se alimenta con un medidor trifásico propio, desde la toma de energía de servicios generales (3x100 A), con un cable de 4x16 mm² más PE de 16 mm², instalado en bandeja perforada. La protección general es una térmica tetrapolar de 63 A curva C de 6 kA (ABB SH204 C63). De la barra principal salen seis ramas, cada una con su interruptor diferencial de 30 mA: uno por ascensor (4x40 A), uno para la bomba de agua y el banco de capacitores (4x40 A) y uno de 2x63 A por cada fase (R, S y T) para la iluminación y los tomacorrientes comunes. Los interruptores termomagnéticos de los circuitos son ABB de las series SH202 (bipolares) y SH203 (tripolares) de 6 kA. Los interruptores diferenciales son ABB de tipo A: F202 A-63/0.03 (2x63 A) y F204 A-40/0.03 (4x40 A)."
+   "text": "El Tablero Seccional de Servicios Generales (TSSG) se alimenta con un medidor trifásico propio, desde la toma de energía de servicios generales (3x100 A), con un cable de 4x16 mm² más PE de 16 mm², instalado en bandeja perforada. La protección general es una térmica tetrapolar de 63 A curva C de 6 kA (ABB SH204 C63). De la barra principal salen seis ramas, cada una con su interruptor diferencial de 30 mA: uno por ascensor (4x40 A), uno para la bomba de agua y el banco de capacitores (4x40 A) y uno de 2x63 A por cada fase (R, S y T) para la iluminación y los tomacorrientes comunes. Los interruptores termomagnéticos de los circuitos son ABB de las series SH202 (bipolares) y SH203 (tripolares) de 6 kA. Los interruptores diferenciales son ABB de tipo A: F202 A-63/0.03 (2x63 A) y F204 A-40/0.03 (4x40 A)."
   },
   {
    "t": "table",
@@ -2888,7 +2888,7 @@
   },
   {
    "t": "p",
-   "text": "Protección de los motores. La AEA 90364-7-770 (770.13.3) exige para los motores polifásicos un dispositivo de maniobra, un dispositivo que detecte la falta de una fase y una protección dedicada contra sobrecargas, y aclara que los fusibles y los interruptores automáticos no son aplicables a la protección contra la sobrecarga de un motor. Se supone que los motores de los ascensores y de la bomba de agua se proveen con el tablero de maniobra del fabricante, que incluye el contactor o arrancador, la protección térmica del motor y el relé de falta de fase. El TPSG alimenta a cada motor con un interruptor termomagnético tripolar (3x32 A curva D en los ascensores y 3x16 A curva C en la bomba) y un diferencial de 30 mA: el interruptor protege al cable de alimentación contra cortocircuitos y sobrecargas, y la curva D soporta la corriente de arranque de los ascensores; la sobrecarga propia del motor queda a cargo del tablero de maniobra del fabricante."
+   "text": "Protección de los motores. La AEA 90364-7-770 (770.13.3) exige para los motores polifásicos un dispositivo de maniobra, un dispositivo que detecte la falta de una fase y una protección dedicada contra sobrecargas, y aclara que los fusibles y los interruptores automáticos no son aplicables a la protección contra la sobrecarga de un motor. Se supone que los motores de los ascensores y de la bomba de agua se proveen con el tablero de maniobra del fabricante, que incluye el contactor o arrancador, la protección térmica del motor y el relé de falta de fase. El TSSG alimenta a cada motor con un interruptor termomagnético tripolar (3x32 A curva D en los ascensores y 3x16 A curva C en la bomba) y un diferencial de 30 mA: el interruptor protege al cable de alimentación contra cortocircuitos y sobrecargas, y la curva D soporta la corriente de arranque de los ascensores; la sobrecarga propia del motor queda a cargo del tablero de maniobra del fabricante."
   },
   {
    "t": "h1",
@@ -2904,7 +2904,7 @@
   },
   {
    "t": "p",
-   "text": "En un edificio de viviendas multifamiliar las unidades funcionales presentan cargas predominantemente resistivas y electrónicas, con bajo impacto reactivo. Las cargas inductivas del inmueble son los motores de los dos ascensores y de la bomba de agua, que se alimentan desde el Tablero Principal de Servicios Generales (TPSG). Por eso el banco automático de capacitores se proyecta asociado exclusivamente al TPSG, que tiene medidor trifásico propio."
+   "text": "En un edificio de viviendas multifamiliar las unidades funcionales presentan cargas predominantemente resistivas y electrónicas, con bajo impacto reactivo. Las cargas inductivas del inmueble son los motores de los dos ascensores y de la bomba de agua, que se alimentan desde el Tablero Seccional de Servicios Generales (TSSG). Por eso el banco automático de capacitores se proyecta asociado exclusivamente al TSSG, que tiene medidor trifásico propio."
   },
   {
    "t": "h2",

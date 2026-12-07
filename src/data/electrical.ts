@@ -361,8 +361,8 @@ const ALL: readonly Phase[] = ['R', 'S', 'T']
  */
 export const servicesBoard: BoardSpec = {
   id: 'servicios-generales',
-  tag: 'TPSG',
-  title: 'Servicios generales (TPSG)',
+  tag: 'TSSG',
+  title: 'Servicios generales (TSSG)',
   subtitle: 'ascensores, bombeo, iluminación y tomas comunes · medidor trifásico propio en la sala de medidores (PB)',
   supply: 'trifásica 380/220 V',
   feeder: '4x16 mm² + PE=1x16 mm² (bandeja perforada)',

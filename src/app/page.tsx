@@ -68,7 +68,7 @@ export default function Home() {
       <h2 className="mt-8 text-lg font-semibold">Descripción de la instalación</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
         <li>Edificio residencial de {BUILDING.floors} pisos y {BUILDING.floors * 4} unidades funcionales: por piso, dos deptos de 3 ambientes (monofásicos, grado de electrificación mínimo) y dos de 4 ambientes (trifásicos, totalmente eléctricos, grado superior), más servicios generales (ascensores, bombeo, iluminación común).</li>
-        <li>Acometida de EDENOR S.A. a la sala de medidores (PB): {BUILDING.floors * BUILDING.monoPerFloor} medidores monofásicos, {BUILDING.floors * BUILDING.triPerFloor} trifásicos (para no pasar a T2, más de 10 kW) y un trifásico para el tablero principal de servicios generales (TPSG).</li>
+        <li>Acometida de EDENOR S.A. a la sala de medidores (PB): {BUILDING.floors * BUILDING.monoPerFloor} medidores monofásicos, {BUILDING.floors * BUILDING.triPerFloor} trifásicos (para no pasar a T2, más de 10 kW) y un trifásico para el tablero seccional de servicios generales (TSSG).</li>
         <li>Montantes verticales en dos columnas (conductores IRAM 2178) desde la sala de medidores hasta el TSUF de cada unidad; interior embutido en caño de acero rígido liviano (RL) con cobre IRAM NM 247-3 (Prysmian Superastic Flex).</li>
         <li>Demanda (AEA 90364-7-770): 3 amb, 3 300 VA con coeficiente 1 y 15 A de proyecto; 4 amb, 10 980 VA (18 300 VA × 0,6).</li>
       </ul>
