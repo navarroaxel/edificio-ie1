@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Edificio · unifilares y tableros",
-  description: "Unifilares y tableros del edificio",
+  title: "Proyecto Instalación Eléctrica · Edificio Residencial",
+  description: "Proyecto de instalación eléctrica de un edificio residencial: unifilares, tableros, cálculos y memoria técnica",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
