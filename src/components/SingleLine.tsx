@@ -91,13 +91,13 @@ function Fuse({ cx, cy, title }: { cx: number; cy: number; title: string }) {
   );
 }
 
-/** Transformador de intensidad (IEC 60617-6, 06-13-02, forma 1): círculo sobre el conductor primario y, del lado del secundario, un trazo con dos rayitas (espejado a la izquierda). */
+/** Transformador de intensidad (IEC 60617-6, 06-13-02, forma 1): círculo sobre el conductor primario y, del lado del secundario, un trazo con una rayita por conductor (la norma pone dos, para un TI; aquí son tres, uno por fase) espejado a la izquierda. */
 function CurrentTransformer({ cx, cy, title }: { cx: number; cy: number; title: string }) {
   return (
     <g className="ul-line" fill="none">
       <title>{title}</title>
       <circle cx={cx} cy={cy} r={9} className="ul-node" style={{ fill: "none" }} />
-      <path d={`M${cx - 9} ${cy}H${cx - 34}M${cx - 26} ${cy + 4}l6 -8M${cx - 20} ${cy + 4}l6 -8`} />
+      <path d={`M${cx - 9} ${cy}H${cx - 40}M${cx - 33} ${cy + 4}l6 -8M${cx - 27} ${cy + 4}l6 -8M${cx - 21} ${cy + 4}l6 -8`} />
     </g>
   );
 }
@@ -299,7 +299,7 @@ export function SingleLine({ board }: { board: BoardSpec }) {
               <Txt x={trunk - 190} y={mainY + 71}>Wh</Txt>
               <Txt x={trunk - 212} y={mainY + 64} anchor="end" cls="title">MA1</Txt>
               {/* secundario de los TI (5 A) al medidor */}
-              <path className="ul-line" d={`M${trunk - 34} ${mainY + 96}H${trunk - 190}V${mainY + 78}`} />
+              <path className="ul-line" d={`M${trunk - 40} ${mainY + 96}H${trunk - 190}V${mainY + 78}`} />
               <Txt x={trunk - 112} y={mainY + 90}>corriente (secundario 5 A)</Txt>
             </>
           )}
