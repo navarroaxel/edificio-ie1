@@ -24,7 +24,7 @@ export function ModuleIcon({ x, item }: { x: number; item: RailItem }) {
         {poles.map(px => <circle key={`b${px}`} cx={px} cy={DEVICE_H - 9} r={3.4} fill="#7b8087" stroke="#4a4f55" strokeWidth={0.6} />)}
         {kind === "meter"
           ? <><rect x={x + 3} y={24} width={w - 6} height={32} rx={2} fill="#1f2124" /><text x={cx} y={44} textAnchor="middle" fontSize={9} fill="#4cc26b" fontWeight={600}>{tag}</text></>
-          : <><rect x={x + 2} y={28} width={w - 4} height={26} rx={2} fill="#e9ecef" stroke="#7d8389" strokeWidth={0.6} /><rect x={x + 2} y={34} width={w - 4} height={2.5} fill="#c0392b" /><circle cx={cx} cy={48} r={2.6} fill="#2d6cb5" /></>}
+          : <><rect x={x + 2} y={28} width={w - 4} height={26} rx={2} fill="#e9ecef" stroke="#7d8389" strokeWidth={0.6} /><rect x={x + 2} y={34} width={w - 4} height={2.5} fill="#c0392b" /><text x={cx} y={45} textAnchor="middle" fontSize={6.2} fill="#2b2f33" fontWeight={600}>{rating}</text><circle cx={cx} cy={49.5} r={2.2} fill="#2d6cb5" /></>}
         <text x={cx} y={DEVICE_H + 11} textAnchor="middle" fontSize={7} fill="currentColor" fontWeight={600}>{kind === "meter" ? "" : tag}</text>
       </g>
     );

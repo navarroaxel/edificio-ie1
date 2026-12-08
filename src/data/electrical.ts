@@ -101,7 +101,8 @@ export const RCD_MA = 30
  * - Cable de la derivación: 1,5 mm² (Iz = 13 A, la misma planilla de COPPER).
  * - In: el menor calibre normalizado que cubre Ib con holgura para el arranque de la fuente: 2 A, cartucho cilíndrico 10x38, clase gG.
  * - I2 (corriente convencional de fusión, IEC 60269: 2,1·In para In < 4 A) = 4,2 A ≤ 1,45·13 A = 18,85 A: el cable queda protegido.
- * - Poder de corte: los cartuchos gG 10x38 cortan 20 kA o más a 400 V, mayor que el Icc de 6 kA del tablero.
+ * - Poder de corte: los cartuchos gG 10x38 cortan 20 kA o más a 400 V. PENDIENTE: compararlo con la Icc presunta en el tablero, que aún no está calculada
+ *   (los 6 kA de BREAKING_KA son el poder de corte de la térmica SH204, no la Icc).
  */
 export const METER_FUSE = { ratingA: 2, cls: 'gG', size: '10x38', burdenVA: 12, cableMm2: 1.5 } as const
 /** Tiempo de disparo de los diferenciales, ms: lo fija la norma. */
