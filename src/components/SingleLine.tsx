@@ -87,7 +87,7 @@ function Fuse({ cx, cy, title }: { cx: number; cy: number; title: string }) {
   );
 }
 
-/** Transformador de intensidad (IEC 60617-6, 06-13-02): el círculo sobre el primario y el secundario a la izquierda, con una rayita por fase. */
+/** Transformador de intensidad (IEC 60617-6, 06-13-02): el círculo sobre el primario y el secundario a la izquierda, con un trazo oblicuo por fase. */
 function CurrentTransformer({ cx, cy, title }: { cx: number; cy: number; title: string }) {
   return (
     <g className="ul-line" fill="none">
