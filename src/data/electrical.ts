@@ -377,8 +377,8 @@ export const servicesBoard: BoardSpec = {
   title: 'Servicios generales (TSSG)',
   subtitle: 'ascensores, bombeo, iluminación y tomas comunes · medidor trifásico propio en la sala de medidores (PB)',
   supply: 'trifásica 380/220 V',
-  feeder: '4x16 mm² + PE=1x16 mm² (bandeja perforada)',
-  feederMm2: 16,
+  feeder: '3x25/16 mm² + PE=1x16 mm² (bandeja perforada)',
+  feederMm2: 25,
   boxed: true,
   industrial: {
     rows: [
@@ -410,7 +410,7 @@ export const servicesBoard: BoardSpec = {
       'El esquema de montaje rotula Q1 tanto al interruptor principal como al primero de la fila 1 (aquí el principal es QG), y Q8 al último de la fila 2, que por la numeración (Q1 a Q15) sería el Q16. Los bloques de los ascensores, la bomba y los capacitores ocupan 4 módulos, aunque el unifilar los dibuja tripolares.',
     ],
   },
-  source: { from: 'De acometida EDENOR', cable: '1 Sx(4x16) mm²', tap: 'Toma de energía serv. auxiliares (3x100)A' },
+  source: { from: 'De acometida EDENOR', cable: '1 Sx(3x25/16) mm²', tap: 'Toma de energía serv. auxiliares (3x100)A' },
   main: { poles: 4, ratingA: 63, curve: 'C', breakingKA: 6, model: 'ABB SH204' },
   models: { itm: 'ABB SH202', rcd: 'ABB F202' },
   modulesPerRow: 24,
@@ -453,7 +453,7 @@ export const servicesBoard: BoardSpec = {
     },
   ],
   notes: [
-    'Acometida de EDENOR (1 Sx 4x16 mm²) a la toma de energía de servicios auxiliares (3x100)A, medidor trifásico propio y alimentador de 4x16 mm² + PE de 16 mm² (el docente corrigió el alimentador a 4x16 mm²), en bandeja perforada hasta la térmica general ABB SH204 4x63A curva C, 6 kA. Un cable tetrapolar de 16 mm² en bandeja perforada admite 66 A (Prysmian, Sintenax Valio, método E): 56,8 A ≤ 63 A ≤ 66 A. En caño embutido admitiría solo 51 A, y la térmica de 63 A no lo protegería.',
+    'Acometida de EDENOR (1 Sx 3x25/16 mm²) a la toma de energía de servicios auxiliares (3x100)A, medidor trifásico propio y alimentador de 3x25/16 mm² (tres fases de 25 mm² y neutro de 16 mm²) + PE de 16 mm² (según indicó el docente), en bandeja perforada hasta la térmica general ABB SH204 4x63A curva C, 6 kA. Un cable tetrapolar 25/16 mm² en bandeja perforada admite 83 A (Prysmian, Sintenax Valio, método E): 56,8 A ≤ 63 A ≤ 83 A. En caño embutido admitiría 66 A, que también cubre la térmica de 63 A.',
     'De la barra primaria cuelgan seis ramas, cada una con su diferencial de 30 mA / 30 ms (ABB F202 A y F204 A, tipo A): uno por ascensor (4x40A), uno para la bomba de agua y el banco de capacitores (4x40A), y uno de 2x63A por cada fase (R, S y T) con la iluminación y los tomas comunes.',
     'Las térmicas de salida son ABB SH202 (bipolares) y SH203 (tripolares) de 6 kA: los ascensores (3x32A, 4x10 mm²), la bomba (3x16A, 4x2,5 mm²) y el banco de capacitores (3x16A, 4x2,5 mm²) son tripolares; los demás circuitos son bipolares de 10 o 16 A. El unifilar dibuja las térmicas de los ascensores en curva D, pero el catálogo ABB de la serie SH200 solo trae curva C.',
     'Las potencias por fase de los circuitos monofásicos quedan muy desparejas: R 660 W, S 4 675 W y T 8 690 W. Las potencias del plano están en W: ascensores 2 x 5 150 W y bomba de agua 4 000 W; el circuito se calcula con la potencia aparente (cos φ 0,8): 6 437,5 y 5 000 VA, 9,8 y 7,6 A.',
