@@ -420,7 +420,7 @@
     "Se agregó el piso 11 (el esquema original tenía 10 pisos) y se dibujaron los bancos de medidores de la sala de planta baja agrupados por tipo: dos bancos monofásicos (A y B), con 11 UF cada uno, y un banco trifásico (C y D), con las 22 UF de 4 ambientes.",
     "Se cambiaron las secciones de los conductos de cada piso según el cálculo de caída de tensión y de corriente admisible (Anexo III): 4, 6 y 10 mm² en los monofásicos, y 4x6 mm² en todos los pisos en los trifásicos.",
     "Se recalcularon los cables de alimentación de los bancos y de la acometida con la carga de las 44 UF y de servicios generales (Anexo III, punto 5, Tabla 8).",
-    "Se corrigió la canalización de servicios generales: el alimentador del TSSG, de 4x16 mm², va en bandeja perforada, y la alimentación de los ascensores en RL32 (Anexo III, punto 6).",
+    "Se corrigió la canalización de servicios generales: el alimentador del TSSG, de 3x25/16 mm², va en bandeja perforada, y la alimentación de los ascensores en RL32 (Anexo III, punto 6).",
     "Las cajas de paso principales se ubican en los pisos 1 y 6 y derivan a las cajas secundarias de cada piso."
    ]
   },
@@ -1729,8 +1729,8 @@
     [
      "Servicios generales",
      "56,8",
-     "4x16 mm² (bandeja perforada)",
-     "66",
+     "3x25/16 mm² (bandeja perforada)",
+     "83",
      "Sí"
     ],
     [
@@ -1833,11 +1833,11 @@
   },
   {
    "t": "p",
-   "text": "El alimentador del TSSG (4x16 mm² + PE) no va en caño: se instala en bandeja perforada, por lo que no figura en esta tabla."
+   "text": "El alimentador del TSSG (3x25/16 mm² + PE) no va en caño: se instala en bandeja perforada, por lo que no figura en esta tabla."
   },
   {
    "t": "p",
-   "text": "Bandeja portacables del alimentador del TSSG. El alimentador del TSSG (cable tetrapolar Sintenax Valio de 4x16 mm² más PE de 16 mm²) no va en caño: se instala en una bandeja portacables perforada, de chapa galvanizada, construida y ensayada según IEC 61537. La corriente admisible de 66 A que se adopta para este cable (guía Prysmian, método E) vale para una bandeja de fondo perforado, que según la AEA 90364 Parte 5 (521.12.1) es la que tiene más del 30 % de la superficie del fondo perforada. Por eso se adopta una bandeja de clase D de la Tabla 4 de la IEC 61537 (perforación mayor que 30 %); con 30 % o menos se la consideraría de fondo sólido y correspondería el método C. Las condiciones de instalación son:"
+   "text": "Bandeja portacables del alimentador del TSSG. El alimentador del TSSG (cable tetrapolar Sintenax Valio de 25/16 mm², tres fases de 25 mm² y neutro de 16 mm², más PE de 16 mm²) no va en caño: se instala en una bandeja portacables perforada, de chapa galvanizada, construida y ensayada según IEC 61537. La corriente admisible de 83 A que se adopta para este cable (guía Prysmian, método E) vale para una bandeja de fondo perforado, que según la AEA 90364 Parte 5 (521.12.1) es la que tiene más del 30 % de la superficie del fondo perforada. Por eso se adopta una bandeja de clase D de la Tabla 4 de la IEC 61537 (perforación mayor que 30 %); con 30 % o menos se la consideraría de fondo sólido y correspondería el método C. Las condiciones de instalación son:"
   },
   {
    "t": "ul",
@@ -1851,11 +1851,11 @@
   },
   {
    "t": "p",
-   "text": "Con esos 66 A se verifica la protección del cable: 56,8 A ≤ 63 A ≤ 66 A."
+   "text": "Con esos 83 A se verifica la protección del cable: 56,8 A ≤ 63 A ≤ 83 A."
   },
   {
    "t": "p",
-   "text": "En el plano de instalación el tramo de bandeja se representa con el símbolo 11-17-01 de la IEC 60617-11 (tramo recto, símbolo general), y en el unifilar se indica en el rótulo del alimentador: \"4x16 mm² + PE=1x16 mm² - bandeja perforada\"."
+   "text": "En el plano de instalación el tramo de bandeja se representa con el símbolo 11-17-01 de la IEC 60617-11 (tramo recto, símbolo general), y en el unifilar se indica en el rótulo del alimentador: \"3x25/16 mm² + PE=1x16 mm² - bandeja perforada\"."
   },
   {
    "t": "p",
@@ -2630,7 +2630,7 @@
   },
   {
    "t": "p",
-   "text": "El Tablero Seccional de Servicios Generales (TSSG) se alimenta con un medidor trifásico propio, desde la toma de energía de servicios generales (3x100 A), con un cable de 4x16 mm² más PE de 16 mm², instalado en bandeja perforada. La protección general es una térmica tetrapolar de 63 A curva C de 6 kA (ABB SH204 C63). De la barra principal salen seis ramas, cada una con su interruptor diferencial de 30 mA: uno por ascensor (4x40 A), uno para la bomba de agua y el banco de capacitores (4x40 A) y uno de 2x63 A por cada fase (R, S y T) para la iluminación y los tomacorrientes comunes. Los interruptores termomagnéticos de los circuitos son ABB de las series SH202 (bipolares) y SH203 (tripolares) de 6 kA. Los interruptores diferenciales son ABB de tipo A: F202 A-63/0.03 (2x63 A) y F204 A-40/0.03 (4x40 A)."
+   "text": "El Tablero Seccional de Servicios Generales (TSSG) se alimenta con un medidor trifásico propio, desde la toma de energía de servicios generales (3x100 A), con un cable de 3x25/16 mm² más PE de 16 mm², instalado en bandeja perforada. La protección general es una térmica tetrapolar de 63 A curva C de 6 kA (ABB SH204 C63). De la barra principal salen seis ramas, cada una con su interruptor diferencial de 30 mA: uno por ascensor (4x40 A), uno para la bomba de agua y el banco de capacitores (4x40 A) y uno de 2x63 A por cada fase (R, S y T) para la iluminación y los tomacorrientes comunes. Los interruptores termomagnéticos de los circuitos son ABB de las series SH202 (bipolares) y SH203 (tripolares) de 6 kA. Los interruptores diferenciales son ABB de tipo A: F202 A-63/0.03 (2x63 A) y F204 A-40/0.03 (4x40 A)."
   },
   {
    "t": "table",
@@ -2884,7 +2884,7 @@
   },
   {
    "t": "p",
-   "text": "La fase más cargada, T, lleva 56,8 A, valor menor que los 63 A de la térmica general. El cable de alimentación de 4x16 mm² admite 66 A en bandeja perforada (cable tetrapolar, método E de la guía Prysmian), mayor que los 63 A de la térmica, por lo que queda protegido: 56,8 A ≤ 63 A ≤ 66 A. Con el cable en caño embutido admitiría solo 51 A y no alcanzaría. Las fases quedan desparejas (R: 20,3 A; S: 38,6 A y T: 56,8 A), por lo que se equilibran con la distribución de las UF monofásicas del edificio (ver el punto 5 del Anexo III)."
+   "text": "La fase más cargada, T, lleva 56,8 A, valor menor que los 63 A de la térmica general. El cable de alimentación de 3x25/16 mm² admite 83 A en bandeja perforada (cable tetrapolar, método E de la guía Prysmian), mayor que los 63 A de la térmica, por lo que queda protegido: 56,8 A ≤ 63 A ≤ 83 A. Con el cable en caño embutido admitiría 66 A, que también cubre la térmica. Las fases quedan desparejas (R: 20,3 A; S: 38,6 A y T: 56,8 A), por lo que se equilibran con la distribución de las UF monofásicas del edificio (ver el punto 5 del Anexo III)."
   },
   {
    "t": "p",
