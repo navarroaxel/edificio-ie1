@@ -76,17 +76,13 @@ function Rcd({ cx, cy, lines, title }: { cx: number; cy: number; lines: string[]
   );
 }
 
-/**
- * Seccionador-fusible (IEC 60617-7, 07-21-08): la hoja en diagonal con el fusible sobre ella y el contacto fijo con su tope. Se dibuja en su forma
- * vertical y se gira 90° (la norma lo permite) para la derivación horizontal: el contacto fijo queda hacia el medidor y la articulación hacia el tronco.
- */
+/** Fusible (IEC 60617-7, 07-21-01): rectángulo angosto atravesado por el conductor; aquí en horizontal, dentro de una derivación. */
 function Fuse({ cx, cy, title }: { cx: number; cy: number; title: string }) {
   return (
-    <g className="ul-line" fill="none" transform={`translate(${cx} ${cy}) rotate(-90)`}>
+    <g className="ul-line" fill="none">
       <title>{title}</title>
-      <path d="M0 20V6M0 -20V-10M-6 -10H5" />
-      <path d="M0 6L-6.5 -11" />
-      <rect x={-2.8} y={-6.5} width={5.6} height={13} className="ul-node" transform="translate(-3.2 -2.5) rotate(-20)" />
+      <rect x={cx - 15} y={cy - 6} width={30} height={12} className="ul-node" />
+      <path d={`M${cx - 20} ${cy}H${cx + 20}`} />
     </g>
   );
 }
@@ -286,7 +282,7 @@ export function SingleLine({ board }: { board: BoardSpec }) {
               {/* derivación de tensión: fusibles F1, F2 y F3 */}
               <g className="ul-wire"><path d={`M${trunk} ${mainY + 36}H${trunk - 62}M${trunk - 102} ${mainY + 36}H${trunk - 190}V${mainY + 46}`} /></g>
               <circle className="ul-dot" cx={trunk} cy={mainY + 36} r={3} />
-              <Fuse cx={trunk - 82} cy={mainY + 36} title="Seccionador-fusible F1, F2 y F3 (uno por fase), IEC 60617-7 07-21-08" />
+              <Fuse cx={trunk - 82} cy={mainY + 36} title="Fusibles F1, F2 y F3 (uno por fase), símbolo general IEC 60617-7 07-21-01" />
               <Txt x={trunk - 82} y={mainY + 12} cls="title">F1 · F2 · F3</Txt>
               <Txt x={trunk - 82} y={mainY + 25}>{`3x${METER_FUSE.ratingA}A ${METER_FUSE.cls} · ${METER_FUSE.size}`}</Txt>
               <Txt x={trunk - 82} y={mainY + 54}>tensión</Txt>
