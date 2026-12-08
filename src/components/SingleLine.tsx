@@ -87,7 +87,7 @@ function Fuse({ cx, cy, title }: { cx: number; cy: number; title: string }) {
   );
 }
 
-/** Transformador de intensidad (IEC 60617-6, 06-13-02, forma 1): círculo sobre el conductor primario y, del lado del secundario, un trazo con una rayita por conductor (la norma pone dos, para un TI; aquí son tres, uno por fase) espejado a la izquierda. */
+/** Transformador de intensidad (IEC 60617-6, 06-13-02): el círculo sobre el primario y el secundario a la izquierda, con una rayita por fase. */
 function CurrentTransformer({ cx, cy, title }: { cx: number; cy: number; title: string }) {
   return (
     <g className="ul-line" fill="none">
