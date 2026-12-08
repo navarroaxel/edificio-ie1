@@ -1,5 +1,5 @@
 import { ModuleIcon, type RailItem } from "./BoardRail";
-import type { BoardSpec, Circuit, Rcd } from "@/data/electrical";
+import { METER_FUSE, type BoardSpec, type Circuit, type Rcd } from "@/data/electrical";
 
 const MODULE_W = 18, DEVICE_H = 80, MODULE_PX = 26;
 
@@ -14,7 +14,7 @@ export function IndustrialBoard({ board }: { board: BoardSpec }) {
   const toItem = (it: (typeof panel.rows)[number]["groups"][number]["items"][number]): RailItem => {
     const c = it.ref ? circuits.get(it.ref) : undefined;
     const r = it.ref ? rcds.get(it.ref) : undefined;
-    const rating = it.kind === "main" ? `${board.main.curve}${board.main.ratingA}` : it.kind === "rcd" ? `${r?.mA ?? 30} mA` : c ? `${c.curve}${c.ratingA}` : "";
+    const rating = it.kind === "main" ? `${board.main.curve}${board.main.ratingA}` : it.kind === "fuse" ? `${METER_FUSE.ratingA}A` : it.kind === "rcd" ? `${r?.mA ?? 30} mA` : c ? `${c.curve}${c.ratingA}` : "";
     return { tag: it.code, poles: it.poles, rcd: it.kind === "rcd", rating, phase: c && c.phases.length === 1 ? c.phases[0] : undefined, kind: it.kind === "fuse" || it.kind === "meter" ? it.kind : undefined };
   };
   const mapping = panel.rows.flatMap(row => row.groups.flatMap(g => g.items.filter(i => i.kind === "breaker" && i.ref).map(i => ({ code: i.code, c: circuits.get(i.ref!)! }))));

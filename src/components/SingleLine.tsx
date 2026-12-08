@@ -1,4 +1,4 @@
-import { BREAKING_KA, PHASE_COLOR, RCD_TRIP_MS, circuitCalcA, circuitIcon, earthMm2, totalDropPct, type BoardSpec, type Circuit, type Phase } from "@/data/electrical";
+import { BREAKING_KA, METER_FUSE, PHASE_COLOR, RCD_TRIP_MS, circuitCalcA, circuitIcon, earthMm2, totalDropPct, type BoardSpec, type Circuit, type Phase } from "@/data/electrical";
 
 /**
  * Unifilar de un tablero, de arriba hacia abajo: medidor → alimentador → térmica general → barra →
@@ -76,6 +76,28 @@ function Rcd({ cx, cy, lines, title }: { cx: number; cy: number; lines: string[]
   );
 }
 
+/** Fusible (IEC 60617-7, 07-21-01): rectángulo angosto atravesado por el conductor; aquí en horizontal, dentro de una derivación. */
+function Fuse({ cx, cy, title }: { cx: number; cy: number; title: string }) {
+  return (
+    <g className="ul-line" fill="none">
+      <title>{title}</title>
+      <rect x={cx - 15} y={cy - 6} width={30} height={12} className="ul-node" />
+      <path d={`M${cx - 20} ${cy}H${cx + 20}`} />
+    </g>
+  );
+}
+
+/** Transformador de intensidad (IEC 60617-6, 06-13-02, forma 1): círculo sobre el conductor primario y, del lado del secundario, un trazo con dos rayitas (espejado a la izquierda). */
+function CurrentTransformer({ cx, cy, title }: { cx: number; cy: number; title: string }) {
+  return (
+    <g className="ul-line" fill="none">
+      <title>{title}</title>
+      <circle cx={cx} cy={cy} r={9} className="ul-node" style={{ fill: "none" }} />
+      <path d={`M${cx - 9} ${cy}H${cx - 34}M${cx - 26} ${cy + 4}l6 -8M${cx - 20} ${cy + 4}l6 -8`} />
+    </g>
+  );
+}
+
 /** Lo que cuelga del circuito: lámpara, toma, equipo de aire, motor u otra carga. */
 function Load({ cx, cy, kind }: { cx: number; cy: number; kind: Circuit["kind"] }) {
   switch (kind) {
@@ -149,7 +171,9 @@ export function SingleLine({ board }: { board: BoardSpec }) {
   const feederLen = tpuf ? 160 : 132;
   const mainY = feederTop + feederLen + 20;
   const mainRcdY = mainY + 92;
-  const busY = mainRcd ? mainRcdY + 35 + 36 : mainY + 64;
+  /** El TSSG lleva, entre la térmica general y la barra, los fusibles F1–F3 y el medidor MA1. */
+  const measY = board.industrial && !mainRcd ? 80 : 0;
+  const busY = (mainRcd ? mainRcdY + 35 + 36 : mainY + 64) + measY;
   const rcdY = busY + 62, subY = hasRcdGroups ? rcdY + 58 : busY + 40, breakerY = subY + 42, peY = breakerY + 64;
   const boxTop = mainY - 44, boxBottom = peY + 26;
   /** La barra PE va a la altura de los bornes de salida, justo debajo de las térmicas, dentro del tablero; las cargas cuelgan por fuera. */
@@ -237,7 +261,7 @@ export function SingleLine({ board }: { board: BoardSpec }) {
           <Txt x={SL.margin + SL.labels + 8} y={boxTop + 16} anchor="start" cls="title">{board.tag}</Txt>
         </>
       )}
-      {[["Int. principal", mainY], ...(mainRcd ? [["Dif. principal", mainRcdY]] : []), ...(boxed && hasRcdGroups ? [["Barra primaria", busY], ["Dif. principal", rcdY], ["Barra secundaria", subY]] : []), ...(boxed ? [["Térmica de salida", breakerY]] : [])].map(([label, y]) => (
+      {[["Int. principal", mainY], ...(measY > 0 ? [["Medición (MA1)", mainY + 60]] : []), ...(mainRcd ? [["Dif. principal", mainRcdY]] : []), ...(boxed && hasRcdGroups ? [["Barra primaria", busY], ["Dif. principal", rcdY], ["Barra secundaria", subY]] : []), ...(boxed ? [["Térmica de salida", breakerY]] : [])].map(([label, y]) => (
         <Txt key={label as string} x={SL.margin} y={(y as number) + 4} anchor="start">{label as string}</Txt>
       ))}
       <Breaker cx={trunk} cy={mainY} title={`Térmica general ${rating(board.main)} curva ${board.main.curve}`} lines={itm("TM-G", board.main)} />
@@ -247,7 +271,35 @@ export function SingleLine({ board }: { board: BoardSpec }) {
           <Rcd cx={trunk} cy={mainRcdY} title={`Diferencial principal ${mainRcd.poles}x${mainRcd.ratingA}A ${mainRcd.mA} mA tipo ${mainRcd.type}`} lines={rcdLines(mainRcd)} />
         </>
       ) : (
-        <g className="ul-wire"><path d={`M${trunk} ${mainY + 20}V${busY}`} /></g>
+        <>
+          <g className="ul-wire"><path d={`M${trunk} ${mainY + 20}V${busY}`} /></g>
+          {measY > 0 && (
+            <>
+              {/* TI en serie con las fases; el medidor MA1 queda al costado, no en el camino de la carga */}
+              <CurrentTransformer cx={trunk} cy={mainY + 96} title="Transformadores de intensidad T1, T2 y T3 (100 A / 5 A), uno por fase" />
+              <Txt x={trunk + 16} y={mainY + 93} anchor="start" cls="title">T1 · T2 · T3</Txt>
+              <Txt x={trunk + 16} y={mainY + 106} anchor="start">TI 100/5 A</Txt>
+              {/* derivación de tensión: fusibles F1, F2 y F3 */}
+              <g className="ul-wire"><path d={`M${trunk} ${mainY + 36}H${trunk - 62}M${trunk - 102} ${mainY + 36}H${trunk - 190}V${mainY + 46}`} /></g>
+              <circle className="ul-dot" cx={trunk} cy={mainY + 36} r={3} />
+              <Fuse cx={trunk - 82} cy={mainY + 36} title="Fusibles F1, F2 y F3 (uno por fase), símbolo general IEC 60617-7 07-21-01" />
+              <Txt x={trunk - 82} y={mainY + 12} cls="title">F1 · F2 · F3</Txt>
+              <Txt x={trunk - 82} y={mainY + 25}>{`3x${METER_FUSE.ratingA}A ${METER_FUSE.cls} · ${METER_FUSE.size}`}</Txt>
+              <Txt x={trunk - 82} y={mainY + 54}>tensión</Txt>
+              {/* medidor MA1: contador de energía activa (IEC 60617-8, 08-04-03) */}
+              <g className="ul-line" fill="none">
+                <title>Medidor MA1, contador de energía activa (IEC 60617-8, 08-04-03)</title>
+                <rect x={trunk - 205} y={mainY + 44} width={30} height={34} className="ul-node" />
+                <path d={`M${trunk - 205} ${mainY + 54}H${trunk - 175}`} />
+              </g>
+              <Txt x={trunk - 190} y={mainY + 71}>Wh</Txt>
+              <Txt x={trunk - 212} y={mainY + 64} anchor="end" cls="title">MA1</Txt>
+              {/* secundario de los TI (5 A) al medidor */}
+              <path className="ul-line" d={`M${trunk - 34} ${mainY + 96}H${trunk - 190}V${mainY + 78}`} />
+              <Txt x={trunk - 112} y={mainY + 90}>corriente (secundario 5 A)</Txt>
+            </>
+          )}
+        </>
       )}
 
       {/* barra */}
