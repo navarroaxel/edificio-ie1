@@ -93,6 +93,17 @@ export type BoardSpec = {
 /** Poder de corte de las térmicas ABB SH200 de las UF, kA (catálogo ABB: SH202 C10 6kA, SH204 C32 6kA). */
 export const BREAKING_KA = 6
 export const RCD_MA = 30
+
+/**
+ * Fusibles F1, F2 y F3 del medidor MA1 (uno por fase, en serie con la derivación de tensión). Cálculo por la regla de protección contra
+ * sobrecargas (Ib ≤ In ≤ Iz y I2 ≤ 1,45·Iz), con estos supuestos, a confirmar con la hoja de datos del medidor:
+ * - Ib: entrada de tensión (≈ 2 VA) más fuente auxiliar del analizador (≈ 10 VA), por fase, a 220 V: 12 VA / 220 V ≈ 0,055 A.
+ * - Cable de la derivación: 1,5 mm² (Iz = 13 A, la misma planilla de COPPER).
+ * - In: el menor calibre normalizado que cubre Ib con holgura para el arranque de la fuente: 2 A, cartucho cilíndrico 10x38, clase gG.
+ * - I2 (corriente convencional de fusión, IEC 60269: 2,1·In para In < 4 A) = 4,2 A ≤ 1,45·13 A = 18,85 A: el cable queda protegido.
+ * - Poder de corte: los cartuchos gG 10x38 cortan 20 kA o más a 400 V, mayor que el Icc de 6 kA del tablero.
+ */
+export const METER_FUSE = { ratingA: 2, cls: 'gG', size: '10x38', burdenVA: 12, cableMm2: 1.5 } as const
 /** Tiempo de disparo de los diferenciales, ms: lo fija la norma. */
 export const RCD_TRIP_MS = 30
 
